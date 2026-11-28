@@ -57,10 +57,12 @@ export function StepControls(props: StepControlsProps) {
 
   return (
     <div className="grid min-w-0 gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 md:grid-cols-[auto_minmax(12rem,1fr)] md:items-center">
-      <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" aria-label="Step navigation controls">
+      {/* Below 35rem five full-size labels don't fit one row, so First, Prev and Play sit above Next and Last.
+          The DOM order stays the visual order, so Tab follows what people see. */}
+      <div className="grid grid-cols-4 gap-1.5 min-[35rem]:grid-cols-5 sm:flex sm:flex-wrap sm:gap-2" aria-label="Step navigation controls">
         <Button
           size="sm"
-          className="min-w-0 whitespace-nowrap px-1.5 text-[0.625rem] leading-tight tracking-[-0.02em] sm:px-3 sm:text-sm"
+          className="min-w-0 whitespace-nowrap sm:tracking-[-0.02em]"
           type="button"
           aria-label="Jump to first step"
           disabled={!canGoBack}
@@ -70,7 +72,7 @@ export function StepControls(props: StepControlsProps) {
         </Button>
         <Button
           size="sm"
-          className="min-w-0 whitespace-nowrap px-1.5 text-[0.625rem] leading-tight tracking-[-0.02em] sm:px-3 sm:text-sm"
+          className="min-w-0 whitespace-nowrap sm:tracking-[-0.02em]"
           type="button"
           aria-label="Prev step"
           disabled={!canGoBack}
@@ -80,7 +82,7 @@ export function StepControls(props: StepControlsProps) {
         </Button>
         <Button
           size="sm"
-          className="min-w-0 whitespace-nowrap px-1.5 text-[0.625rem] leading-tight tracking-[-0.02em] sm:px-3 sm:text-sm"
+          className="col-span-2 min-w-0 whitespace-nowrap min-[35rem]:col-span-1 sm:tracking-[-0.02em]"
           variant="soft"
           type="button"
           aria-label={playLabel === "Replay" ? "Replay loaded steps" : playLabel === "Resume" ? "Resume playback" : `${playLabel} playback`}
@@ -91,7 +93,7 @@ export function StepControls(props: StepControlsProps) {
         </Button>
         <Button
           size="sm"
-          className="min-w-0 whitespace-nowrap px-1.5 text-[0.625rem] leading-tight tracking-[-0.02em] sm:px-3 sm:text-sm"
+          className="col-span-2 min-w-0 whitespace-nowrap min-[35rem]:col-span-1 sm:tracking-[-0.02em]"
           type="button"
           aria-label="Next step"
           disabled={!canGoForward}
@@ -101,7 +103,7 @@ export function StepControls(props: StepControlsProps) {
         </Button>
         <Button
           size="sm"
-          className="min-w-0 whitespace-nowrap px-1.5 text-[0.625rem] leading-tight tracking-[-0.02em] sm:px-3 sm:text-sm"
+          className="col-span-2 min-w-0 whitespace-nowrap min-[35rem]:col-span-1 sm:tracking-[-0.02em]"
           type="button"
           aria-label="Jump to last step"
           disabled={!canGoForward}
