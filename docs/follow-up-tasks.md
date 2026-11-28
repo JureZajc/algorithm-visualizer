@@ -140,7 +140,12 @@ The coordinator, not the agents, does the following after each wave:
 - **TypeScript 7 and ESLint 10.** Blocked upstream, as F1 records in `dependabot.yml`. Lift the ignore rules when `openapi-typescript`, `typescript-eslint`, and the plugins in `eslint-config-next` accept them.
 - **New algorithms.** Bellman–Ford, BST and AVL deletion, and tombstones for linear probing. `improvement.md` ranks these lowest.
 - **Dark theme.** It touches every component and has no evidence of demand.
-- **10px playback buttons below 640px.** The one exception to the 12px minimum, recorded in the audit. Fixing it needs a different narrow layout for the five buttons.
+- **Unlayered `font: inherit` in `globals.css`.** It overrides every Tailwind font class on buttons, inputs and selects, as the audit's Status section records. Moving the rule into `@layer base`, or deleting it, changes how every control looks, so it needs a visual check across all categories and an e2e run. It overlaps F4 and F5, which own `ui-primitives.tsx` and the form fields: font classes they add to those elements have no effect until this is fixed.
+
+## Done outside the waves
+
+- **Varied Learning checkpoints** (PR #70). `selectCheckpoints` keeps the greedy pass, then swaps in a selection with at most one checkpoint fewer when that covers more question kinds. The default Hash Tables run now asks a hash-bucket question, and the unsolved N-Queens run asks about its backtracks. `tests/checkpoint-selector.test.ts` pins the selection of every fixture run.
+- **12px playback labels** (PR #71). Removed the last exception to the 12px minimum; see the audit's Status section.
 
 ## Decisions built into the tasks
 
