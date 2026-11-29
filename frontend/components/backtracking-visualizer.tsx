@@ -7,7 +7,7 @@ import { BacktrackingListVisualizer } from "@/components/backtracking-list-visua
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
 import { SudokuGrid } from "@/components/sudoku-grid";
-import { ActionRow, Button, ControlPanel, FormField, InlineMessage, inputClassName, SpeedField, type LegendItem } from "@/components/ui-primitives";
+import { ActionRow, Button, ControlPanel, InlineMessage, InputField, labelOptions, presetOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
 import { VisualizerStats } from "@/components/visualizer-stats";
 import { VisualizerWorkspace } from "@/components/visualizer-workspace";
@@ -456,32 +456,24 @@ export function BacktrackingVisualizer({ initialQuery, onQueryChange, ...props }
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Backtracking controls">
-      <FormField label="Backtracking algorithm" className="xl:col-span-2">
-        <select
-          className={inputClassName()}
-          value={algorithm}
-          disabled={editingDisabled}
-          onChange={(event) => changeAlgorithm(event.target.value as BacktrackingAlgorithm)}
-        >
-          {Object.entries(BACKTRACKING_ALGORITHM_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        className="xl:col-span-2"
+        label="Backtracking algorithm"
+        options={labelOptions(BACKTRACKING_ALGORITHM_LABELS)}
+        value={algorithm}
+        disabled={editingDisabled}
+        onChange={changeAlgorithm}
+      />
 
-      <FormField label="Sample preset" className="xl:col-span-2">
-        <select
-          className={inputClassName()}
-          value={presetId}
-          disabled={editingDisabled}
-          onChange={(event) => loadPreset(event.target.value)}
-        >
-          <option value="" disabled>Choose a preset</option>
-          {availablePresets.map((preset) => (
-            <option key={preset.id} value={preset.id}>{preset.label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        className="xl:col-span-2"
+        label="Sample preset"
+        options={presetOptions(availablePresets)}
+        placeholder="Choose a preset"
+        value={presetId}
+        disabled={editingDisabled}
+        onChange={loadPreset}
+      />
 
       <SpeedField className="xl:col-span-2" min={80} max={1200} step={20} value={speed} onChange={setSpeed} />
 
@@ -694,26 +686,18 @@ function AlgorithmInputFields({
   }
 
   if (algorithm === "permutations" || algorithm === "subsets") {
-    const messageId = "backtracking-values-validation";
     return (
-      <FormField
+      <InputField
         className="md:col-span-2 xl:col-span-3"
         error={errors.values}
         helperText={algorithm === "permutations" ? "Use 1 to 6 comma-separated values." : "Use 1 to 10 comma-separated values."}
         label="Comma-separated values"
-        messageId={messageId}
-      >
-        <input
-          aria-describedby={messageId}
-          aria-invalid={errors.values !== undefined}
-          className={inputClassName(errors.values !== undefined)}
-          type="text"
-          value={form.values}
-          disabled={disabled}
-          placeholder="A, B, C"
-          onChange={(event) => onChange("values", event.target.value)}
-        />
-      </FormField>
+        type="text"
+        value={form.values}
+        disabled={disabled}
+        placeholder="A, B, C"
+        onChange={(event) => onChange("values", event.target.value)}
+      />
     );
   }
 
@@ -723,18 +707,13 @@ function AlgorithmInputFields({
 
   return (
     <>
-      <FormField label="Maze pattern">
-        <select
-          className={inputClassName()}
-          value={form.preset}
-          disabled={disabled}
-          onChange={(event) => onChange("preset", event.target.value as MazePreset)}
-        >
-          {Object.entries(MAZE_PRESET_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        label="Maze pattern"
+        options={labelOptions(MAZE_PRESET_LABELS)}
+        value={form.preset}
+        disabled={disabled}
+        onChange={(preset) => onChange("preset", preset)}
+      />
       <NumberField
         label="Rows"
         value={form.rows}
@@ -774,20 +753,17 @@ function NumberField({
   disabled: boolean;
   onChange: (value: string) => void;
 }) {
-  const messageId = `backtracking-${label.toLowerCase().replace(/\s+/g, "-")}-validation`;
   return (
-    <FormField error={error} helperText={`Use ${min} to ${max}.`} label={label} messageId={messageId}>
-      <input
-        aria-describedby={messageId}
-        aria-invalid={error !== undefined}
-        className={inputClassName(error !== undefined)}
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </FormField>
+    <InputField
+      error={error}
+      helperText={`Use ${min} to ${max}.`}
+      label={label}
+      type="number"
+      min={min}
+      max={max}
+      value={value}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value)}
+    />
   );
 }
