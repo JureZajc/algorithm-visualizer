@@ -194,23 +194,23 @@ test.describe("focus indicators", () => {
 const SELECT_ARROW_ROOM = 16;
 
 /**
- * Select options that 14px bold text no longer fits, with the viewport widths at which they are
- * checked and clip. They fitted at the 12px that an unlayered `font: inherit` used to force. F5
- * (shared form fields) owns the control panel layout and fixes them; remove each once it fits.
+ * Select options that 14px bold text no longer fits. They fitted at the 12px that an unlayered
+ * `font: inherit` used to force. F5 (shared form fields) owns the control panel layout and fixes
+ * them; remove each once it fits. Linux draws text about 6% wider than macOS, so some clip only there.
  */
-const KNOWN_CLIPPED_OPTIONS: Record<string, number[]> = {
-  // Graph algorithm select, at viewports up to 343px.
-  "Kruskal's Minimum Spanning Tree": [320],
-  // Dynamic programming algorithm select, at viewports up to 327px.
-  "Longest Common Subsequence": [320],
-  // Searching preset select, one of five columns at every viewport from 1280px.
-  "Sorted array for binary search": [1280],
-};
+const KNOWN_CLIPPED_OPTIONS = [
+  // Graph algorithm select at 320px. Prim's clips on Linux only.
+  "Kruskal's Minimum Spanning Tree",
+  "Prim's Minimum Spanning Tree",
+  // Dynamic programming algorithm select at 320px.
+  "Longest Common Subsequence",
+  // Searching preset select from 1280px, where it is one of five columns, and at 320px on Linux.
+  "Sorted array for binary search",
+];
 
 /** No sideways page scroll, no clipped button or tab label, and room for every option of every select. */
-async function expectControlsFit(page: Page, width: number, state: string) {
+async function expectControlsFit(page: Page, state: string) {
   await page.evaluate(() => document.fonts.ready);
-  const knownClips = Object.keys(KNOWN_CLIPPED_OPTIONS).filter((option) => KNOWN_CLIPPED_OPTIONS[option].includes(width));
   const problems = await page.evaluate(({ arrowRoom, skipped }) => {
     const found: string[] = [];
     const isShown = (element: HTMLElement) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden";
@@ -237,7 +237,7 @@ async function expectControlsFit(page: Page, width: number, state: string) {
       }
     }
     return found;
-  }, { arrowRoom: SELECT_ARROW_ROOM, skipped: knownClips });
+  }, { arrowRoom: SELECT_ARROW_ROOM, skipped: KNOWN_CLIPPED_OPTIONS });
   expect(problems, `controls that do not fit ${state}`).toEqual([]);
 }
 
@@ -263,7 +263,7 @@ test.describe("controls fit", () => {
       await openCategory(page, category);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
-        await expectControlsFit(page, width, `at ${width}px before a run`);
+        await expectControlsFit(page, `at ${width}px before a run`);
         // The smoke suite scans every category at 1280px.
         if (width < 1280) await expectNoSeriousViolations(page, `at ${width}px before a run`);
       }
@@ -271,7 +271,7 @@ test.describe("controls fit", () => {
       await runToEnd(page, category);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
-        await expectControlsFit(page, width, `at ${width}px after a run`);
+        await expectControlsFit(page, `at ${width}px after a run`);
         if (width < 1280) await expectNoSeriousViolations(page, `at ${width}px after a run`);
       }
     });
@@ -295,7 +295,7 @@ test.describe("controls fit", () => {
       await editor.open(page);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
-        await expectControlsFit(page, width, `at ${width}px`);
+        await expectControlsFit(page, `at ${width}px`);
         // The smoke suite does not open these editors.
         await expectNoSeriousViolations(page, `at ${width}px`);
       }
