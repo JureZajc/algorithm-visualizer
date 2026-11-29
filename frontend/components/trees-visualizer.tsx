@@ -9,8 +9,9 @@ import {
   ActionRow,
   Button,
   ControlPanel,
-  FormField,
-  inputClassName,
+  InputField,
+  labelOptions,
+  SelectField,
   SpeedField,
   VisualizationEmptyState,
   type LegendItem,
@@ -124,39 +125,32 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Tree controls">
-      <FormField label="Tree algorithm" className="xl:col-span-2">
-        <select className={inputClassName()} value={algorithm} disabled={editingDisabled} onChange={(event) => changeAlgorithm(event.target.value as TreeAlgorithm)}>
-          {Object.entries(TREE_ALGORITHM_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </FormField>
-      <FormField className="xl:col-span-2" error={valuesValidation.ok ? undefined : valuesValidation.error} helperText="Use 1 to 31 unique comma-separated integers." label="Values" messageId="tree-values-validation">
-        <input
-          className={inputClassName(!valuesValidation.ok)}
-          value={valuesInput}
+      <SelectField className="xl:col-span-2" label="Tree algorithm" options={labelOptions(TREE_ALGORITHM_LABELS)} value={algorithm} disabled={editingDisabled} onChange={changeAlgorithm} />
+      <InputField
+        className="xl:col-span-2"
+        error={valuesValidation.ok ? undefined : valuesValidation.error}
+        helperText="Use 1 to 31 unique comma-separated integers."
+        label="Values"
+        value={valuesInput}
+        disabled={editingDisabled}
+        onChange={(event) => {
+          setValuesInput(event.target.value);
+          resetForInputChange();
+        }}
+      />
+      {isSearch ? (
+        <InputField
+          error={targetValidation.ok ? undefined : targetValidation.error}
+          helperText="Use an integer target."
+          label="Target"
+          type="number"
+          value={targetInput}
           disabled={editingDisabled}
-          aria-invalid={!valuesValidation.ok}
-          aria-describedby="tree-values-validation"
           onChange={(event) => {
-            setValuesInput(event.target.value);
+            setTargetInput(event.target.value);
             resetForInputChange();
           }}
         />
-      </FormField>
-      {isSearch ? (
-        <FormField error={targetValidation.ok ? undefined : targetValidation.error} helperText="Use an integer target." label="Target" messageId="tree-target-validation">
-          <input
-            className={inputClassName(!targetValidation.ok)}
-            type="number"
-            value={targetInput}
-            disabled={editingDisabled}
-            aria-invalid={!targetValidation.ok}
-            aria-describedby="tree-target-validation"
-            onChange={(event) => {
-              setTargetInput(event.target.value);
-              resetForInputChange();
-            }}
-          />
-        </FormField>
       ) : null}
       <SpeedField min={120} max={1200} step={20} value={speed} onChange={setSpeed} />
       <ActionRow className="md:col-span-2 xl:col-span-6">
