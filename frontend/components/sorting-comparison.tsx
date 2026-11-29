@@ -2,7 +2,20 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { ActionRow, Alert, Button, EmptyState, FormField, inputClassName, Panel, SectionHeader } from "@/components/ui-primitives";
+import {
+  ActionRow,
+  Alert,
+  Button,
+  EmptyState,
+  FormField,
+  inputClassName,
+  MetricTile,
+  Panel,
+  ResultSummary,
+  SectionHeader,
+  SubsectionHeading,
+  ValueLabel,
+} from "@/components/ui-primitives";
 import { useVisualizationRun } from "@/hooks/use-visualization-run";
 import { fetchSortingSteps, generateRandomNumbers } from "@/lib/api";
 import { SORTING_PRESETS } from "@/lib/array-presets";
@@ -28,6 +41,8 @@ const DEFAULT_SELECTION: SortingAlgorithm[] = [
   "selection_sort",
   "insertion_sort",
 ];
+/** The shared input preview lists this many values and says how many it leaves out. */
+const PREVIEW_LIMIT = 18;
 
 interface ComparisonResult {
   algorithm: SortingAlgorithm;
@@ -57,6 +72,7 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
   const headingId = useId();
   const summaryHeadingId = useId();
   const chartHeadingId = useId();
+  const chartDescriptionId = useId();
 
   const fewestSteps =
     results.length > 0
@@ -200,9 +216,9 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
         </div>
 
         <div className="mb-5">
-          <div className="mb-2 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <h3 className="m-0 text-sm font-extrabold text-slate-900">Algorithms</h3>
-            <span className="text-xs font-bold text-slate-500">{selectedAlgorithms.length} selected</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <SubsectionHeading>Algorithms</SubsectionHeading>
+            <span className="mb-2 text-xs font-bold text-slate-500">{selectedAlgorithms.length} selected</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {(Object.keys(ALGORITHM_LABELS) as SortingAlgorithm[]).map((algorithm) => {
@@ -248,7 +264,8 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
           <Panel className="p-5" aria-labelledby={summaryHeadingId}>
             <h2 className="mb-4 text-lg font-extrabold tracking-normal text-slate-950" id={summaryHeadingId}>Comparison summary</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* Beside the chart at lg, one card per row leaves room for two columns of tiles. */}
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {results.map((result) => (
                 <ComparisonCard
                   key={result.algorithm}
@@ -259,9 +276,10 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
             </div>
           </Panel>
 
-          <Panel className="p-5" aria-labelledby={chartHeadingId}>
+          <Panel className="self-start p-5" aria-labelledby={chartHeadingId}>
             <h2 className="mb-4 text-lg font-extrabold tracking-normal text-slate-950" id={chartHeadingId}>Step count</h2>
-            <div className="grid gap-4">
+            {/* As an image, the chart hides its rows from a screen reader; the summary under it names every count. */}
+            <div className="grid gap-4" role="img" aria-label="Step count chart" aria-describedby={chartDescriptionId}>
               {results.map((result) => (
                 <div className="grid gap-2" key={result.algorithm}>
                   <div className="flex items-center justify-between gap-3 text-sm">
@@ -277,6 +295,9 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
                 </div>
               ))}
             </div>
+            <ResultSummary>
+              <span id={chartDescriptionId}>{describeStepCounts(results, fewestSteps)}</span>
+            </ResultSummary>
           </Panel>
         </div>
       ) : (
@@ -310,15 +331,33 @@ function countSteps(
   return steps.filter((step) => step.type === stepType).length;
 }
 
+const listFormat = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+
+/** The step count chart in words: each count in the chart's order, then the fewest. */
+function describeStepCounts(results: ComparisonResult[], fewestSteps: number | null): string {
+  const [first, ...rest] = results;
+  const counts = listFormat.format([
+    `${first.algorithmName} took ${first.totalSteps} steps`,
+    ...rest.map((result) => `${result.algorithmName} ${result.totalSteps}`),
+  ]);
+  const fewest = results.filter((result) => result.totalSteps === fewestSteps).map((result) => result.algorithmName);
+  const outcome = fewest.length === 1 ? `${fewest[0]} took the fewest.` : `${listFormat.format(fewest)} tied for the fewest.`;
+  return `${counts}. ${outcome}`;
+}
+
 function SharedInputPreview({ numbers }: { numbers: number[] }) {
-  const preview = numbers.length > 18
-    ? `${numbers.slice(0, 18).join(", ")}...`
-    : numbers.join(", ");
+  const isTruncated = numbers.length > PREVIEW_LIMIT;
+  const shown = isTruncated ? numbers.slice(0, PREVIEW_LIMIT) : numbers;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-      <span className="mb-1 block text-xs font-extrabold uppercase tracking-[0.09em] text-slate-500">Shared input</span>
-      <span className="break-words font-mono text-xs font-medium text-slate-800">[{preview}]</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <ValueLabel>Shared input</ValueLabel>
+        <span className="mb-1 text-xs font-bold text-slate-500">
+          {isTruncated ? `Showing ${PREVIEW_LIMIT} of ${numbers.length} values` : `${numbers.length} values`}
+        </span>
+      </div>
+      <span className="break-words font-mono text-xs font-medium text-slate-800">[{shown.join(", ")}{isTruncated ? ", …" : ""}]</span>
     </div>
   );
 }
@@ -331,7 +370,7 @@ function ComparisonCard({
   isWinner: boolean;
 }) {
   return (
-    <article className={isWinner ? "rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm" : "rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm"}>
+    <article className={isWinner ? "@container rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm" : "@container rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm"}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <h3 className="m-0 text-base font-extrabold tracking-normal text-slate-950">{result.algorithmName}</h3>
         {isWinner ? (
@@ -340,23 +379,14 @@ function ComparisonCard({
           </span>
         ) : null}
       </div>
-      <dl className="grid grid-cols-2 gap-3">
-        <Metric label="Total steps" value={String(result.totalSteps)} />
-        <Metric label="Comparisons" value={String(result.comparisons)} />
-        <Metric label="Swaps" value={String(result.swaps)} />
-        <Metric label="Overwrites" value={String(result.overwrites)} />
-        <Metric className="col-span-2" label="Avg. time" value={result.timeComplexity} />
+      {/* The longest label, "Comparisons", needs a card 20rem wide to sit in two tile columns. */}
+      <dl className="grid gap-2 @xs:grid-cols-2">
+        <MetricTile inDescriptionList label="Total steps">{result.totalSteps}</MetricTile>
+        <MetricTile inDescriptionList label="Comparisons">{result.comparisons}</MetricTile>
+        <MetricTile inDescriptionList label="Swaps">{result.swaps}</MetricTile>
+        <MetricTile inDescriptionList label="Overwrites">{result.overwrites}</MetricTile>
+        <MetricTile className="@xs:col-span-2" inDescriptionList label="Avg. time">{result.timeComplexity}</MetricTile>
       </dl>
     </article>
-  );
-}
-
-// A <dl> may group each <dt> and <dd> in one <div>, but no deeper.
-function Metric({ className, label, value }: { className?: string; label: string; value: string }) {
-  return (
-    <div className={className}>
-      <dt className="mb-1 text-xs font-extrabold uppercase tracking-[0.09em] text-slate-500">{label}</dt>
-      <dd className="m-0 font-mono text-sm font-bold text-slate-950">{value}</dd>
-    </div>
   );
 }
