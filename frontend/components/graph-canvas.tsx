@@ -55,7 +55,7 @@ type NodeTone = Extract<LegendTone, "amber" | "sky" | "violet" | "emerald" | "te
 type EdgeTone = Extract<LegendTone, "amber" | "emerald" | "cyan" | "rose">;
 
 const NODE_CLASSES: Record<NodeTone | "default", { node: string; text: string }> = {
-  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-slate-950" },
+  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-black" },
   sky: { node: "fill-sky-500 stroke-sky-700", text: "fill-white" },
   violet: { node: "fill-violet-500 stroke-violet-700", text: "fill-white" },
   emerald: { node: "fill-emerald-500 stroke-emerald-700", text: "fill-white" },

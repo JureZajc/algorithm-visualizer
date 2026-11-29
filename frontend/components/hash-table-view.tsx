@@ -29,7 +29,7 @@ const BUCKET_STATE_CLASSES: Record<HashTableStepType | "visited" | "hash" | "idl
 const ITEM_STATE_CLASSES: Record<HashTableStepType | "idle", string> = {
   hash: "border-sky-200 bg-sky-100 text-sky-900",
   inspect_bucket: "border-slate-200 bg-white text-slate-800",
-  compare: "border-amber-300 bg-amber-400 text-slate-950",
+  compare: "border-amber-300 bg-amber-400 text-black",
   insert: "border-violet-500 bg-violet-500 text-white",
   collision: "border-rose-500 bg-rose-500 text-white",
   probe: "border-cyan-300 bg-cyan-100 text-cyan-900",
