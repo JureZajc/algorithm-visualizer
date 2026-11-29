@@ -123,18 +123,18 @@ export function SearchingVisualizer({ initialQuery, onQueryChange, ...props }: M
     : "Waiting for completion";
 
   const controls = (
-    <ControlPanel className="md:grid-cols-2 xl:grid-cols-5" label="Searching controls">
+    <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Searching controls">
       <SelectField label="Searching algorithm" options={labelOptions(SEARCHING_ALGORITHM_LABELS)} value={algorithm} disabled={playback.isPlaying || isLoading} onChange={changeAlgorithm} />
-      <SelectField label="Sample preset" options={presetOptions(SEARCHING_PRESETS)} placeholder="Choose a preset" value={presetId} disabled={playback.isPlaying || isLoading} onChange={loadPreset} />
+      <SelectField className="xl:col-span-2" label="Sample preset" options={presetOptions(SEARCHING_PRESETS)} placeholder="Choose a preset" value={presetId} disabled={playback.isPlaying || isLoading} onChange={loadPreset} />
       <InputField error={targetValidation.error} helperText="Use an integer target." label="Target value" type="number" value={targetInput} disabled={playback.isPlaying || isLoading} onChange={(event) => { setTargetInput(event.target.value); setPresetId(""); run.clearError(); playback.reset(); }} />
       <InputField error={countValidation.error} helperText="Use 5 to 40 values." label="Random values" type="number" min={5} max={40} value={countDraft} disabled={playback.isPlaying || isLoading} onBlur={commitCount} onChange={(event) => setCountDraft(event.target.value)} />
       <SpeedField min={80} max={1000} step={20} value={speed} onChange={setSpeed} />
-      <ActionRow className="md:col-span-2 xl:col-span-5">
+      <ActionRow className="md:col-span-2 xl:col-span-6">
         <Button disabled={playback.isPlaying || isLoading || countValidation.error !== null} onClick={() => generate(commitCount())}>Generate numbers</Button>
         <Button variant="primary" disabled={playback.isPlaying || isLoading || hasValidationError} onClick={() => start(commitCount())}>{isLoading ? "Loading steps..." : "Start visualization"}</Button>
         <Button disabled={isLoading} onClick={playback.reset}>Reset run</Button>
       </ActionRow>
-      <div className="md:col-span-2 xl:col-span-5">
+      <div className="md:col-span-2 xl:col-span-6">
         <StepControls
           currentStepIndex={playback.currentStepIndex}
           totalSteps={playback.steps.length}

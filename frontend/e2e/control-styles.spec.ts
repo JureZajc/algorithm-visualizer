@@ -116,12 +116,22 @@ test.describe("control fonts", () => {
     expect(await fontOf(controls.getByRole("button", { name: "Start visualization" }))).toBe("14px 700");
     // A tab: text-sm font-extrabold, and text-xs from 1280px.
     expect(await fontOf(tab)).toBe("12px 800");
-    // Inputs and selects are text-sm. Their weight comes from the bold FormField label around them.
-    expect(await fontOf(controls.getByRole("combobox", { name: "Sorting algorithm" }))).toBe("14px 700");
-    expect(await fontOf(controls.getByRole("spinbutton", { name: "Random values" }))).toBe("14px 700");
+    // Inputs and selects are text-sm from 360px and text-xs below it, where long options fit only at 12px.
+    // Their weight comes from the bold FormField label around them.
+    const select = controls.getByRole("combobox", { name: "Sorting algorithm" });
+    const input = controls.getByRole("spinbutton", { name: "Random values" });
+    expect(await fontOf(select)).toBe("14px 700");
+    expect(await fontOf(input)).toBe("14px 700");
 
     await page.setViewportSize({ width: 375, height: 800 });
     expect(await fontOf(tab)).toBe("14px 800");
+
+    await page.setViewportSize({ width: 360, height: 800 });
+    expect(await fontOf(select)).toBe("14px 700");
+    expect(await fontOf(input)).toBe("14px 700");
+    await page.setViewportSize({ width: 359, height: 800 });
+    expect(await fontOf(select)).toBe("12px 700");
+    expect(await fontOf(input)).toBe("12px 700");
   });
 
   test("a small Button uses its font classes", async ({ page }) => {
@@ -194,24 +204,13 @@ test.describe("focus indicators", () => {
 const SELECT_ARROW_ROOM = 16;
 
 /**
- * Select options that 14px bold text no longer fits. They fitted at the 12px that an unlayered
- * `font: inherit` used to force. F5 (shared form fields) owns the control panel layout and fixes
- * them; remove each once it fits. Linux draws text about 6% wider than macOS, so some clip only there.
+ * No sideways page scroll, no clipped button or tab label, and room for every option of every select.
+ * Linux draws text 6–9% wider than macOS, the most at 12px, so an option with little room to spare may
+ * clip only in CI.
  */
-const KNOWN_CLIPPED_OPTIONS = [
-  // Graph algorithm select at 320px. Prim's clips on Linux only.
-  "Kruskal's Minimum Spanning Tree",
-  "Prim's Minimum Spanning Tree",
-  // Dynamic programming algorithm select at 320px.
-  "Longest Common Subsequence",
-  // Searching preset select from 1280px, where it is one of five columns, and at 320px on Linux.
-  "Sorted array for binary search",
-];
-
-/** No sideways page scroll, no clipped button or tab label, and room for every option of every select. */
 async function expectControlsFit(page: Page, state: string) {
   await page.evaluate(() => document.fonts.ready);
-  const problems = await page.evaluate(({ arrowRoom, skipped }) => {
+  const problems = await page.evaluate((arrowRoom) => {
     const found: string[] = [];
     const isShown = (element: HTMLElement) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden";
 
@@ -233,15 +232,16 @@ async function expectControlsFit(page: Page, state: string) {
       const room = select.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight) - arrowRoom;
       for (const option of select.options) {
         const width = Math.ceil(context.measureText(option.text).width);
-        if (width > room && !skipped.includes(option.text)) found.push(`option "${option.text}" is clipped: ${width}px in ${room}px`);
+        if (width > room) found.push(`option "${option.text}" is clipped: ${width}px in ${room}px`);
       }
     }
     return found;
-  }, { arrowRoom: SELECT_ARROW_ROOM, skipped: KNOWN_CLIPPED_OPTIONS });
+  }, SELECT_ARROW_ROOM);
   expect(problems, `controls that do not fit ${state}`).toEqual([]);
 }
 
-const WIDTHS = [320, 375, 1280];
+// 360px is the narrowest width with 14px inputs and selects, and leaves the least room for them.
+const WIDTHS = [320, 360, 375, 1280];
 
 /** Starts the default input and jumps to the last step, or runs the comparison. */
 async function runToEnd(page: Page, category: string) {

@@ -30,8 +30,10 @@ const buttonSizes: Record<ButtonSize, string> = {
   md: "px-4 text-sm",
 };
 
+// Below 22.5rem (360px), long options such as "Kruskal's Minimum Spanning Tree" fit a one-column
+// select only at 12px: at 320px a select has 220px for its text, and Linux draws that option 216px wide.
 const inputBase =
-  "min-h-11 w-full rounded-xl border bg-slate-50 px-3 text-sm text-slate-900 transition focus:bg-white focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60";
+  "min-h-11 w-full rounded-xl border bg-slate-50 px-3 text-xs text-slate-900 transition focus:bg-white focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60 min-[22.5rem]:text-sm";
 const inputStates = {
   default: "border-slate-300 focus:border-indigo-500 focus:ring-indigo-100",
   invalid: "border-rose-300 focus:border-rose-500 focus:ring-rose-100",
@@ -150,7 +152,8 @@ export function ControlPanel({
   label: string;
 }) {
   return (
-    <Panel aria-label={label} className={joinClasses("mb-5 grid gap-4 p-5", className)} variant="control">
+    // p-4 below 640px, like the learning panel, leaves fields 8px more room on narrow phones.
+    <Panel aria-label={label} className={joinClasses("mb-5 grid gap-4 p-4 sm:p-5", className)} variant="control">
       {children}
     </Panel>
   );
