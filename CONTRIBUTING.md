@@ -41,6 +41,10 @@ install.
 Add or update tests for the behavior you change. If you change a request or
 response, update [docs/api.md](docs/api.md) as well.
 
+If your change alters what a README screenshot shows, retake the images with
+`npm run screenshots` from `frontend`, and look at each one before you commit it.
+Like `test:e2e`, it starts its own servers and replaces `frontend/.next`.
+
 ## Branches and commits
 
 Branch from `master` and name the branch after the kind of change:

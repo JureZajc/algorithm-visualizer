@@ -8,7 +8,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
-    // Playwright runs the browser tests in e2e/.
-    exclude: [...configDefaults.exclude, "e2e/**"],
+    // Playwright runs the browser tests in e2e/ and the README screenshots in screenshots/.
+    exclude: [...configDefaults.exclude, "e2e/**", "screenshots/**"],
   },
 });

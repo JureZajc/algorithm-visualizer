@@ -236,7 +236,8 @@ algorithm-visualizer/
 │   ├── learning/         # Learning mode questions and checkpoint selection
 │   ├── lib/              # Input parsing, presets, API client, and URL state
 │   ├── tests/            # Vitest
-│   └── e2e/              # Playwright
+│   ├── e2e/              # Playwright
+│   └── screenshots/      # Retakes the images in docs/images: npm run screenshots
 ├── docs/                 # Guides, plans, and README images
 └── scripts/dev.py        # Setup, dev servers, and checks for both projects
 ```
