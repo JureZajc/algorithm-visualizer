@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrayBars } from "@/components/array-bars";
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
-import { ActionRow, Alert, Button, ControlPanel, FormField, inputClassName, SpeedField, type LegendItem } from "@/components/ui-primitives";
+import { ActionRow, Alert, Button, ControlPanel, InputField, labelOptions, presetOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
 import { VisualizerStats } from "@/components/visualizer-stats";
 import { VisualizerWorkspace } from "@/components/visualizer-workspace";
@@ -124,23 +124,10 @@ export function SearchingVisualizer({ initialQuery, onQueryChange, ...props }: M
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-5" label="Searching controls">
-      <FormField label="Searching algorithm">
-        <select className={inputClassName()} value={algorithm} disabled={playback.isPlaying || isLoading} onChange={(event) => changeAlgorithm(event.target.value as SearchingAlgorithm)}>
-          {Object.entries(SEARCHING_ALGORITHM_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </FormField>
-      <FormField label="Sample preset">
-        <select className={inputClassName()} value={presetId} disabled={playback.isPlaying || isLoading} onChange={(event) => loadPreset(event.target.value)}>
-          <option value="" disabled>Choose a preset</option>
-          {SEARCHING_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}
-        </select>
-      </FormField>
-      <FormField error={targetValidation.error} helperText="Use an integer target." label="Target value" messageId="search-target-validation">
-        <input aria-describedby="search-target-validation" aria-invalid={targetValidation.error !== null} className={inputClassName(targetValidation.error !== null)} type="number" value={targetInput} disabled={playback.isPlaying || isLoading} onChange={(event) => { setTargetInput(event.target.value); setPresetId(""); run.clearError(); playback.reset(); }} />
-      </FormField>
-      <FormField error={countValidation.error} helperText="Use 5 to 40 values." label="Random values" messageId="search-count-validation">
-        <input aria-describedby="search-count-validation" aria-invalid={countValidation.error !== null} className={inputClassName(countValidation.error !== null)} type="number" min={5} max={40} value={countDraft} disabled={playback.isPlaying || isLoading} onBlur={commitCount} onChange={(event) => setCountDraft(event.target.value)} />
-      </FormField>
+      <SelectField label="Searching algorithm" options={labelOptions(SEARCHING_ALGORITHM_LABELS)} value={algorithm} disabled={playback.isPlaying || isLoading} onChange={changeAlgorithm} />
+      <SelectField label="Sample preset" options={presetOptions(SEARCHING_PRESETS)} placeholder="Choose a preset" value={presetId} disabled={playback.isPlaying || isLoading} onChange={loadPreset} />
+      <InputField error={targetValidation.error} helperText="Use an integer target." label="Target value" type="number" value={targetInput} disabled={playback.isPlaying || isLoading} onChange={(event) => { setTargetInput(event.target.value); setPresetId(""); run.clearError(); playback.reset(); }} />
+      <InputField error={countValidation.error} helperText="Use 5 to 40 values." label="Random values" type="number" min={5} max={40} value={countDraft} disabled={playback.isPlaying || isLoading} onBlur={commitCount} onChange={(event) => setCountDraft(event.target.value)} />
       <SpeedField min={80} max={1000} step={20} value={speed} onChange={setSpeed} />
       <ActionRow className="md:col-span-2 xl:col-span-5">
         <Button disabled={playback.isPlaying || isLoading || countValidation.error !== null} onClick={() => generate(commitCount())}>Generate numbers</Button>
