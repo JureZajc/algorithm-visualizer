@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, HTMLAttributes, ReactNode } from "react";
+import { useId, type ComponentPropsWithRef, type HTMLAttributes, type ReactNode } from "react";
 
 type PanelVariant = "default" | "control" | "visualization" | "subtle" | "warning" | "accent";
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "soft";
@@ -273,6 +273,116 @@ export function FormField({
         </InlineMessage>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * The id a field's message renders with, and the control's `aria-describedby`, which points at
+ * the message only while there is one.
+ */
+function useFieldMessage(messageId: string | undefined, error: string | null | undefined, helperText: string | undefined) {
+  const generatedId = useId();
+  const id = messageId ?? generatedId;
+  return { describedBy: error || helperText ? id : undefined, id };
+}
+
+/** One option of a `SelectField`. */
+export interface SelectOption<T extends string = string> {
+  label: string;
+  value: T;
+}
+
+/** The options for a labels record, such as `{ bubble_sort: "Bubble Sort" }`, in its key order. */
+export function labelOptions<T extends string>(labels: Record<T, string>): SelectOption<T>[] {
+  return (Object.entries(labels) as Array<[T, string]>).map(([value, label]) => ({ label, value }));
+}
+
+/** A labelled select. `onChange` receives the chosen option's value. */
+export function SelectField<T extends string>({
+  className,
+  disabled,
+  error,
+  helperText,
+  label,
+  messageId,
+  onChange,
+  options,
+  placeholder,
+  value,
+}: {
+  /** Layout classes for the field, such as a column span. */
+  className?: string;
+  disabled?: boolean;
+  error?: string | null;
+  helperText?: string;
+  label: ReactNode;
+  /** The message's id. One is generated when it is left out. */
+  messageId?: string;
+  onChange: (value: T) => void;
+  options: readonly SelectOption<T>[];
+  /** A disabled first option, such as "Choose a preset", which shows while `value` is "". */
+  placeholder?: string;
+  value: T | "";
+}) {
+  const message = useFieldMessage(messageId, error, helperText);
+  const isInvalid = Boolean(error);
+  return (
+    <FormField className={className} error={error} helperText={helperText} label={label} messageId={message.id}>
+      <select
+        aria-describedby={message.describedBy}
+        aria-invalid={isInvalid || undefined}
+        className={inputClassName(isInvalid)}
+        disabled={disabled}
+        value={value}
+        // The placeholder is disabled, so every value a person can choose is an option's.
+        onChange={(event) => onChange(event.target.value as T)}
+      >
+        {placeholder === undefined ? null : <option value="" disabled>{placeholder}</option>}
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
+        ))}
+      </select>
+    </FormField>
+  );
+}
+
+/**
+ * A labelled input with an optional helper text or error below it. It sets the input's
+ * `aria-describedby`, `aria-invalid`, and invalid styling, and passes every other prop to the input.
+ */
+export function InputField({
+  className,
+  error,
+  helperText,
+  invalid,
+  label,
+  messageId,
+  ...inputProps
+}: Omit<ComponentPropsWithRef<"input">, "aria-describedby" | "aria-invalid" | "className"> & {
+  /** Layout classes for the field, such as a column span. */
+  className?: string;
+  error?: string | null;
+  helperText?: string;
+  /**
+   * Marks the input invalid while its message stays helper text, as when an error shown on
+   * another field involves this one. Defaults to whether there is an error.
+   */
+  invalid?: boolean;
+  label: ReactNode;
+  /** The message's id. One is generated when it is left out. */
+  messageId?: string;
+}) {
+  const message = useFieldMessage(messageId, error, helperText);
+  const isInvalid = invalid ?? Boolean(error);
+  return (
+    <FormField className={className} error={error} helperText={helperText} label={label} messageId={message.id}>
+      <input
+        aria-describedby={message.describedBy}
+        aria-invalid={isInvalid || undefined}
+        className={inputClassName(isInvalid)}
+        {...inputProps}
+      />
+    </FormField>
   );
 }
 
