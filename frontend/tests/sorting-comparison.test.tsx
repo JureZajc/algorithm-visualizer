@@ -33,6 +33,10 @@ function description(element: HTMLElement) {
   return document.getElementById(id!)?.textContent;
 }
 
+function numbers(count: number) {
+  return Array.from({ length: count }, (_, index) => index + 1);
+}
+
 beforeEach(() => {
   for (const mock of Object.values(api)) vi.mocked(mock).mockReset();
 });
@@ -59,6 +63,22 @@ describe("Compare step count chart", () => {
   it("names every algorithm that ties for the fewest", async () => {
     const chart = await compare(40, 90, 40);
     expect(description(chart)).toBe("Bubble Sort took 40 steps, Selection Sort 90, and Insertion Sort 40. Bubble Sort and Insertion Sort tied for the fewest.");
+  });
+});
+
+describe("Compare shared input", () => {
+  it("states the count when every value fits", () => {
+    render(<SortingComparison {...props} initialQuery={`numbers=${numbers(18).join(",")}`} />);
+    expect(screen.getByText("18 values")).toBeTruthy();
+    expect(screen.getByText(`[${numbers(18).join(", ")}]`)).toBeTruthy();
+    expect(screen.queryByText(/^Showing/)).toBeNull();
+  });
+
+  it("says how many values it hides past the first 18", () => {
+    render(<SortingComparison {...props} initialQuery={`numbers=${numbers(40).join(",")}`} />);
+    expect(screen.getByText("Showing 18 of 40 values")).toBeTruthy();
+    expect(screen.getByText(`[${numbers(18).join(", ")}, …]`)).toBeTruthy();
+    expect(screen.queryByText("40 values")).toBeNull();
   });
 });
 

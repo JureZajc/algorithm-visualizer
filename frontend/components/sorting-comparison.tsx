@@ -41,6 +41,8 @@ const DEFAULT_SELECTION: SortingAlgorithm[] = [
   "selection_sort",
   "insertion_sort",
 ];
+/** The shared input preview lists this many values and says how many it leaves out. */
+const PREVIEW_LIMIT = 18;
 
 interface ComparisonResult {
   algorithm: SortingAlgorithm;
@@ -344,14 +346,18 @@ function describeStepCounts(results: ComparisonResult[], fewestSteps: number | n
 }
 
 function SharedInputPreview({ numbers }: { numbers: number[] }) {
-  const preview = numbers.length > 18
-    ? `${numbers.slice(0, 18).join(", ")}...`
-    : numbers.join(", ");
+  const isTruncated = numbers.length > PREVIEW_LIMIT;
+  const shown = isTruncated ? numbers.slice(0, PREVIEW_LIMIT) : numbers;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-      <ValueLabel>Shared input</ValueLabel>
-      <span className="break-words font-mono text-xs font-medium text-slate-800">[{preview}]</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <ValueLabel>Shared input</ValueLabel>
+        <span className="mb-1 text-xs font-bold text-slate-500">
+          {isTruncated ? `Showing ${PREVIEW_LIMIT} of ${numbers.length} values` : `${numbers.length} values`}
+        </span>
+      </div>
+      <span className="break-words font-mono text-xs font-medium text-slate-800">[{shown.join(", ")}{isTruncated ? ", …" : ""}]</span>
     </div>
   );
 }
