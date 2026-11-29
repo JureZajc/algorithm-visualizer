@@ -10,6 +10,7 @@ import { HashTablesVisualizer } from "@/components/hash-tables-visualizer";
 import { SearchingVisualizer } from "@/components/searching-visualizer";
 import { SortingComparison } from "@/components/sorting-comparison";
 import { SortingVisualizer } from "@/components/sorting-visualizer";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { TreesVisualizer } from "@/components/trees-visualizer";
 import { fetchAlgorithms } from "@/lib/api";
 import { categoryQuery, createInputMemory, replaceQuery } from "@/lib/url-state";
@@ -59,7 +60,7 @@ export function AlgorithmVisualizer() {
 
   return (
     <main className="mx-auto min-h-screen w-[min(1240px,calc(100%-24px))] py-6 sm:w-[min(1240px,calc(100%-40px))] sm:py-10">
-      <header className="mb-6">
+      <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
           <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-indigo-600">Open source learning tool</p>
           <h1 className="mb-3 text-[clamp(2.25rem,5vw,4rem)] font-black leading-[0.92] tracking-normal text-slate-950">Algorithm<br className="hidden sm:block" /> Visualizer</h1>
@@ -69,6 +70,7 @@ export function AlgorithmVisualizer() {
             Interactive step by step
           </div>
         </div>
+        <ThemeSwitcher />
       </header>
 
       {/* Reading the query renders this part in the browser only, so the page stays prerendered. */}
