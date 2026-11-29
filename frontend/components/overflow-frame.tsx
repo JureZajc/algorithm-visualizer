@@ -29,6 +29,7 @@ export function OverflowFrame({
   children,
   className,
   focusable = true,
+  footer,
   label,
 }: {
   /** Short text shown above the frame, beside the hint, such as an item count. */
@@ -37,6 +38,8 @@ export function OverflowFrame({
   /** Classes for the scrolling element: size caps, border, background, padding. */
   className?: string;
   focusable?: boolean;
+  /** Shown below the frame, outside the scroller, such as a summary of the current step. */
+  footer?: ReactNode;
   /** Accessible name of the frame while it is a tab stop. */
   label: string;
 }) {
@@ -103,6 +106,7 @@ export function OverflowFrame({
       >
         {children}
       </div>
+      {footer}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { ActionHalo } from "@/components/action-halo";
 import { OverflowFrame } from "@/components/overflow-frame";
+import { StateSummary, treeSummary } from "@/components/state-summary";
 import type { LegendTone } from "@/components/ui-primitives";
 import { useVisualizationDescriptionId } from "@/components/visualization-description";
 import type { TreeNode, TreeStep, TreeStepType } from "@/types/trees";
@@ -106,6 +107,7 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
   return (
     <OverflowFrame
       className="max-h-[min(75vh,720px)] rounded-2xl border border-slate-200 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.10),transparent_64%)] shadow-inner"
+      footer={step ? <StateSummary parts={treeSummary(step)} /> : null}
       label="Binary search tree"
     >
       {/* Never narrower than the layout, so large trees scroll instead of shrinking their nodes. */}

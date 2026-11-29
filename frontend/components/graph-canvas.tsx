@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 import { ActionHalo } from "@/components/action-halo";
 import { OverflowFrame } from "@/components/overflow-frame";
+import { graphSummary, StateSummary } from "@/components/state-summary";
 import type { LegendTone } from "@/components/ui-primitives";
 import { useVisualizationDescriptionId } from "@/components/visualization-description";
 import type { GraphEdge, GraphNodePosition, GraphStep, GraphStepType } from "@/types/graph";
@@ -209,6 +210,7 @@ export function GraphCanvas({
     <OverflowFrame
       className="rounded-2xl border border-slate-200 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.10),transparent_64%)] shadow-inner"
       focusable={!canPlaceNode}
+      footer={step ? <StateSummary parts={graphSummary(step)} /> : null}
       label="Graph"
     >
       {/* A readable minimum width; narrow screens scroll the graph instead of shrinking it. */}
