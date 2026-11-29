@@ -19,7 +19,8 @@ A FastAPI backend runs the algorithm and returns every intermediate state. A Nex
 - **Compare.** Run two to four sorting algorithms on one array and compare their steps, comparisons, swaps, and overwrites.
 - **Custom graphs.** Place nodes, add weighted edges, choose a start and a target, and import or export the graph as JSON.
 - **Links that reopen your setup.** The address keeps the category, algorithm, and input; opening it fills in the controls without starting a run. Each category also remembers its last input for the session.
-- **Keyboard and screen reader support.** The controls, the graph canvas, and the maze and Sudoku grids work from the keyboard. Screen readers hear a step when playback rests, not on every autoplay tick, and animations stop when the system asks for reduced motion. The end-to-end tests run axe on every category.
+- **Light and dark themes.** The page follows your system's setting until you pick Light or Dark, and it remembers the pick.
+- **Keyboard and screen reader support.** The controls, the graph canvas, and the maze and Sudoku grids work from the keyboard. Screen readers hear a step when playback rests, not on every autoplay tick, and animations stop when the system asks for reduced motion. The end-to-end tests run axe on every category, in both themes.
 
 ## Showcase
 
@@ -184,7 +185,7 @@ python scripts/dev.py check
 
 This runs Ruff on the backend and the development helper, mypy on the backend, and pytest, then ESLint, Vitest, and a production build of the frontend. `python scripts/dev.py check-clean` runs the same checks after reinstalling both projects from their lockfiles.
 
-The end-to-end tests are separate. They run each category, Compare included, against the real backend in Chromium, and fail on serious or critical axe findings. After `setup`, install the browser once and run them from `frontend`:
+The end-to-end tests are separate. They run each category, Compare included, against the real backend in Chromium, in the light and the dark theme, and fail on serious or critical axe findings. After `setup`, install the browser once and run them from `frontend`:
 
 ```bash
 npx playwright install chromium

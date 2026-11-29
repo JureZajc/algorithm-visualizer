@@ -31,7 +31,7 @@ interface Edge {
 type TreeTone = Extract<LegendTone, "amber" | "violet" | "sky" | "emerald" | "indigo" | "rose" | "fuchsia">;
 
 const NODE_CLASSES: Record<TreeTone | "default", { node: string; text: string }> = {
-  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-slate-950" },
+  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-black" },
   violet: { node: "fill-violet-500 stroke-violet-700", text: "fill-white" },
   sky: { node: "fill-sky-500 stroke-sky-700", text: "fill-white" },
   emerald: { node: "fill-emerald-500 stroke-emerald-700", text: "fill-white" },

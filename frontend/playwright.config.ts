@@ -39,7 +39,11 @@ export default defineConfig({
     baseURL: frontendUrl,
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    // The smoke suite again with a dark system theme, so its axe scans check the dark colors.
+    { name: "chromium-dark", testMatch: "smoke.spec.ts", use: { ...devices["Desktop Chrome"], colorScheme: "dark" } },
+  ],
   // Both servers are started for the run and stopped after it, never reused,
   // so a running `python scripts/dev.py dev` is left alone.
   webServer: [

@@ -21,6 +21,8 @@ export default defineConfig({
         // 1280px is the widest layout's breakpoint; 2x keeps text sharp on high-density screens.
         viewport: { width: 1280, height: 900 },
         deviceScaleFactor: 2,
+        // The README shows the light theme.
+        colorScheme: "light",
         reducedMotion: "reduce",
       },
     },
