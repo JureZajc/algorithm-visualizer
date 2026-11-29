@@ -1,134 +1,136 @@
 # Algorithm Visualizer
 
-An interactive educational application for understanding algorithms through step-by-step visualization. Instead of only seeing the final answer, you can follow each comparison, traversal, table update, recursive choice, and data-structure change as it happens.
+Step through 41 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
 
-![Algorithm Visualizer showing Bubble Sort in progress with playback controls and synchronized pseudocode](docs/images/algorithm-visualizer-overview.png)
+![Insertion Sort paused on step 31 of 73: the bar chart highlights the value just inserted, and the pseudocode panel highlights "insert the value into the open position"](docs/images/algorithm-visualizer-overview.png)
+
+[Features](#features) · [Showcase](#showcase) · [Algorithms](#supported-algorithms) · [Run it locally](#local-development) · [API](#api)
 
 ## Overview
 
-Algorithm Visualizer pairs a FastAPI backend with a Next.js frontend. The backend turns an algorithm run into an ordered series of execution states; the frontend animates those states alongside the matching pseudocode, explanation, complexity information, and live run details.
-
-The project spans arrays, hash tables, trees, graphs, dynamic programming, and backtracking, making it both a learning tool and a full-stack portfolio project.
+A FastAPI backend runs the algorithm and returns every intermediate state. A Next.js frontend plays those states back as a timeline, next to the matching pseudocode line, a description of the step, the algorithm's complexity, and the run's statistics. You can play the timeline, step through it in either direction, or jump to any step.
 
 ## Features
 
-- Follow an algorithm automatically or move one step at a time with play, pause, previous, next, first, last, restart, reset, seek, and speed controls.
-- Control playback from the keyboard: Space plays or pauses, Left and Right step, and Home and End jump to the first and last step. Screen readers hear steps you move to, pauses, and completion rather than every autoplay frame, and animations stop when the system asks for reduced motion.
-- Enable Learning mode to predict algorithm behavior before selected execution steps, receive feedback, and track your score and streak.
-- See the active pseudocode line, current operation, progress, elapsed time, result, and algorithm-specific state together.
-- Review descriptions, best/average/worst time complexity, space complexity, and implementation notes for every algorithm.
-- Start quickly with curated examples, generate random arrays, or enter problem-specific values manually.
-- Share a link to what you are exploring: the address keeps the category, algorithm, and input, and opening it fills in the controls without starting a run. Each category also remembers its last input for the session when you switch away and back.
-- Compare two to four sorting algorithms on the same input using step, comparison, swap, overwrite, and average-complexity metrics.
-- Explore graph traversals, shortest paths, topological ordering, and minimum spanning trees on weighted presets or a custom graph.
-- Build custom directed or undirected graphs, edit edge weights, choose endpoints, and import, copy, or export graph JSON.
-- Watch dedicated array, table, grid, chessboard, tree, graph, hash-bucket, and probing visualizations rather than a one-size-fits-all animation.
+- **Playback you control.** Play, pause, step forward and back, jump to the first or last step, drag to any step, and change the speed. Space plays or pauses, the Left and Right arrows step, and Home and End jump to the ends.
+- **A view for each kind of data.** Bars for arrays, a canvas for graphs, a drawn tree, buckets and slots for hash tables, a table for dynamic programming, and a chessboard, a maze, or a Sudoku grid for backtracking. Each view has a legend for its colors.
+- **The state in words.** A line under the graph, tree, hash table, and DP table summarizes the current step, for example "Frontier: B, E · Visited: A, C".
+- **Learning mode.** Answer a question before selected steps, get the reason for the answer, and track your score, streak, and best score.
+- **Compare.** Run two to four sorting algorithms on one array and compare their steps, comparisons, swaps, and overwrites.
+- **Custom graphs.** Place nodes, add weighted edges, choose a start and a target, and import or export the graph as JSON.
+- **Links that reopen your setup.** The address keeps the category, algorithm, and input; opening it fills in the controls without starting a run. Each category also remembers its last input for the session.
+- **Keyboard and screen reader support.** The controls, the graph canvas, and the maze and Sudoku grids work from the keyboard. Screen readers hear a step when playback rests, not on every autoplay tick, and animations stop when the system asks for reduced motion. The end-to-end tests run axe on every category.
 
-### Interactive learning
+## Showcase
 
-Learning mode supports Bubble Sort, Selection Sort, Insertion Sort, Linear Search,
-Binary Search, BST Insert, BST Search, BFS, DFS, Fibonacci DP, N-Queens, and all
-four Hash Tables operations: insert and search with separate chaining or linear
-probing. Hash Tables asks which bucket a key hashes to only for non-negative
-integer keys; string keys hash by the sum of their character codes.
-Enable it within the visualizer before starting a run:
+### Predict the next step
 
-```text
-Run visualization → pause at a learning checkpoint → predict the next step
-                 → receive feedback → Continue to reveal the step
-```
+With Learning mode on, playback stops before selected steps and asks what happens next. After you answer, the panel explains why, and Continue reveals the step.
 
-Runs include up to eight checkpoints. Play, Next, Last, and forward seeking stop
-before unanswered checkpoints. Submit an answer or skip, then press Continue;
-autoplay resumes only if it was playing before the question. Previous and First
-let you revisit earlier steps without earning points again.
+![Binary Search in Learning mode: the question "What is the next search action?" answered correctly with "Check a midpoint in the right half", above the paused bar chart](docs/images/learning-mode.png)
 
-Accuracy counts submitted answers only. Skipping awards no points and resets the
-current streak. Restart/Replay starts a fresh learning session; pausing preserves
-it. Turning Learning mode off keeps your score, but checkpoints passed with the
-mode off cannot subsequently earn points. Other algorithms continue to support
-normal visualization.
+### Compare sorting algorithms
 
-Progress within a run stays in memory. When a session reaches the last step, its
-score becomes the algorithm's best score if it has more correct answers than the
-saved one, or the same number from fewer submitted answers. The panel shows the
-best score for the selected algorithm. Best scores are saved in the browser's
-`localStorage`; if storage is unavailable, they last until the page is reloaded.
+Run up to four algorithms on the same array. Each one gets a card of counts, and a chart, also described in text, shows which took the fewest steps.
+
+![Compare with Bubble, Insertion, Merge, and Quick Sort selected: four result cards and a step count chart that marks Quick Sort as the fewest](docs/images/sorting-comparison.png)
+
+### Find shortest paths
+
+Dijkstra's algorithm on the weighted sample graph. The current action is drawn in amber, and each node it has reached shows its distance so far.
+
+![Dijkstra's algorithm updating the distance to E to 5, with the frontier, visited nodes, distances, and the summary "Frontier: B, E · Visited: A, C"](docs/images/graph-visualization.png)
+
+### Build a custom graph
+
+Add nodes on the canvas, connect them with weighted edges, and set the graph type, start, and target. Graphs can be exported, copied, or loaded as JSON.
+
+![The custom graph editor with seven nodes, a list of weighted edges, run settings, and the import and export panel](docs/images/graph-editor.png)
+
+### Balance an AVL tree
+
+AVL Tree Insert shows each node's height and balance factor. The summary names the insertion path, the imbalanced node, and the rotation that restores balance.
+
+![AVL Tree Insert finding node 10 imbalanced with balance factor -2, and the summary "Path: 8 → 10 → 14 → 13 · Imbalanced: 10 · Rotation: right-left on 10, 14, 13"](docs/images/trees-avl-rotation.png)
+
+### Probe a hash table
+
+Linear probing in a table of 10 slots. Key 19 hashes to slot 9, which is taken, so the probe wraps around to slot 0.
+
+![Insert with linear probing: slot 9 marked as the hash, slot 0 active, and the summary "Key: 19 · Slot 0: empty · Probed: 9 → 0"](docs/images/hash-table-probing.png)
+
+### Fill a dynamic programming table
+
+The active cell and the cells it reads are highlighted as Longest Common Subsequence fills its table.
+
+![Longest Common Subsequence table with the active cell [D, C] = 2 and the two cells it reads, [C, C] and [D, A], beside the pseudocode](docs/images/dynamic-programming.png)
+
+### Backtrack through a Sudoku
+
+The solver tries a digit, marks the cells it conflicts with, and removes the digit when the branch fails.
+
+![Sudoku Solver trying 2 at row 2, column 7, with the three conflicting 2s outlined in red](docs/images/backtracking-visualization.png)
 
 ## Supported Algorithms
 
-The metadata catalog and API currently expose 41 algorithms across seven categories.
+The metadata catalog and the API expose 41 algorithms in seven categories.
 
 | Category | Algorithms |
 | --- | --- |
 | Sorting | Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Shell Sort, Cocktail Shaker Sort, Gnome Sort, Comb Sort, Counting Sort |
 | Searching | Linear Search, Binary Search |
-| Hash Tables | Insert — Separate Chaining, Search — Separate Chaining, Insert — Linear Probing, Search — Linear Probing |
+| Hash Tables | Insert - Separate Chaining, Search - Separate Chaining, Insert - Linear Probing, Search - Linear Probing |
 | Trees | BST Insert, AVL Tree Insert, BST Search, Inorder Traversal, Preorder Traversal, Postorder Traversal |
 | Graph / Pathfinding | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, A* Search, Topological Sort, Kruskal's Minimum Spanning Tree, Prim's Minimum Spanning Tree |
 | Dynamic Programming | Fibonacci DP, Coin Change, 0/1 Knapsack, Longest Common Subsequence, Edit Distance, Grid Unique Paths |
 | Backtracking | N-Queens, Maze Solver, Permutations, Subsets, Sudoku Solver |
 
-Binary Search uses an ascending array. Dijkstra and A* require non-negative weights, Topological Sort runs on a directed graph, and the minimum-spanning-tree algorithms run on an undirected graph. The interface applies or explains these constraints when you switch algorithms.
+Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negative weights, Topological Sort runs on a directed graph, and the minimum spanning tree algorithms run on an undirected graph. The interface applies or explains these rules when you switch algorithms.
 
-## Showcase
+### Interactive learning
 
-### Compare sorting algorithms
+Learning mode supports Bubble Sort, Selection Sort, Insertion Sort, Linear Search, Binary Search, BST Insert, BST Search, BFS, DFS, Fibonacci DP, N-Queens, and all four Hash Tables operations. Turn it on before you start a run:
 
-Run multiple algorithms against one shared array and compare the work each one performs.
+```text
+Start a run → playback stops before a checkpoint → answer or skip
+            → read the explanation → Continue reveals the step
+```
 
-![Sorting comparison showing Bubble Sort, Selection Sort, and Insertion Sort metrics with a step-count chart](docs/images/sorting-comparison.png)
+- A run has up to eight checkpoints, spread over the run and varied by question type.
+- Play, Next, Last, and seeking forward stop before an unanswered checkpoint. After Continue, autoplay resumes only if it was playing before the question.
+- Previous and First revisit earlier steps without earning points again.
+- Accuracy counts submitted answers only. Skipping earns nothing and resets the streak.
+- Restart starts a new learning session; pausing keeps the current one. Turning Learning mode off keeps your score, but checkpoints passed while it was off earn nothing.
+- Hash Tables asks which bucket a key hashes to only for non-negative integer keys, because string keys hash by the sum of their character codes.
 
-### Explore weighted graphs
-
-Follow Dijkstra's distance updates while the active frontier, edge weights, path costs, and pseudocode remain visible.
-
-![Dijkstra visualization on a weighted graph with an active frontier node and synchronized pseudocode](docs/images/graph-visualization.png)
-
-### Build a custom graph
-
-Create nodes and edges, edit weights and run settings, then share the graph through JSON import and export.
-
-![Custom graph editor populated with nodes, weighted edges, endpoints, and import-export controls](docs/images/graph-editor.png)
-
-### Inspect dynamic programming tables
-
-See the active cell and its dependencies as a table is filled from smaller subproblems.
-
-![Longest Common Subsequence table with active and related cells highlighted beside pseudocode](docs/images/dynamic-programming.png)
-
-### Follow backtracking decisions
-
-Watch recursive choices, conflicts, removals, and solutions on visual problem state such as an N-Queens board.
-
-![N-Queens visualization paused on a queen placement with the corresponding pseudocode line highlighted](docs/images/backtracking-visualization.png)
+When a session reaches the last step, its score becomes the algorithm's best score if it has more correct answers than the saved one, or as many from fewer submitted answers. Best scores are kept in the browser's `localStorage`; if storage is unavailable, they last until the page reloads.
 
 ## How It Works
 
 ```text
-Algorithm + input selected in the browser
+Algorithm and input chosen in the browser
                     ↓
              Next.js frontend
                     ↓ HTTP
               FastAPI backend
                     ↓
-        Ordered execution-state snapshots
+     Every intermediate state, in order
                     ↓
 Visualization + pseudocode + run details
 ```
 
-The frontend owns input controls, presets, playback, and the specialized visual components. The backend validates requests, executes the selected algorithm, and returns snapshots with descriptions and, where applicable, a 1-based pseudocode line. The frontend uses those snapshots as a timeline that can be played or inspected in either direction.
+The frontend owns the input controls, presets, playback, and the drawings. The backend validates the request, runs the algorithm, and returns each state with a description and, where it applies, a 1-based pseudocode line. The frontend treats the states as a timeline that it can play or inspect in either direction.
 
-The sorting comparison mode requests the same input for each selected algorithm and summarizes their returned steps. Graph presets and custom-graph editing live in the frontend; graph execution and validation remain in the backend.
+Compare sends the same input once for each selected algorithm and summarizes the steps that come back. Graph presets and the custom graph editor live in the frontend; the backend runs and validates the graph.
 
 ## Tech Stack
 
 | Area | Technologies |
 | --- | --- |
-| Frontend | Next.js, React, TypeScript, Tailwind CSS |
-| Backend | Python, FastAPI, Pydantic, Uvicorn |
-| Quality | pytest, Ruff, ESLint, Vitest, Next.js production builds |
-| Tooling | uv, npm, Python development script, GitHub Actions |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Python 3.12+, FastAPI, Pydantic, Uvicorn |
+| Quality | pytest, Ruff, mypy, ESLint, Vitest, Playwright with axe-core |
+| Tooling | uv, npm, `scripts/dev.py`, GitHub Actions, Dependabot |
 
 ## Local Development
 
@@ -136,102 +138,66 @@ The sorting comparison mode requests the same input for each selected algorithm 
 
 - Python 3.12 or newer
 - [uv](https://docs.astral.sh/uv/)
-- Node.js with npm (CI currently uses Node.js 24)
+- Node.js 24 with npm, the version in `.nvmrc`
 
-From the repository root, install the locked backend and frontend dependencies:
+### Start
+
+From the repository root, install the locked dependencies of both projects, then start both servers:
 
 ```bash
 python scripts/dev.py setup
-```
-
-Start the complete application with the recommended development command:
-
-```bash
 python scripts/dev.py dev
 ```
 
-This starts both the Next.js frontend and FastAPI backend. Ports `3000` and
-`8000` are preferred; if either is occupied, the helper selects the next available
-port and prints the actual frontend, backend, and API docs URLs. It also sets
-`NEXT_PUBLIC_API_URL` to the selected backend URL and configures CORS for the
-selected frontend origin. Press `Ctrl+C` to stop both servers. If either server
-exits unexpectedly, the helper stops the other server as well.
-
-To run the servers individually, use separate terminals:
-
-```bash
-# Terminal 1 — FastAPI
-python scripts/dev.py backend
-```
-
-```bash
-# Terminal 2 — Next.js
-python scripts/dev.py frontend
-```
-
-Each command also selects an available port and prints its URL. When running
-them individually, the frontend defaults to `http://127.0.0.1:8000`; if the
-backend selects a different port, set `NEXT_PUBLIC_API_URL` in the frontend's
-environment to the printed backend URL before starting it. The standalone
-backend helper allows HTTP frontend origins on `localhost` and `127.0.0.1` at
-other ports.
-
-If your system exposes Python as `python3`, replace `python` in the commands above:
-
-```bash
-python3 scripts/dev.py setup
-python3 scripts/dev.py dev
-```
+`dev` prefers ports `3000` and `8000`. If either is taken, it picks the next free port, points the frontend at the backend it started, allows that frontend origin in the backend's CORS settings, and prints the frontend, backend, and API docs URLs. `Ctrl+C` stops both servers, and if one exits, the helper stops the other. If your system exposes Python as `python3`, use that instead.
 
 <details>
-<summary>Run each project manually</summary>
+<summary>Run the servers separately</summary>
+
+Use two terminals:
 
 ```bash
-cd backend
-uv run uvicorn app.main:app --reload
+python scripts/dev.py backend    # FastAPI
+python scripts/dev.py frontend   # Next.js
 ```
+
+Each command picks a free port and prints its URL. The frontend calls `http://127.0.0.1:8000` by default; if the backend started on another port, set `NEXT_PUBLIC_API_URL` to its URL before starting the frontend. The standalone backend accepts HTTP origins on `localhost` and `127.0.0.1` at any port.
+
+Without the helper:
 
 ```bash
-cd frontend
-npm run dev
+cd backend && uv run uvicorn app.main:app --reload
+cd frontend && npm run dev
 ```
 
-Manual commands do not use the helper's port selection or coordinated URL/CORS
-configuration. Set `NEXT_PUBLIC_API_URL` for a custom backend URL and
-`CORS_ORIGINS` (comma-separated exact origins) for a custom frontend origin.
-Without development overrides, backend CORS retains the two port-3000 loopback
-origins; deployments can set `CORS_ORIGINS` to their frontend origin.
+These commands skip the helper's port selection and URL and CORS setup. Set `NEXT_PUBLIC_API_URL` for another backend URL and `CORS_ORIGINS` (comma-separated exact origins) for another frontend origin. Without overrides, the backend allows the two port-3000 loopback origins.
 
 </details>
 
 ## Validation
 
-Validate with the dependencies already installed:
+Run every check with the dependencies already installed:
 
 ```bash
 python scripts/dev.py check
 ```
 
-This runs Ruff for the backend and development helper, mypy for the backend application code, pytest (including development workflow tests), then ESLint, frontend tests, and a production build. To synchronize both projects from their lockfiles before running the same checks, use:
+This runs Ruff on the backend and the development helper, mypy on the backend, and pytest, then ESLint, Vitest, and a production build of the frontend. `python scripts/dev.py check-clean` runs the same checks after reinstalling both projects from their lockfiles.
 
-```bash
-python scripts/dev.py check-clean
-```
-
-End-to-end smoke tests are separate from `check`. They run one default visualization per category, Compare and Hash Tables included, against the real backend in Chromium. After `setup`, install the browser once and run them from the `frontend` directory:
+The end-to-end tests are separate. They run each category, Compare included, against the real backend in Chromium, and fail on serious or critical axe findings. After `setup`, install the browser once and run them from `frontend`:
 
 ```bash
 npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts its own backend and a production build of the frontend on free ports, and stops both when it finishes. The run replaces `frontend/.next` with a build that points at that stopped backend, so run `npm run build` again before using `npm run start`; `next dev` is not affected.
+Playwright starts its own backend and a production build of the frontend on free ports and stops both at the end. The run replaces `frontend/.next` with a build that points at that stopped backend, so run `npm run build` again before `npm run start`. `next dev` is not affected.
 
-CI runs the same checks on pushes and pull requests to `master`: Ruff, mypy, and pytest for the backend, then ESLint, frontend tests, and a production build on the Node.js version pinned in `.nvmrc` (24). A separate job runs the smoke tests. A development workflow test fails if CI stops running a step of the local `check` command. Dependabot opens weekly update pull requests for the npm, uv, and GitHub Actions dependencies.
+CI runs the same checks on every push and pull request to `master`, with the Node.js version from `.nvmrc`, and runs the end-to-end tests in a separate job. A test fails if CI stops running a step of the local `check` command. Dependabot opens weekly updates for npm, uv, and GitHub Actions.
 
 ## Deployment
 
-The backend and the frontend are hosted separately. The backend ships as a container image that installs from `backend/uv.lock`, runs as an unprivileged user, and serves the API on `$PORT`:
+The backend and the frontend are hosted separately. The backend ships as a container that installs from `backend/uv.lock`, runs as an unprivileged user, and serves the API on `$PORT`:
 
 ```bash
 docker build -t algorithm-visualizer-api backend
@@ -239,11 +205,11 @@ docker run --rm -p 8000:8000 algorithm-visualizer-api
 curl http://localhost:8000/health
 ```
 
-For a public instance, the backend can rate-limit the step endpoints per client, and it caches step responses in memory, since the same input always produces the same steps. The frontend is built with `NEXT_PUBLIC_API_URL` set to the backend's URL. [docs/deployment.md](docs/deployment.md) describes the environment variables, clients behind a proxy, the cache, and how to build and serve the frontend.
+The backend caches step responses in memory, since the same input always produces the same steps, and can rate-limit the step endpoints per client. The frontend is built with `NEXT_PUBLIC_API_URL` set to the backend's URL. [docs/deployment.md](docs/deployment.md) covers the environment variables, clients behind a proxy, the cache, and serving the frontend.
 
 ## API
 
-The FastAPI service exposes the algorithm metadata catalog, random-number generation, and one step-generation endpoint for each visualization family:
+The FastAPI service exposes the algorithm catalog, random-number generation, and one step endpoint per category:
 
 - `GET /algorithms`
 - `POST /numbers/random`
@@ -255,29 +221,37 @@ The FastAPI service exposes the algorithm metadata catalog, random-number genera
 - `POST /dynamic-programming/steps`
 - `POST /backtracking/steps`
 
-Use the interactive OpenAPI interface at the API docs URL printed by the development helper (`http://127.0.0.1:8000/docs` when the preferred port is available). Request examples and response conventions are documented in [docs/api.md](docs/api.md).
+The interactive OpenAPI docs are at the API docs URL that `dev` prints (`http://127.0.0.1:8000/docs` on the default port). [docs/api.md](docs/api.md) has request examples and the response conventions.
 
 ## Project Structure
 
 ```text
 algorithm-visualizer/
-├── backend/          # FastAPI app, algorithm implementations, and tests
-├── frontend/         # Next.js interface and visualization components
-├── docs/             # Supporting documentation and showcase images
-├── scripts/          # Cross-project development workflow
-├── .github/          # Continuous integration configuration
-└── README.md
+├── backend/
+│   ├── app/algorithms/   # One package per category; each step function returns the states
+│   ├── app/routers/      # FastAPI endpoints
+│   └── tests/
+├── frontend/
+│   ├── components/       # Category views, drawings, playback, and shared UI primitives
+│   ├── learning/         # Learning mode questions and checkpoint selection
+│   ├── lib/              # Input parsing, presets, API client, and URL state
+│   ├── tests/            # Vitest
+│   └── e2e/              # Playwright
+├── docs/                 # Guides, plans, and README images
+└── scripts/dev.py        # Setup, dev servers, and checks for both projects
 ```
 
 ## Documentation
 
 - [API guide and request examples](docs/api.md)
+- [Deployment](docs/deployment.md)
+- [Contributing](CONTRIBUTING.md)
 - [UX/UI audit](docs/ux-ui-audit.md)
 - [Next improvements](docs/improvement.md)
 
-## About
+## Contributing
 
-Algorithm Visualizer is an open-source learning and portfolio project focused on making algorithm execution observable, explorable, and easier to reason about. Contributions and issue reports are welcome through the GitHub repository.
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup and the checks to run first.
 
 ## License
 
