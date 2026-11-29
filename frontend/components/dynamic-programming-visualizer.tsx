@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DynamicProgrammingTable } from "@/components/dynamic-programming-table";
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
-import { ActionRow, Button, ControlPanel, FormField, InlineMessage, inputClassName, SpeedField, type LegendItem } from "@/components/ui-primitives";
+import { ActionRow, Button, ControlPanel, InlineMessage, InputField, labelOptions, presetOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
 import { VisualizerStats } from "@/components/visualizer-stats";
 import { VisualizerWorkspace } from "@/components/visualizer-workspace";
@@ -275,32 +275,24 @@ export function DynamicProgrammingVisualizer({ initialQuery, onQueryChange, ...p
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Dynamic programming controls">
-      <FormField label="Dynamic programming algorithm" className="xl:col-span-2">
-        <select
-          className={inputClassName()}
-          value={algorithm}
-          disabled={editingDisabled}
-          onChange={(event) => changeAlgorithm(event.target.value as DynamicProgrammingAlgorithm)}
-        >
-          {Object.entries(DYNAMIC_PROGRAMMING_ALGORITHM_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        className="xl:col-span-2"
+        label="Dynamic programming algorithm"
+        options={labelOptions(DYNAMIC_PROGRAMMING_ALGORITHM_LABELS)}
+        value={algorithm}
+        disabled={editingDisabled}
+        onChange={changeAlgorithm}
+      />
 
-      <FormField label="Sample preset" className="xl:col-span-2">
-        <select
-          className={inputClassName()}
-          value={presetId}
-          disabled={editingDisabled}
-          onChange={(event) => loadPreset(event.target.value)}
-        >
-          <option value="" disabled>Choose a preset</option>
-          {availablePresets.map((preset) => (
-            <option key={preset.id} value={preset.id}>{preset.label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        className="xl:col-span-2"
+        label="Sample preset"
+        options={presetOptions(availablePresets)}
+        placeholder="Choose a preset"
+        value={presetId}
+        disabled={editingDisabled}
+        onChange={loadPreset}
+      />
 
       <SpeedField className="xl:col-span-2" min={80} max={1200} step={20} value={speed} onChange={setSpeed} />
 
@@ -570,21 +562,18 @@ function NumberField({
   disabled: boolean;
   onChange: (value: string) => void;
 }) {
-  const messageId = `dp-${label.toLowerCase().replace(/\s+/g, "-")}-validation`;
   return (
-    <FormField error={error} helperText={`Use ${min} to ${max}.`} label={label} messageId={messageId}>
-      <input
-        aria-describedby={messageId}
-        aria-invalid={error !== undefined}
-        className={inputClassName(error !== undefined)}
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </FormField>
+    <InputField
+      error={error}
+      helperText={`Use ${min} to ${max}.`}
+      label={label}
+      type="number"
+      min={min}
+      max={max}
+      value={value}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value)}
+    />
   );
 }
 
@@ -603,18 +592,15 @@ function TextField({
   disabled: boolean;
   onChange: (value: string) => void;
 }) {
-  const messageId = `dp-${label.toLowerCase().replace(/\s+/g, "-")}-validation`;
   return (
-    <FormField error={error} helperText={helperText} label={label} messageId={messageId}>
-      <input
-        aria-describedby={messageId}
-        aria-invalid={error !== undefined}
-        className={inputClassName(error !== undefined)}
-        type="text"
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </FormField>
+    <InputField
+      error={error}
+      helperText={helperText}
+      label={label}
+      type="text"
+      value={value}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.value)}
+    />
   );
 }
