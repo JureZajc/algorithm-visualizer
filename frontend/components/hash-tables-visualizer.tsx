@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { HashTableView } from "@/components/hash-table-view";
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
-import { ActionRow, Button, ControlPanel, FormField, inputClassName, SpeedField, type LegendItem } from "@/components/ui-primitives";
+import { ActionRow, Button, ControlPanel, InputField, labelOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
 import { Stat, VisualizerStats } from "@/components/visualizer-stats";
 import { VisualizerWorkspace } from "@/components/visualizer-workspace";
@@ -125,70 +125,57 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Hash table controls">
-      <FormField label="Hash table operation" className="xl:col-span-2">
-        <select
-          className={inputClassName()}
-          value={algorithm}
-          disabled={editingDisabled}
-          onChange={(event) => changeAlgorithm(event.target.value as HashTableAlgorithm)}
-        >
-          {Object.entries(HASH_TABLE_ALGORITHM_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </FormField>
-
-      <FormField
+      <SelectField
         className="xl:col-span-2"
-        error={!valuesValidation.ok ? valuesValidation.error : capacityError ?? undefined}
+        label="Hash table operation"
+        options={labelOptions(HASH_TABLE_ALGORITHM_LABELS)}
+        value={algorithm}
+        disabled={editingDisabled}
+        onChange={changeAlgorithm}
+      />
+
+      <InputField
+        className="xl:col-span-2"
+        error={!valuesValidation.ok ? valuesValidation.error : capacityError}
         helperText="Use 1 to 31 comma-separated keys."
         label="Values"
-        messageId="hash-values-validation"
-      >
-        <input
-          className={inputClassName(!valuesValidation.ok || capacityError !== null)}
-          value={valuesInput}
-          disabled={editingDisabled}
-          aria-invalid={!valuesValidation.ok || capacityError !== null}
-          aria-describedby="hash-values-validation"
-          onChange={(event) => {
-            setValuesInput(event.target.value);
-            resetForInputChange();
-          }}
-        />
-      </FormField>
+        value={valuesInput}
+        disabled={editingDisabled}
+        onChange={(event) => {
+          setValuesInput(event.target.value);
+          resetForInputChange();
+        }}
+      />
 
-      <FormField error={tableSizeValidation.ok ? undefined : tableSizeValidation.error} helperText="Use a table size from 2 to 31." label="Table size" messageId="hash-table-size-validation">
-        <input
-          className={inputClassName(!tableSizeValidation.ok || capacityError !== null)}
-          type="number"
-          min={2}
-          max={31}
-          value={tableSizeInput}
-          disabled={editingDisabled}
-          aria-invalid={!tableSizeValidation.ok || capacityError !== null}
-          aria-describedby="hash-table-size-validation"
-          onChange={(event) => {
-            setTableSizeInput(event.target.value);
-            resetForInputChange();
-          }}
-        />
-      </FormField>
+      <InputField
+        error={tableSizeValidation.ok ? undefined : tableSizeValidation.error}
+        helperText="Use a table size from 2 to 31."
+        // The values field shows the capacity error, which this size causes as much as the values do.
+        invalid={!tableSizeValidation.ok || capacityError !== null}
+        label="Table size"
+        type="number"
+        min={2}
+        max={31}
+        value={tableSizeInput}
+        disabled={editingDisabled}
+        onChange={(event) => {
+          setTableSizeInput(event.target.value);
+          resetForInputChange();
+        }}
+      />
 
       {isSearch ? (
-        <FormField error={targetValidation.ok ? undefined : targetValidation.error} helperText="Use a number or string key." label="Target" messageId="hash-target-validation">
-          <input
-            className={inputClassName(!targetValidation.ok)}
-            value={targetInput}
-            disabled={editingDisabled}
-            aria-invalid={!targetValidation.ok}
-            aria-describedby="hash-target-validation"
-            onChange={(event) => {
-              setTargetInput(event.target.value);
-              resetForInputChange();
-            }}
-          />
-        </FormField>
+        <InputField
+          error={targetValidation.ok ? undefined : targetValidation.error}
+          helperText="Use a number or string key."
+          label="Target"
+          value={targetInput}
+          disabled={editingDisabled}
+          onChange={(event) => {
+            setTargetInput(event.target.value);
+            resetForInputChange();
+          }}
+        />
       ) : null}
 
       <SpeedField min={100} max={1200} step={20} value={speed} onChange={setSpeed} />

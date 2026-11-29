@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { StepControls } from "@/components/step-controls";
-import { ActionRow, Button, ControlPanel, FormField, inputClassName, SpeedField } from "@/components/ui-primitives";
+import { ActionRow, Button, ControlPanel, InputField, labelOptions, presetOptions, SelectField, SpeedField } from "@/components/ui-primitives";
 import type { SortingPreset } from "@/lib/array-presets";
 import { validateCountDraft } from "@/lib/sorting-input";
 import { ALGORITHM_LABELS, type SortingAlgorithm } from "@/types/sorting";
@@ -47,54 +47,35 @@ export function VisualizerControls(props: VisualizerControlsProps) {
 
   return (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-4" label="Sorting controls">
-      <FormField label="Sorting algorithm">
-        <select
-          className={inputClassName()}
-          value={props.algorithm}
-          disabled={props.isPlaying || props.isLoading}
-          onChange={(event) =>
-            props.onAlgorithmChange(event.target.value as SortingAlgorithm)
-          }
-        >
-          {Object.entries(ALGORITHM_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        label="Sorting algorithm"
+        options={labelOptions(ALGORITHM_LABELS)}
+        value={props.algorithm}
+        disabled={props.isPlaying || props.isLoading}
+        onChange={props.onAlgorithmChange}
+      />
 
-      <FormField label="Sample preset">
-        <select
-          className={inputClassName()}
-          value={props.presetId}
-          disabled={props.isPlaying || props.isLoading}
-          onChange={(event) => props.onPresetChange(event.target.value)}
-        >
-          <option value="" disabled>Choose a preset</option>
-          {props.presets.map((preset) => (
-            <option key={preset.id} value={preset.id}>{preset.label}</option>
-          ))}
-        </select>
-      </FormField>
+      <SelectField
+        label="Sample preset"
+        options={presetOptions(props.presets)}
+        placeholder="Choose a preset"
+        value={props.presetId}
+        disabled={props.isPlaying || props.isLoading}
+        onChange={props.onPresetChange}
+      />
 
-      <FormField
+      <InputField
         error={countValidation.error}
         helperText="Use 5 to 50 values."
         label="Random values"
-        messageId="sorting-count-validation"
-      >
-        <input
-          aria-describedby="sorting-count-validation"
-          aria-invalid={hasCountError}
-          className={inputClassName(hasCountError)}
-          type="number"
-          min={5}
-          max={50}
-          value={countDraft}
-          disabled={props.isPlaying || props.isLoading}
-          onBlur={commitCount}
-          onChange={(event) => setCountDraft(event.target.value)}
-        />
-      </FormField>
+        type="number"
+        min={5}
+        max={50}
+        value={countDraft}
+        disabled={props.isPlaying || props.isLoading}
+        onBlur={commitCount}
+        onChange={(event) => setCountDraft(event.target.value)}
+      />
 
       <SpeedField min={80} max={1000} step={20} value={props.speed} onChange={props.onSpeedChange} />
 

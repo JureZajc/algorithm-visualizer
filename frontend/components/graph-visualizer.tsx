@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 import { GraphCanvas } from "@/components/graph-canvas";
-import { GraphEditor } from "@/components/graph-editor";
+import { GraphEditor, nodeOptions } from "@/components/graph-editor";
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
-import { ActionRow, Button, ControlPanel, FormField, InlineMessage, inputClassName, SpeedField, type LegendItem } from "@/components/ui-primitives";
+import { ActionRow, Button, ControlPanel, InlineMessage, labelOptions, presetOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
 import { Stat, VisualizerStats } from "@/components/visualizer-stats";
 import { VisualizerWorkspace } from "@/components/visualizer-workspace";
@@ -282,30 +282,13 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
 
   const controls = (
     <ControlPanel className="md:grid-cols-2 xl:grid-cols-6" label="Graph controls">
-      <FormField label="Graph" className="xl:col-span-2">
-        <select className={inputClassName()} value={graphId} disabled={editingDisabled} onChange={(event) => selectGraph(event.target.value)}>
-          {GRAPH_PRESETS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-          <option value={CUSTOM_GRAPH_ID}>Custom graph</option>
-        </select>
-      </FormField>
-      <FormField label="Algorithm" className="xl:col-span-2">
-        <select className={inputClassName()} value={algorithm} disabled={editingDisabled} onChange={(event) => selectAlgorithm(event.target.value as GraphAlgorithm)}>
-          {Object.entries(GRAPH_ALGORITHM_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </FormField>
+      <SelectField className="xl:col-span-2" label="Graph" options={[...presetOptions(GRAPH_PRESETS), { label: "Custom graph", value: CUSTOM_GRAPH_ID }]} value={graphId} disabled={editingDisabled} onChange={selectGraph} />
+      <SelectField className="xl:col-span-2" label="Algorithm" options={labelOptions(GRAPH_ALGORITHM_LABELS)} value={algorithm} disabled={editingDisabled} onChange={selectAlgorithm} />
       {!isCustom && needsStart ? (
-        <FormField label="Start node">
-          <select className={inputClassName()} value={activeGraph.start} disabled={editingDisabled} onChange={(event) => updateGraph((graph) => ({ ...graph, start: event.target.value }))}>
-            {activeGraph.nodes.map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}
-          </select>
-        </FormField>
+        <SelectField label="Start node" options={nodeOptions(activeGraph.nodes)} value={activeGraph.start} disabled={editingDisabled} onChange={(start) => updateGraph((graph) => ({ ...graph, start }))} />
       ) : null}
       {!isCustom && needsTarget ? (
-        <FormField label="Target node">
-          <select className={inputClassName()} value={activeGraph.target} disabled={editingDisabled} onChange={(event) => updateGraph((graph) => ({ ...graph, target: event.target.value }))}>
-            {activeGraph.nodes.map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}
-          </select>
-        </FormField>
+        <SelectField label="Target node" options={nodeOptions(activeGraph.nodes)} value={activeGraph.target} disabled={editingDisabled} onChange={(target) => updateGraph((graph) => ({ ...graph, target }))} />
       ) : null}
       <SpeedField className="xl:col-span-2" min={100} max={1200} step={20} value={speed} onChange={setSpeed} />
       <ActionRow className="md:col-span-2 xl:col-span-4">

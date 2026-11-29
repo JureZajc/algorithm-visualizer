@@ -1,7 +1,17 @@
 import { useState, type FormEvent } from "react";
 
-import { Alert, Button, inputClassName, Panel, textareaClassName } from "@/components/ui-primitives";
+import { Alert, Button, InputField, inputClassName, Panel, SelectField, textareaClassName, type SelectOption } from "@/components/ui-primitives";
 import type { GraphEdge, GraphNodePosition } from "@/types/graph";
+
+/** The options for choosing one of these nodes, each named by its id. */
+export function nodeOptions(nodes: ReadonlyArray<{ id: string }>): SelectOption[] {
+  return nodes.map((node) => ({ label: node.id, value: node.id }));
+}
+
+const GRAPH_TYPE_OPTIONS: SelectOption<"directed" | "undirected">[] = [
+  { label: "Undirected", value: "undirected" },
+  { label: "Directed", value: "directed" },
+];
 
 interface GraphEditorProps {
   nodes: GraphNodePosition[];
@@ -112,10 +122,7 @@ export function GraphEditor({
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <h3 className="mb-3 mt-0 text-sm font-extrabold text-slate-900">1. Nodes</h3>
           <form className="flex gap-2" onSubmit={beginPlacement}>
-            <label className="min-w-0 flex-1 text-xs font-bold text-slate-700">
-              Node ID
-              <input className={`${inputClassName()} mt-2`} value={nodeId} disabled={disabled || pendingNodeId !== null} placeholder="A" onChange={(event) => setNodeId(event.target.value)} />
-            </label>
+            <InputField className="min-w-0 flex-1" label="Node ID" value={nodeId} disabled={disabled || pendingNodeId !== null} placeholder="A" onChange={(event) => setNodeId(event.target.value)} />
             <Button className="mt-6" size="sm" variant="primary" type="submit" disabled={disabled || pendingNodeId !== null}>Add node</Button>
           </form>
           {pendingNodeId ? (
@@ -137,9 +144,9 @@ export function GraphEditor({
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <h3 className="mb-3 mt-0 text-sm font-extrabold text-slate-900">2. Edges</h3>
           <form className="grid grid-cols-2 gap-2" onSubmit={addEdge}>
-            <label className="text-xs font-bold text-slate-700">From<select className={`${inputClassName()} mt-2`} value={source} disabled={disabled || nodes.length < 2} onChange={(event) => setEdgeSource(event.target.value)}>{nodes.map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}</select></label>
-            <label className="text-xs font-bold text-slate-700">To<select className={`${inputClassName()} mt-2`} value={edgeTargetValue} disabled={disabled || nodes.length < 2} onChange={(event) => setEdgeTarget(event.target.value)}>{nodes.filter((node) => node.id !== source).map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}</select></label>
-            <label className="text-xs font-bold text-slate-700">Weight<input className={`${inputClassName()} mt-2`} type="number" step="any" value={edgeWeight} disabled={disabled || nodes.length < 2} onChange={(event) => setEdgeWeight(event.target.value)} /></label>
+            <SelectField label="From" options={nodeOptions(nodes)} value={source} disabled={disabled || nodes.length < 2} onChange={setEdgeSource} />
+            <SelectField label="To" options={nodeOptions(nodes.filter((node) => node.id !== source))} value={edgeTargetValue} disabled={disabled || nodes.length < 2} onChange={setEdgeTarget} />
+            <InputField label="Weight" type="number" step="any" value={edgeWeight} disabled={disabled || nodes.length < 2} onChange={(event) => setEdgeWeight(event.target.value)} />
             <Button className="mt-6" size="sm" variant="soft" type="submit" disabled={disabled || nodes.length < 2}>Add edge</Button>
           </form>
           <div className="mt-3 grid max-h-44 gap-2 overflow-auto">
@@ -175,10 +182,10 @@ export function GraphEditor({
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <h3 className="mb-3 mt-0 text-sm font-extrabold text-slate-900">3. Run settings</h3>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-            <label className="text-xs font-bold text-slate-700">Graph type<select className={`${inputClassName()} mt-2`} value={directed ? "directed" : "undirected"} disabled={disabled || directionLockMessage !== null} onChange={(event) => onDirectedChange(event.target.value === "directed")}><option value="undirected">Undirected</option><option value="directed">Directed</option></select></label>
+            <SelectField label="Graph type" options={GRAPH_TYPE_OPTIONS} value={directed ? "directed" : "undirected"} disabled={disabled || directionLockMessage !== null} onChange={(value) => onDirectedChange(value === "directed")} />
             {directionLockMessage ? <p className="m-0 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold leading-5 text-amber-800">{directionLockMessage}</p> : null}
-            <label className="text-xs font-bold text-slate-700">Start node<select className={`${inputClassName()} mt-2`} value={start} disabled={disabled || nodes.length === 0} onChange={(event) => onStartChange(event.target.value)}>{nodes.map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}</select></label>
-            <label className="text-xs font-bold text-slate-700">Target node<select className={`${inputClassName()} mt-2`} value={target} disabled={disabled || nodes.length === 0} onChange={(event) => onTargetChange(event.target.value)}>{nodes.map((node) => <option key={node.id} value={node.id}>{node.id}</option>)}</select></label>
+            <SelectField label="Start node" options={nodeOptions(nodes)} value={start} disabled={disabled || nodes.length === 0} onChange={onStartChange} />
+            <SelectField label="Target node" options={nodeOptions(nodes)} value={target} disabled={disabled || nodes.length === 0} onChange={onTargetChange} />
           </div>
         </div>
       </div>

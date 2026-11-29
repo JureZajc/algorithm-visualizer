@@ -66,6 +66,11 @@ describe("message roles", () => {
     expect(screen.queryByText("Use an integer target.")).toBeNull();
   });
 
+  it("names the form-field control by its label alone, without the message", () => {
+    render(<FormField label="Target" error="Enter a whole number." messageId="target-message"><input aria-describedby="target-message" /></FormField>);
+    expect(screen.getByRole("textbox", { name: "Target" }).getAttribute("aria-describedby")).toBe("target-message");
+  });
+
   it("exposes metadata and pseudocode loading as statuses", () => {
     render(<>
       <AlgorithmMetadataPanel algorithmId="fibonacci" algorithms={[]} isLoading error={null} />
