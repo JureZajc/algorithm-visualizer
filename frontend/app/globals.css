@@ -24,17 +24,14 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-button,
-input,
-select {
-  font: inherit;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.25);
-  outline-offset: 2px;
+/* The default focus indicator for controls without focus classes; utilities override it. */
+@layer base {
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.25);
+    outline-offset: 2px;
+  }
 }
 
 /* Steps still change, but without animated transitions, pulsing skeletons, or button lift. */

@@ -20,7 +20,7 @@ const buttonBase =
   "inline-flex min-h-11 items-center justify-center rounded-xl font-bold transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0";
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: "bg-indigo-600 text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700 focus-visible:ring-indigo-100",
-  secondary: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-100",
+  secondary: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-indigo-100",
   ghost: "bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-slate-100",
   danger: "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-100",
   soft: "border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 focus-visible:ring-indigo-100",
