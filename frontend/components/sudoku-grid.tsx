@@ -144,7 +144,7 @@ export function SudokuGrid({
                   <input
                     {...(editingDisabled ? {} : roving.cellProps(rowIndex, columnIndex))}
                     aria-label={`Sudoku row ${rowIndex + 1}, column ${columnIndex + 1}`}
-                    className={`relative block aspect-square w-full min-w-0 border-slate-300 text-center font-mono text-lg font-black leading-none transition focus:z-10 focus:outline-none ${borderClass(rowIndex, columnIndex)} ${stateClass} ${editingDisabled ? "cursor-default" : "cursor-text"}`}
+                    className={`relative block aspect-square w-full min-w-0 border-slate-300 text-center font-mono text-lg font-black leading-none transition focus:z-10 ${borderClass(rowIndex, columnIndex)} ${stateClass} ${editingDisabled ? "cursor-default" : "cursor-text"}`}
                     disabled={editingDisabled}
                     inputMode="numeric"
                     maxLength={1}
