@@ -413,25 +413,35 @@ export function SubsectionHeading({ children }: { children: ReactNode }) {
   return <h3 className={joinClasses("mb-2 text-slate-500", eyebrowClasses)}>{children}</h3>;
 }
 
-/** The small uppercase label above a value. */
-export function ValueLabel({ children }: { children: ReactNode }) {
-  return <span className={joinClasses("mb-1 block text-slate-500", eyebrowClasses)}>{children}</span>;
+/** The small uppercase label above a value. Inside a `<dl>`, render it as the `dt`. */
+export function ValueLabel({ as: Element = "span", children }: { as?: "span" | "dt"; children: ReactNode }) {
+  return <Element className={joinClasses("mb-1 block text-slate-500", eyebrowClasses)}>{children}</Element>;
 }
 
-/** A labelled value in a bordered tile. Use the `muted` surface on a white panel. */
+/**
+ * A labelled value in a bordered tile. Use the `muted` surface on a white panel. Set
+ * `inDescriptionList` when the tile sits in a `<dl>`: the label and value become its `dt` and
+ * `dd`, and the tile is the `div` that groups them, which is as deep as a `<dl>` allows.
+ */
 export function MetricTile({
   children,
+  className,
+  inDescriptionList = false,
   label,
   surface = "white",
 }: {
   children: ReactNode;
+  /** Layout classes, such as a column span. */
+  className?: string;
+  inDescriptionList?: boolean;
   label: string;
   surface?: "white" | "muted";
 }) {
+  const Value = inDescriptionList ? "dd" : "span";
   return (
-    <div className={joinClasses("rounded-xl border border-slate-200 px-4 py-3", surface === "muted" ? "bg-slate-50" : "bg-white")}>
-      <ValueLabel>{label}</ValueLabel>
-      <span className="font-mono text-sm font-bold text-slate-900">{children}</span>
+    <div className={joinClasses("rounded-xl border border-slate-200 px-4 py-3", surface === "muted" ? "bg-slate-50" : "bg-white", className)}>
+      <ValueLabel as={inDescriptionList ? "dt" : "span"}>{label}</ValueLabel>
+      <Value className="font-mono text-sm font-bold text-slate-900">{children}</Value>
     </div>
   );
 }
