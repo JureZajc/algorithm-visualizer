@@ -40,24 +40,25 @@ const ROTATION_LABELS: Record<TreeRotationType, string> = {
   right_left: "Right-left rotation",
 };
 
-// The node colors TreeCanvas draws. Comparing is the current action while a value descends.
+// The colors TreeCanvas draws, which tags each element with its tone. Amber is the current action
+// in every step: the halo around each node the step acts on, and the fill of a node it compares,
+// checks, or moves through. The legend test checks every run's drawing against these lists.
 const CURRENT: LegendItem = { label: "Current", tone: "amber" };
 const INSERTED: LegendItem = { label: "Inserted", tone: "violet" };
 const PATH: LegendItem = { label: "Path", tone: "indigo" };
 const VISITED: LegendItem = { label: "Visited", tone: "sky" };
-const TRAVERSAL_LEGEND = [PATH, VISITED];
-const LEGENDS: Record<TreeAlgorithm, LegendItem[]> = {
+const TRAVERSAL_LEGEND = [CURRENT, PATH, VISITED];
+export const LEGENDS: Record<TreeAlgorithm, LegendItem[]> = {
   bst_insert: [CURRENT, INSERTED, PATH, VISITED],
   avl_insert: [
     CURRENT,
     INSERTED,
     PATH,
-    { label: "Balance check", tone: "cyan" },
     { label: "Imbalanced", tone: "rose" },
     { label: "Rotation", tone: "fuchsia" },
     VISITED,
   ],
-  bst_search: [CURRENT, PATH, { label: "Found", tone: "emerald" }, { label: "Not found", tone: "slate" }],
+  bst_search: [CURRENT, PATH, { label: "Found", tone: "emerald" }],
   inorder_traversal: TRAVERSAL_LEGEND,
   preorder_traversal: TRAVERSAL_LEGEND,
   postorder_traversal: TRAVERSAL_LEGEND,

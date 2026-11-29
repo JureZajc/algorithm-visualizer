@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 import { ActionHalo } from "@/components/action-halo";
 import { OverflowFrame } from "@/components/overflow-frame";
+import type { LegendTone } from "@/components/ui-primitives";
 import { useVisualizationDescriptionId } from "@/components/visualization-description";
 import type { GraphEdge, GraphNodePosition, GraphStep, GraphStepType } from "@/types/graph";
 
@@ -45,37 +46,64 @@ export function nextFreeNodePosition(nodes: GraphNodePosition[]) {
   return best;
 }
 
-interface GraphStepClasses {
-  node: string;
-  halo: string;
-  edge: string;
-  markerId: string;
-  weight: string;
-}
+// Every color the graph draws is named by its legend tone, and each element carries that tone in
+// `data-tone`, so a test can check the drawing against GraphVisualizer's legends. Amber is the
+// current action: the halo around each node the step acts on, the edge it acts on, and an acted-on
+// node that has no state yet. The other tones are states that outlast the step.
+type NodeTone = Extract<LegendTone, "amber" | "sky" | "violet" | "emerald" | "teal" | "rose-soft">;
+type EdgeTone = Extract<LegendTone, "amber" | "emerald" | "cyan" | "rose">;
 
-const GRAPH_STEP_CLASSES: Record<GraphStepType, GraphStepClasses> = {
-  visit: { node: "fill-sky-500 stroke-sky-700", halo: "fill-sky-200", edge: "stroke-sky-500", markerId: "arrow-visit", weight: "fill-sky-800" },
-  inspect_edge: { node: "fill-amber-400 stroke-amber-600", halo: "fill-amber-200", edge: "stroke-amber-500", markerId: "arrow-active", weight: "fill-amber-800" },
-  enqueue: { node: "fill-violet-500 stroke-violet-700", halo: "fill-violet-200", edge: "stroke-violet-500", markerId: "arrow-frontier", weight: "fill-violet-800" },
-  dequeue: { node: "fill-amber-400 stroke-amber-600", halo: "fill-amber-200", edge: "stroke-amber-500", markerId: "arrow-active", weight: "fill-amber-800" },
-  push: { node: "fill-violet-500 stroke-violet-700", halo: "fill-violet-200", edge: "stroke-violet-500", markerId: "arrow-frontier", weight: "fill-violet-800" },
-  pop: { node: "fill-amber-400 stroke-amber-600", halo: "fill-amber-200", edge: "stroke-amber-500", markerId: "arrow-active", weight: "fill-amber-800" },
-  relax: { node: "fill-fuchsia-500 stroke-fuchsia-700", halo: "fill-fuchsia-200", edge: "stroke-fuchsia-500", markerId: "arrow-relax", weight: "fill-fuchsia-800" },
-  path_found: { node: "fill-emerald-500 stroke-emerald-700", halo: "fill-emerald-200", edge: "stroke-emerald-500", markerId: "arrow-success", weight: "fill-emerald-800" },
-  not_found: { node: "fill-slate-500 stroke-slate-700", halo: "fill-slate-200", edge: "stroke-slate-500", markerId: "arrow-default", weight: "fill-slate-700" },
-  cycle_detected: { node: "fill-rose-500 stroke-rose-700", halo: "fill-rose-200", edge: "stroke-rose-500", markerId: "arrow-reject", weight: "fill-rose-800" },
-  accept_edge: { node: "fill-emerald-500 stroke-emerald-700", halo: "fill-emerald-200", edge: "stroke-emerald-500", markerId: "arrow-success", weight: "fill-emerald-800" },
-  reject_edge: { node: "fill-rose-500 stroke-rose-700", halo: "fill-rose-200", edge: "stroke-rose-500", markerId: "arrow-reject", weight: "fill-rose-800" },
-  add_to_result: { node: "fill-teal-500 stroke-teal-700", halo: "fill-teal-200", edge: "stroke-teal-500", markerId: "arrow-result", weight: "fill-teal-800" },
-  update_frontier: { node: "fill-cyan-500 stroke-cyan-700", halo: "fill-cyan-200", edge: "stroke-cyan-500", markerId: "arrow-candidate", weight: "fill-cyan-800" },
-  done: { node: "fill-emerald-500 stroke-emerald-700", halo: "fill-emerald-200", edge: "stroke-emerald-500", markerId: "arrow-success", weight: "fill-emerald-800" },
+const NODE_CLASSES: Record<NodeTone | "default", { node: string; text: string }> = {
+  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-slate-950" },
+  sky: { node: "fill-sky-500 stroke-sky-700", text: "fill-white" },
+  violet: { node: "fill-violet-500 stroke-violet-700", text: "fill-white" },
+  emerald: { node: "fill-emerald-500 stroke-emerald-700", text: "fill-white" },
+  teal: { node: "fill-teal-500 stroke-teal-700", text: "fill-white" },
+  "rose-soft": { node: "fill-rose-100 stroke-rose-500", text: "fill-slate-800" },
+  default: { node: "fill-white stroke-slate-500", text: "fill-slate-800" },
 };
 
-const DEFAULT_NODE_CLASSES = "fill-white stroke-slate-500";
-const FRONTIER_NODE_CLASSES = "fill-violet-500 stroke-violet-700";
-const VISITED_NODE_CLASSES = "fill-sky-500 stroke-sky-700";
-const PATH_NODE_CLASSES = "fill-emerald-500 stroke-emerald-700";
-const RESULT_NODE_CLASSES = "fill-teal-500 stroke-teal-700";
+const EDGE_CLASSES: Record<EdgeTone | "default", { edge: string; weight: string; markerId: string }> = {
+  amber: { edge: "stroke-amber-500", weight: "fill-amber-800", markerId: "arrow-active" },
+  emerald: { edge: "stroke-emerald-500", weight: "fill-emerald-800", markerId: "arrow-success" },
+  cyan: { edge: "stroke-cyan-400", weight: "fill-cyan-800", markerId: "arrow-candidate" },
+  rose: { edge: "stroke-rose-500", weight: "fill-rose-800", markerId: "arrow-reject" },
+  default: { edge: "stroke-slate-400", weight: "fill-slate-700", markerId: "arrow-default" },
+};
+
+// The start and target rings, which the path algorithms' legends list.
+const START_RING_TONE: LegendTone = "emerald-soft";
+const TARGET_RING_TONE: LegendTone = "rose-soft";
+
+interface NodeStates {
+  path: string[];
+  result: Set<string>;
+  frontier: Set<string>;
+  visited: Set<string>;
+}
+
+/**
+ * A node's state, or amber while the step acts on a node that has none. A state is more useful
+ * than amber on an acted-on node: its halo already marks it as current, and the fill then shows
+ * what the step did to it, such as joining the frontier.
+ */
+function nodeTone(step: GraphStep | null, nodeId: string, states: NodeStates): NodeTone | null {
+  if (step?.type === "cycle_detected") return "rose-soft";
+  if (states.path.includes(nodeId)) return "emerald";
+  if (states.result.has(nodeId)) return "teal";
+  if (states.frontier.has(nodeId)) return "violet";
+  if (states.visited.has(nodeId)) return "sky";
+  if (step && (step.current === nodeId || step.neighbor === nodeId)) return "amber";
+  return null;
+}
+
+/** The edge the step acts on is amber, unless the step accepted it into the tree or rejected it. */
+function edgeTone(stepType: GraphStepType | null, isActive: boolean, isTreeOrPath: boolean, isCandidate: boolean): EdgeTone | null {
+  if (isActive) return stepType === "reject_edge" ? "rose" : isTreeOrPath ? "emerald" : "amber";
+  if (isTreeOrPath) return "emerald";
+  if (isCandidate) return "cyan";
+  return null;
+}
 
 function edgeKey(source: string, target: string, directed: boolean) {
   return directed ? `${source}->${target}` : [source, target].sort().join("--");
@@ -121,16 +149,17 @@ export function GraphCanvas({
   }, [canPlaceNode]);
 
   const positions = new Map(nodes.map((node) => [node.id, node]));
-  const visited = new Set(step?.visited ?? []);
-  const frontier = new Set(step?.frontier ?? []);
   const path = step?.path ?? [];
-  const result = new Set(step?.result ?? []);
+  const states: NodeStates = {
+    path,
+    result: new Set(step?.result ?? []),
+    frontier: new Set(step?.frontier ?? []),
+    visited: new Set(step?.visited ?? []),
+  };
   const pathEdges = new Set(path.slice(1).map((node, index) => edgeKey(path[index], node, directed)));
   const candidateEdges = edgeKeys(step?.frontier_edges ?? [], false);
   const mstEdges = edgeKeys(step?.mst_edges ?? [], false);
   const activeEdgeKey = step?.edge ? edgeKey(step.edge.source, step.edge.target, directed) : null;
-  const activeClasses = step ? GRAPH_STEP_CLASSES[step.type] : null;
-  const cycleDetected = step?.type === "cycle_detected";
 
   function handleCanvasClick(event: MouseEvent<SVGRectElement>) {
     const svg = event.currentTarget.ownerSVGElement;
@@ -191,14 +220,10 @@ export function GraphCanvas({
         <svg className="block h-auto min-h-[360px] w-full" viewBox="0 0 650 410" role="img" aria-label="Weighted graph algorithm visualization" aria-describedby={descriptionId}>
           <defs>
             <Marker id="arrow-default" colorClass="fill-slate-400" />
-            <Marker id="arrow-visit" colorClass="fill-sky-500" />
             <Marker id="arrow-active" colorClass="fill-amber-500" />
-            <Marker id="arrow-frontier" colorClass="fill-violet-500" />
-            <Marker id="arrow-relax" colorClass="fill-fuchsia-500" />
             <Marker id="arrow-success" colorClass="fill-emerald-500" />
             <Marker id="arrow-reject" colorClass="fill-rose-500" />
-            <Marker id="arrow-result" colorClass="fill-teal-500" />
-            <Marker id="arrow-candidate" colorClass="fill-cyan-500" />
+            <Marker id="arrow-candidate" colorClass="fill-cyan-400" />
           </defs>
 
           <rect
@@ -210,10 +235,10 @@ export function GraphCanvas({
             onClick={isPlacementActive ? handleCanvasClick : undefined}
           />
 
-          {activeClasses
+          {step
             ? nodes
-                .filter((node) => node.id === step?.current || node.id === step?.neighbor)
-                .map((node) => <ActionHalo className={activeClasses.halo} key={`halo-${node.id}`} x={node.x} y={node.y} />)
+                .filter((node) => node.id === step.current || node.id === step.neighbor)
+                .map((node) => <ActionHalo key={`halo-${node.id}`} x={node.x} y={node.y} />)
             : null}
 
           {edges.map((edge, index) => {
@@ -223,82 +248,44 @@ export function GraphCanvas({
 
             const key = edgeKey(edge.source, edge.target, directed);
             const undirectedKey = edgeKey(edge.source, edge.target, false);
-            const isPath = pathEdges.has(key);
-            const isMst = mstEdges.has(undirectedKey);
+            const isTreeOrPath = pathEdges.has(key) || mstEdges.has(undirectedKey);
             const isCandidate = candidateEdges.has(undirectedKey);
-            const isActive = activeEdgeKey === key && activeClasses !== null;
-            const edgeClass = isActive
-              ? activeClasses.edge
-              : isPath || isMst
-                ? "stroke-emerald-500"
-                : isCandidate
-                  ? "stroke-cyan-400"
-                  : "stroke-slate-400";
-            const weightClass = isActive
-              ? activeClasses.weight
-              : isPath || isMst
-                ? "fill-emerald-800"
-                : isCandidate
-                  ? "fill-cyan-800"
-                  : "fill-slate-700";
-            const markerId = isActive
-              ? activeClasses.markerId
-              : isPath || isMst
-                ? "arrow-success"
-                : isCandidate
-                  ? "arrow-candidate"
-                  : "arrow-default";
+            const isActive = activeEdgeKey === key;
+            const tone = edgeTone(step?.type ?? null, isActive, isTreeOrPath, isCandidate);
+            const classes = EDGE_CLASSES[tone ?? "default"];
             const midX = (source.x + targetNode.x) / 2;
             const midY = (source.y + targetNode.y) / 2;
 
             return (
-              <g key={`${edge.source}-${edge.target}-${index}`}>
+              <g data-tone={tone ?? undefined} key={`${edge.source}-${edge.target}-${index}`}>
                 <line
                   x1={source.x}
                   y1={source.y}
                   x2={targetNode.x}
                   y2={targetNode.y}
-                  strokeWidth={isActive ? 7 : isPath || isMst ? 6 : isCandidate ? 4 : 3}
+                  strokeWidth={isActive ? 7 : isTreeOrPath ? 6 : isCandidate ? 4 : 3}
                   strokeDasharray={isCandidate && !isActive ? "8 6" : undefined}
                   strokeLinecap="round"
-                  markerEnd={directed ? `url(#${markerId})` : undefined}
-                  className={`${edgeClass} transition-all duration-200`}
+                  markerEnd={directed ? `url(#${classes.markerId})` : undefined}
+                  className={`${classes.edge} transition-all duration-200`}
                 />
-                <circle cx={midX} cy={midY} r="14" strokeWidth="2" className={`fill-white ${edgeClass}`} />
-                <text x={midX} y={midY + 4} textAnchor="middle" className={`${weightClass} text-[11px] font-black`}>{edge.weight}</text>
+                <circle cx={midX} cy={midY} r="14" strokeWidth="2" className={`fill-white ${classes.edge}`} />
+                <text x={midX} y={midY + 4} textAnchor="middle" className={`${classes.weight} text-[11px] font-black`}>{edge.weight}</text>
               </g>
             );
           })}
 
           {nodes.map((node) => {
-            const isCurrent = step?.current === node.id;
-            const isNeighbor = step?.neighbor === node.id;
-            const isPath = path.includes(node.id);
-            const isResult = result.has(node.id);
-            const isFrontier = frontier.has(node.id);
-            const isVisited = visited.has(node.id);
-            const isActive = isCurrent || isNeighbor;
-            const nodeClasses = cycleDetected
-              ? "fill-rose-100 stroke-rose-500"
-              : isActive && activeClasses
-                ? activeClasses.node
-                : isPath
-                  ? PATH_NODE_CLASSES
-                  : isResult
-                    ? RESULT_NODE_CLASSES
-                    : isFrontier
-                      ? FRONTIER_NODE_CLASSES
-                      : isVisited
-                        ? VISITED_NODE_CLASSES
-                        : DEFAULT_NODE_CLASSES;
-            const hasDarkFill = !cycleDetected && (isActive || isPath || isResult || isFrontier || isVisited);
+            const isActive = step !== null && (step.current === node.id || step.neighbor === node.id);
+            const tone = nodeTone(step, node.id, states);
+            const classes = NODE_CLASSES[tone ?? "default"];
 
             return (
               <g key={node.id} className="transition-all duration-200">
-                {showStart && node.id === start ? <circle cx={node.x} cy={node.y} r="32" strokeWidth="3" strokeDasharray="5 4" className="fill-none stroke-emerald-500" /> : null}
-                {showTarget && node.id === target ? <circle cx={node.x} cy={node.y} r="36" strokeWidth="3" className="fill-none stroke-rose-500" /> : null}
-                <circle cx={node.x} cy={node.y} r="25" strokeWidth={isActive ? 6 : 2.5} className={`${nodeClasses} drop-shadow-sm`} />
-                <text x={node.x} y={node.y + 5} textAnchor="middle" className={`${hasDarkFill ? "fill-white" : "fill-slate-800"} text-sm font-black`}>{node.id}</text>
+                {showStart && node.id === start ? <circle cx={node.x} cy={node.y} r="32" strokeWidth="3" strokeDasharray="5 4" className="fill-none stroke-emerald-500" data-tone={START_RING_TONE} /> : null}
+                {showTarget && node.id === target ? <circle cx={node.x} cy={node.y} r="36" strokeWidth="3" className="fill-none stroke-rose-500" data-tone={TARGET_RING_TONE} /> : null}
+                <circle cx={node.x} cy={node.y} r="25" strokeWidth={isActive ? 6 : 2.5} className={`${classes.node} drop-shadow-sm`} data-tone={tone ?? undefined} />
+                <text x={node.x} y={node.y + 5} textAnchor="middle" className={`${classes.text} text-sm font-black`}>{node.id}</text>
                 {step?.distances?.[node.id] !== undefined ? <text x={node.x} y={node.y + 48} textAnchor="middle" className="fill-slate-700 text-[11px] font-bold">g = {step.distances[node.id]}</text> : null}
                 <title>{`Node ${node.id}${showStart && node.id === start ? ", start" : ""}${showTarget && node.id === target ? ", target" : ""}`}</title>
               </g>

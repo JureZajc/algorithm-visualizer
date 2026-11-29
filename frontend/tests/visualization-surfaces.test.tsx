@@ -391,11 +391,8 @@ describe("current action halo", () => {
     const { container } = render(<TreeCanvas tree={tree} step={step} />);
     const drawn = halos(container);
     expect(drawn.map((halo) => halo.getAttribute("r"))).toEqual(["40", "40", "40"]);
-    expect(drawn.map((halo) => halo.getAttribute("class")).sort()).toEqual([
-      "pointer-events-none fill-amber-200",
-      "pointer-events-none fill-fuchsia-200",
-      "pointer-events-none fill-rose-200",
-    ]);
+    // The halo is the current action, so it stays amber; the fills show imbalance and rotation.
+    expect(drawn.map((halo) => halo.getAttribute("class"))).toEqual(Array(3).fill("pointer-events-none fill-amber-200"));
     expect(drawn[2].compareDocumentPosition(container.querySelector("line")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

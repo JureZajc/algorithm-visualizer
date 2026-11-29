@@ -28,8 +28,9 @@ const PATH_ALGORITHMS = new Set<GraphAlgorithm>(["bfs", "dfs", "dijkstra", "a_st
 const WEIGHTED_PATH_ALGORITHMS = new Set<GraphAlgorithm>(["dijkstra", "a_star"]);
 const MST_ALGORITHMS = new Set<GraphAlgorithm>(["kruskal", "prim"]);
 
-// The node and edge colors GraphCanvas draws. The current node or edge takes the color of the
-// step's action; most actions inspect, so "Current" shows that color.
+// The colors GraphCanvas draws, which tags each element with its tone. Amber is the current action
+// in every step: the halo around each node the step acts on, the edge it acts on, and an acted-on
+// node with no state yet. The legend test checks every run's drawing against these lists.
 const CURRENT: LegendItem = { label: "Current", tone: "amber" };
 const VISITED: LegendItem = { label: "Visited", tone: "sky" };
 const FRONTIER: LegendItem = { label: "Frontier", tone: "violet" };
@@ -37,15 +38,19 @@ const PATH: LegendItem = { label: "Path", tone: "emerald" };
 const SPANNING_TREE: LegendItem = { label: "Spanning tree", tone: "emerald" };
 const CANDIDATE: LegendItem = { label: "Candidate", tone: "cyan" };
 const REJECTED: LegendItem = { label: "Rejected", tone: "rose" };
+// The rings around the start and target nodes.
+const START: LegendItem = { label: "Start", tone: "emerald-soft" };
+const TARGET: LegendItem = { label: "Target", tone: "rose-soft" };
+const PATH_LEGEND = [CURRENT, VISITED, FRONTIER, PATH, START, TARGET];
 
-const LEGENDS: Record<GraphAlgorithm, LegendItem[]> = {
-  bfs: [CURRENT, VISITED, FRONTIER, PATH],
-  dfs: [CURRENT, VISITED, FRONTIER, PATH],
-  dijkstra: [CURRENT, VISITED, FRONTIER, { label: "Relax", tone: "fuchsia" }, PATH],
-  a_star: [CURRENT, VISITED, FRONTIER, { label: "Relax", tone: "fuchsia" }, PATH],
+export const LEGENDS: Record<GraphAlgorithm, LegendItem[]> = {
+  bfs: PATH_LEGEND,
+  dfs: PATH_LEGEND,
+  dijkstra: PATH_LEGEND,
+  a_star: PATH_LEGEND,
   topological_sort: [CURRENT, FRONTIER, { label: "Ordered", tone: "teal" }, { label: "Cycle", tone: "rose-soft" }],
   kruskal: [CURRENT, SPANNING_TREE, CANDIDATE, REJECTED],
-  prim: [CURRENT, VISITED, SPANNING_TREE, CANDIDATE, REJECTED],
+  prim: [CURRENT, VISITED, SPANNING_TREE, CANDIDATE, REJECTED, START],
 };
 
 function formatEdges(edges: GraphEdge[]) {
