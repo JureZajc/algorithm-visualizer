@@ -32,6 +32,8 @@ algorithms on the same input.
   grid, each with sample presets
 - Playback shared by every category: play, pause, previous, next, first, last,
   replay, reset, seek, speed, elapsed time, and step progress
+- Light and dark themes: the page follows the system setting until a theme is
+  chosen in the header, and remembers the choice
 - Pseudocode with the active line highlighted, and an algorithm overview with
   complexities and notes from `GET /algorithms`
 - Optional Learning mode with prediction checkpoints and session scores for a
@@ -111,3 +113,9 @@ that timeline while keeping session state separate. To support another
 algorithm in Learning mode, add a strategy in `learning/` that builds questions
 from the algorithm's existing backend steps, and register it in
 `learning/question-generator.ts`.
+
+Components color everything with Tailwind palette classes, in both themes.
+`app/globals.css` gives each shade a dark value, so a class keeps its role in the
+dark theme: `bg-white` is the card surface and `text-slate-600` secondary text.
+A palette that no component used before needs a dark block there;
+`tests/dark-theme.test.ts` fails until it has one.
