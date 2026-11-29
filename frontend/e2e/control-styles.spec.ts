@@ -280,9 +280,17 @@ test.describe("controls fit", () => {
   const editors: { name: string; open: (page: Page) => Promise<void> }[] = [
     { name: "the maze editor", open: (page) => openCategory(page, "Backtracking").then(() => chooseBacktracking(page, "Maze Solver")) },
     { name: "the Sudoku editor", open: (page) => openCategory(page, "Backtracking").then(() => chooseBacktracking(page, "Sudoku Solver")) },
-    // With a node placed: the message an empty graph shows fails color contrast on master too.
+    // Its validation message sits on rose-50, where rose-600 text failed color contrast.
     {
-      name: "the custom graph editor",
+      name: "the empty custom graph editor",
+      open: async (page) => {
+        await openCategory(page, "Graph / Pathfinding");
+        await chooseCustomGraph(page);
+        await expect(page.getByText("Add at least one node before starting the visualization.")).toBeVisible();
+      },
+    },
+    {
+      name: "the custom graph editor with a node",
       open: async (page) => {
         await openCategory(page, "Graph / Pathfinding");
         await chooseCustomGraph(page);

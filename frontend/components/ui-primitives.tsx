@@ -405,7 +405,7 @@ export function InlineMessage({
 }) {
   const toneClasses = {
     muted: "text-slate-500",
-    error: "text-rose-600",
+    error: "text-rose-700",
     info: "text-sky-700",
     success: "text-emerald-700",
   };
