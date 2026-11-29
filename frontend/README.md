@@ -80,6 +80,11 @@ backend dependencies installed and Chromium installed once with
 `npx playwright install chromium`; see Validation in the
 [root README](../README.md#validation).
 
+`npm run screenshots` retakes the README images in `../docs/images` with the
+scenes in `screenshots/`. It starts the same servers as `test:e2e`, so it also
+replaces `.next`. Each scene overwrites one image, and a scene that fails leaves
+its image as it was.
+
 This project uses Next.js 16, which differs from earlier versions. Read
 [AGENTS.md](AGENTS.md) and the guides in `node_modules/next/dist/docs/` before
 changing framework code.
@@ -94,6 +99,7 @@ frontend/
 ├── hooks/         # Step playback and Learning mode playback
 ├── learning/      # Learning mode question strategies, checkpoint selection, and sessions
 ├── lib/           # API client, input presets, and input parsing and validation
+├── screenshots/   # Playwright scenes that retake the README images
 ├── types/         # Request and response types for each category
 └── tests/         # Vitest tests and fixtures
 ```
