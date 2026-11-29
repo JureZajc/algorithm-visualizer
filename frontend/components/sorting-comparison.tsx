@@ -154,7 +154,7 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
 
   return (
     <div>
-      <Panel className="mb-5 p-5" variant="control" aria-labelledby={headingId}>
+      <Panel className="mb-5 p-4 sm:p-5" variant="control" aria-labelledby={headingId}>
         <div className="mb-5">
           <SectionHeader
             eyebrow="Sorting comparison"
