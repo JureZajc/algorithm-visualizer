@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { InputField, labelOptions, SelectField } from "@/components/ui-primitives";
+import { InputField, labelOptions, presetOptions, SelectField } from "@/components/ui-primitives";
 
 type Shape = "circle" | "square";
 const SHAPES = labelOptions<Shape>({ circle: "Circle", square: "Square" });
@@ -18,6 +18,12 @@ describe("labelOptions", () => {
       { label: "Circle", value: "circle" },
       { label: "Square", value: "square" },
     ]);
+  });
+});
+
+describe("presetOptions", () => {
+  it("chooses each preset by its id", () => {
+    expect(presetOptions([{ id: "small", label: "Small" }])).toEqual([{ label: "Small", value: "small" }]);
   });
 });
 

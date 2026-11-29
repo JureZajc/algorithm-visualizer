@@ -297,6 +297,11 @@ export function labelOptions<T extends string>(labels: Record<T, string>): Selec
   return (Object.entries(labels) as Array<[T, string]>).map(([value, label]) => ({ label, value }));
 }
 
+/** The options for a list of presets, each chosen by its id. */
+export function presetOptions(presets: ReadonlyArray<{ id: string; label: string }>): SelectOption[] {
+  return presets.map((preset) => ({ label: preset.label, value: preset.id }));
+}
+
 /** A labelled select. `onChange` receives the chosen option's value. */
 export function SelectField<T extends string>({
   className,
