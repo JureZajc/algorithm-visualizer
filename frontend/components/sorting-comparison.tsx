@@ -7,12 +7,13 @@ import {
   Alert,
   Button,
   EmptyState,
-  FormField,
-  inputClassName,
+  InputField,
   MetricTile,
   Panel,
+  presetOptions,
   ResultSummary,
   SectionHeader,
+  SelectField,
   SubsectionHeading,
   ValueLabel,
 } from "@/components/ui-primitives";
@@ -164,39 +165,27 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
         </div>
 
         <div className="mb-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <FormField label="Sample preset">
-            <select
-              className={inputClassName(false, "h-11")}
-              value={presetId}
-              disabled={isLoading}
-              onChange={(event) => loadPreset(event.target.value)}
-            >
-              <option value="" disabled>Choose a preset</option>
-              {SORTING_PRESETS.map((preset) => (
-                <option key={preset.id} value={preset.id}>{preset.label}</option>
-              ))}
-            </select>
-          </FormField>
+          <SelectField
+            label="Sample preset"
+            options={presetOptions(SORTING_PRESETS)}
+            placeholder="Choose a preset"
+            value={presetId}
+            disabled={isLoading}
+            onChange={loadPreset}
+          />
 
-          <FormField
+          <InputField
             error={countValidation.error}
             helperText="Use 5 to 50 values."
             label="Random values"
-            messageId="compare-count-validation"
-          >
-            <input
-              aria-describedby="compare-count-validation"
-              aria-invalid={hasCountError}
-              className={inputClassName(hasCountError, "h-11")}
-              type="number"
-              min={5}
-              max={50}
-              value={countDraft}
-              disabled={isLoading}
-              onBlur={commitCount}
-              onChange={(event) => setCountDraft(event.target.value)}
-            />
-          </FormField>
+            type="number"
+            min={5}
+            max={50}
+            value={countDraft}
+            disabled={isLoading}
+            onBlur={commitCount}
+            onChange={(event) => setCountDraft(event.target.value)}
+          />
 
           <ActionRow className="md:col-span-2 md:self-start md:pt-[1.625rem]">
             <Button
