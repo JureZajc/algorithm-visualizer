@@ -24,7 +24,13 @@ async function compare(bubble: number, selection: number, insertion: number) {
   vi.mocked(api.fetchSortingSteps).mockImplementation(async (_numbers, algorithm) => response(algorithm, counts[algorithm]!));
   render(<SortingComparison {...props} />);
   fireEvent.click(screen.getByRole("button", { name: "Run comparison" }));
-  await screen.findByRole("heading", { name: "Comparison summary" });
+  return screen.findByRole("img", { name: "Step count chart" });
+}
+
+function description(element: HTMLElement) {
+  const id = element.getAttribute("aria-describedby");
+  expect(id).toBeTruthy();
+  return document.getElementById(id!)?.textContent;
 }
 
 beforeEach(() => {
@@ -40,6 +46,19 @@ describe("Compare results", () => {
     expect(term.nextElementSibling?.tagName).toBe("DD");
     expect(term.nextElementSibling?.textContent).toBe("40");
     expect(within(card).getByText("Fewest steps")).toBeTruthy();
+  });
+});
+
+describe("Compare step count chart", () => {
+  it("is described by a visible summary of every count and the fewest", async () => {
+    const chart = await compare(120, 90, 40);
+    expect(description(chart)).toBe("Bubble Sort took 120 steps, Selection Sort 90, and Insertion Sort 40. Insertion Sort took the fewest.");
+    expect(screen.getByText(/took the fewest/).closest("[aria-live]")).toBeTruthy();
+  });
+
+  it("names every algorithm that ties for the fewest", async () => {
+    const chart = await compare(40, 90, 40);
+    expect(description(chart)).toBe("Bubble Sort took 40 steps, Selection Sort 90, and Insertion Sort 40. Bubble Sort and Insertion Sort tied for the fewest.");
   });
 });
 

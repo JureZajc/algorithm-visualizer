@@ -11,6 +11,7 @@ import {
   inputClassName,
   MetricTile,
   Panel,
+  ResultSummary,
   SectionHeader,
   SubsectionHeading,
   ValueLabel,
@@ -69,6 +70,7 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
   const headingId = useId();
   const summaryHeadingId = useId();
   const chartHeadingId = useId();
+  const chartDescriptionId = useId();
 
   const fewestSteps =
     results.length > 0
@@ -274,7 +276,8 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
 
           <Panel className="self-start p-5" aria-labelledby={chartHeadingId}>
             <h2 className="mb-4 text-lg font-extrabold tracking-normal text-slate-950" id={chartHeadingId}>Step count</h2>
-            <div className="grid gap-4">
+            {/* As an image, the chart hides its rows from a screen reader; the summary under it names every count. */}
+            <div className="grid gap-4" role="img" aria-label="Step count chart" aria-describedby={chartDescriptionId}>
               {results.map((result) => (
                 <div className="grid gap-2" key={result.algorithm}>
                   <div className="flex items-center justify-between gap-3 text-sm">
@@ -290,6 +293,9 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
                 </div>
               ))}
             </div>
+            <ResultSummary>
+              <span id={chartDescriptionId}>{describeStepCounts(results, fewestSteps)}</span>
+            </ResultSummary>
           </Panel>
         </div>
       ) : (
@@ -321,6 +327,20 @@ function countSteps(
   stepType: AlgorithmStep["type"],
 ): number {
   return steps.filter((step) => step.type === stepType).length;
+}
+
+const listFormat = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+
+/** The step count chart in words: each count in the chart's order, then the fewest. */
+function describeStepCounts(results: ComparisonResult[], fewestSteps: number | null): string {
+  const [first, ...rest] = results;
+  const counts = listFormat.format([
+    `${first.algorithmName} took ${first.totalSteps} steps`,
+    ...rest.map((result) => `${result.algorithmName} ${result.totalSteps}`),
+  ]);
+  const fewest = results.filter((result) => result.totalSteps === fewestSteps).map((result) => result.algorithmName);
+  const outcome = fewest.length === 1 ? `${fewest[0]} took the fewest.` : `${listFormat.format(fewest)} tied for the fewest.`;
+  return `${counts}. ${outcome}`;
 }
 
 function SharedInputPreview({ numbers }: { numbers: number[] }) {
