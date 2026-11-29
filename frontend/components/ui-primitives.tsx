@@ -260,16 +260,19 @@ export function FormField({
 }) {
   const message = error || helperText;
   return (
-    <label className={joinClasses("flex flex-col gap-2 text-xs font-bold text-slate-700", className)}>
-      <span>{label}</span>
-      {children}
+    <div className={joinClasses("flex flex-col gap-2 text-xs font-bold text-slate-700", className)}>
+      <label className="flex flex-col gap-2">
+        <span>{label}</span>
+        {children}
+      </label>
+      {/* Outside the label, so the message describes the control without joining its name. */}
       {message ? (
         // A new key inserts a fresh element, so an error that replaces helper text is announced.
         <InlineMessage id={messageId} key={error ? "error" : "helper"} tone={error ? "error" : "muted"}>
           {message}
         </InlineMessage>
       ) : null}
-    </label>
+    </div>
   );
 }
 
