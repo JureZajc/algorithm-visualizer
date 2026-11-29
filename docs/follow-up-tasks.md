@@ -146,6 +146,7 @@ The coordinator, not the agents, does the following after each wave:
 - **Varied Learning checkpoints** (PR #70). `selectCheckpoints` keeps the greedy pass, then swaps in a selection with at most one checkpoint fewer when that covers more question kinds. The default Hash Tables run now asks a hash-bucket question, and the unsolved N-Queens run asks about its backtracks. `tests/checkpoint-selector.test.ts` pins the selection of every fixture run.
 - **12px playback labels** (PR #71). Removed the last exception to the 12px minimum; see the audit's Status section.
 - **Unlayered `font: inherit`** (PR #75). Deleted the rule, which beat every Tailwind font class on buttons, inputs and selects, and moved the default focus outline into `@layer base`. `e2e/control-styles.spec.ts` checks the control fonts, focus indicators, and fit.
+- **Clipped select options** (PR #78). PR #75 left four options that 14px bold no longer fitted, and F5 did not cover them. Below 22.5rem (360px), inputs and selects now use 12px text, and below 640px control panels have 16px padding instead of 20px. From 1280px, the Searching preset spans two of six columns. `e2e/control-styles.spec.ts` no longer skips any option, and checks fit at 360px too, the narrowest width with 14px text.
 
 ## Decisions built into the tasks
 
