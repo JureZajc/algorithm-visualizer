@@ -1,4 +1,5 @@
 import { OverflowFrame } from "@/components/overflow-frame";
+import { hashTableSummary, StateSummary } from "@/components/state-summary";
 import type {
   HashKey,
   HashTableSnapshot,
@@ -49,6 +50,7 @@ export function HashTableView({ table, step }: HashTableViewProps) {
     <OverflowFrame
       caption={caption}
       className="max-h-[min(70vh,640px)] rounded-2xl border border-slate-200 bg-slate-50 p-3"
+      footer={step ? <StateSummary parts={hashTableSummary(table, step)} /> : null}
       label={`Hash table, ${plural(containerCount, containerName)}`}
     >
       {isProbing ? <LinearProbingTable table={table} step={step} /> : <ChainingTable table={table} step={step} />}

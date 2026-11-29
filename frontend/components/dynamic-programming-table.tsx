@@ -1,4 +1,5 @@
 import { OverflowFrame } from "@/components/overflow-frame";
+import { dynamicProgrammingSummary, StateSummary } from "@/components/state-summary";
 import type {
   DynamicProgrammingCell,
   DynamicProgrammingStep,
@@ -40,9 +41,14 @@ export function DynamicProgrammingTable({
 
   const activeKey = step?.active_cell ? positionKey(step.active_cell) : null;
   const relatedKeys = new Set((step?.related_cells ?? []).map(positionKey));
+  const cellName = variant === "compact"
+    ? cellLabel
+    : (rowIndex: number, columnIndex: number) =>
+        `[${rowLabels[rowIndex] ?? `Row ${rowIndex}`}, ${columnLabels[columnIndex] ?? `Column ${columnIndex}`}]`;
+  const summary = step ? <StateSummary parts={dynamicProgrammingSummary(table, step, cellName)} /> : null;
 
   if (variant === "compact") {
-    return (
+    const cells = (
       <div className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
         {table.map((row, rowIndex) => (
           <div
@@ -80,11 +86,18 @@ export function DynamicProgrammingTable({
         ))}
       </div>
     );
+    return (
+      <>
+        {cells}
+        {summary}
+      </>
+    );
   }
 
   return (
     <OverflowFrame
       className="max-h-[520px] rounded-2xl border border-slate-200 bg-slate-50 p-3"
+      footer={summary}
       label="Dynamic programming table"
     >
       <table className="min-w-full border-separate border-spacing-1 text-center">

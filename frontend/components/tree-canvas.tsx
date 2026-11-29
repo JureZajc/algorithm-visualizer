@@ -1,5 +1,7 @@
 import { ActionHalo } from "@/components/action-halo";
 import { OverflowFrame } from "@/components/overflow-frame";
+import { StateSummary, treeSummary } from "@/components/state-summary";
+import type { LegendTone } from "@/components/ui-primitives";
 import { useVisualizationDescriptionId } from "@/components/visualization-description";
 import type { TreeNode, TreeStep, TreeStepType } from "@/types/trees";
 
@@ -24,88 +26,46 @@ interface Edge {
   target: number;
 }
 
-interface TreeStepClasses {
-  node: string;
-  halo: string;
-  text: string;
-}
+// Every color the tree draws is named by its legend tone, and each element carries that tone in
+// `data-tone`, so a test can check the drawing against TreesVisualizer's legends.
+type TreeTone = Extract<LegendTone, "amber" | "violet" | "sky" | "emerald" | "indigo" | "rose" | "fuchsia">;
 
-const TREE_STEP_CLASSES: Record<TreeStepType, TreeStepClasses> = {
-  compare: {
-    node: "fill-amber-400 stroke-amber-600",
-    halo: "fill-amber-200",
-    text: "fill-slate-950",
-  },
-  insert: {
-    node: "fill-violet-500 stroke-violet-700",
-    halo: "fill-violet-200",
-    text: "fill-white",
-  },
-  visit: {
-    node: "fill-sky-500 stroke-sky-700",
-    halo: "fill-sky-200",
-    text: "fill-white",
-  },
-  found: {
-    node: "fill-emerald-500 stroke-emerald-700",
-    halo: "fill-emerald-200",
-    text: "fill-white",
-  },
-  not_found: {
-    node: "fill-slate-500 stroke-slate-700",
-    halo: "fill-slate-200",
-    text: "fill-white",
-  },
-  traverse: {
-    node: "fill-indigo-500 stroke-indigo-700",
-    halo: "fill-indigo-200",
-    text: "fill-white",
-  },
-  balance_check: {
-    node: "fill-cyan-500 stroke-cyan-700",
-    halo: "fill-cyan-200",
-    text: "fill-white",
-  },
-  imbalance: {
-    node: "fill-rose-500 stroke-rose-700",
-    halo: "fill-rose-200",
-    text: "fill-white",
-  },
-  rotate: {
-    node: "fill-fuchsia-500 stroke-fuchsia-700",
-    halo: "fill-fuchsia-200",
-    text: "fill-white",
-  },
-  done: {
-    node: "fill-emerald-500 stroke-emerald-700",
-    halo: "fill-emerald-200",
-    text: "fill-white",
-  },
+const NODE_CLASSES: Record<TreeTone | "default", { node: string; text: string }> = {
+  amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-slate-950" },
+  violet: { node: "fill-violet-500 stroke-violet-700", text: "fill-white" },
+  sky: { node: "fill-sky-500 stroke-sky-700", text: "fill-white" },
+  emerald: { node: "fill-emerald-500 stroke-emerald-700", text: "fill-white" },
+  indigo: { node: "fill-indigo-500 stroke-indigo-700", text: "fill-white" },
+  rose: { node: "fill-rose-500 stroke-rose-700", text: "fill-white" },
+  fuchsia: { node: "fill-fuchsia-500 stroke-fuchsia-700", text: "fill-white" },
+  default: { node: "fill-white stroke-slate-400", text: "fill-slate-800" },
 };
 
-const DEFAULT_NODE_CLASSES = {
-  node: "fill-white stroke-slate-400",
-  text: "fill-slate-800",
+const EDGE_CLASSES: Record<Extract<TreeTone, "fuchsia" | "indigo" | "sky">, string> = {
+  fuchsia: "stroke-fuchsia-500",
+  indigo: "stroke-indigo-500",
+  sky: "stroke-sky-400",
 };
-const PATH_NODE_CLASSES = {
-  node: "fill-indigo-500 stroke-indigo-700",
-  text: "fill-white",
+
+/**
+ * The fill of the node a step acts on. Amber is the current action, the "Current" legend item.
+ * A step that leaves the node in a state the legend names fills it with that state instead: an
+ * inserted node, a visited node, a found target. Imbalance and rotation steps mark their nodes
+ * through `imbalanced_node` and `rotation_nodes`, which take precedence over this fill.
+ */
+const ACTIVE_NODE_TONES: Record<TreeStepType, TreeTone> = {
+  compare: "amber",
+  traverse: "amber",
+  balance_check: "amber",
+  insert: "violet",
+  visit: "sky",
+  found: "emerald",
+  imbalance: "rose",
+  rotate: "fuchsia",
+  // These steps act on no node.
+  not_found: "amber",
+  done: "amber",
 };
-const VISITED_NODE_CLASSES = {
-  node: "fill-sky-500 stroke-sky-700",
-  text: "fill-white",
-};
-const IMBALANCED_NODE_CLASSES = {
-  node: "fill-rose-500 stroke-rose-700",
-  halo: "fill-rose-200",
-  text: "fill-white",
-};
-const ROTATION_NODE_CLASSES = {
-  node: "fill-fuchsia-500 stroke-fuchsia-700",
-  halo: "fill-fuchsia-200",
-  text: "fill-white",
-};
-const ROTATION_EDGE_CLASS = "stroke-fuchsia-500";
 
 export function TreeCanvas({ tree, step }: TreeCanvasProps) {
   const descriptionId = useVisualizationDescriptionId();
@@ -115,8 +75,7 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
   const visited = new Set(step?.visited ?? []);
   const rotationValues = new Set(step?.rotation_nodes ?? []);
   const imbalancedValue = step?.imbalanced_node ?? null;
-  const activeValue = step?.current_node;
-  const activeClasses = step ? TREE_STEP_CLASSES[step.type] : null;
+  const activeValue = step?.current_node ?? null;
   const pathValues = step?.path ?? [];
   const activePathEdges = new Set(
     pathValues
@@ -124,16 +83,31 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
       .map((value, index) => edgeKey(pathValues[index], value)),
   );
 
-  function haloClassFor(value: number) {
-    if (imbalancedValue === value) return IMBALANCED_NODE_CLASSES.halo;
-    if (rotationValues.has(value)) return ROTATION_NODE_CLASSES.halo;
-    if (activeValue === value && activeClasses) return activeClasses.halo;
+  /** Whether the current step acts on the node, which draws the amber halo behind it. */
+  function isActedOn(value: number) {
+    return value === activeValue || value === imbalancedValue || rotationValues.has(value);
+  }
+
+  function nodeTone(value: number): TreeTone | null {
+    if (value === imbalancedValue) return "rose";
+    if (rotationValues.has(value)) return "fuchsia";
+    if (step && value === activeValue) return ACTIVE_NODE_TONES[step.type];
+    if (visited.has(value)) return "sky";
+    if (path.has(value)) return "indigo";
+    return null;
+  }
+
+  function edgeTone(edge: Edge): keyof typeof EDGE_CLASSES | null {
+    if (rotationValues.has(edge.source) && rotationValues.has(edge.target)) return "fuchsia";
+    if (activePathEdges.has(edgeKey(edge.source, edge.target))) return "indigo";
+    if (visited.has(edge.source) && visited.has(edge.target)) return "sky";
     return null;
   }
 
   return (
     <OverflowFrame
       className="max-h-[min(75vh,720px)] rounded-2xl border border-slate-200 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.10),transparent_64%)] shadow-inner"
+      footer={step ? <StateSummary parts={treeSummary(step)} /> : null}
       label="Binary search tree"
     >
       {/* Never narrower than the layout, so large trees scroll instead of shrinking their nodes. */}
@@ -147,25 +121,15 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
       >
         <rect x="0" y="0" width={layout.width} height={layout.height} className="fill-transparent" />
 
-        {layout.nodes.map((node) => {
-          const haloClass = haloClassFor(node.value);
-          return haloClass ? <ActionHalo className={haloClass} key={`halo-${node.value}`} x={node.x} y={node.y} /> : null;
-        })}
+        {layout.nodes.map((node) =>
+          isActedOn(node.value) ? <ActionHalo key={`halo-${node.value}`} x={node.x} y={node.y} /> : null,
+        )}
 
         {layout.edges.map((edge) => {
           const source = positions.get(edge.source);
           const target = positions.get(edge.target);
           if (!source || !target) return null;
-          const isPath = activePathEdges.has(edgeKey(edge.source, edge.target));
-          const isRotationEdge = rotationValues.has(edge.source) && rotationValues.has(edge.target);
-          const isVisitedEdge = visited.has(edge.source) && visited.has(edge.target);
-          const edgeClass = isRotationEdge
-            ? ROTATION_EDGE_CLASS
-            : isPath
-              ? "stroke-indigo-500"
-              : isVisitedEdge
-                ? "stroke-sky-400"
-                : "stroke-slate-300";
+          const tone = edgeTone(edge);
 
           return (
             <line
@@ -175,40 +139,16 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
               x2={target.x}
               y2={target.y - 25}
               strokeLinecap="round"
-              strokeWidth={isRotationEdge ? 7 : isPath ? 6 : isVisitedEdge ? 5 : 3}
-              className={`${edgeClass} transition-all duration-200`}
+              strokeWidth={tone === "fuchsia" ? 7 : tone === "indigo" ? 6 : tone === "sky" ? 5 : 3}
+              className={`${tone ? EDGE_CLASSES[tone] : "stroke-slate-300"} transition-all duration-200`}
+              data-tone={tone ?? undefined}
             />
           );
         })}
 
         {layout.nodes.map((node) => {
-          const isImbalanced = imbalancedValue === node.value;
-          const isRotationNode = rotationValues.has(node.value);
-          const isActive = activeValue === node.value && activeClasses !== null;
-          const isVisited = visited.has(node.value);
-          const isPath = path.has(node.value);
-          const nodeClasses = isImbalanced
-            ? IMBALANCED_NODE_CLASSES.node
-            : isRotationNode
-              ? ROTATION_NODE_CLASSES.node
-              : isActive
-                ? activeClasses.node
-                : isVisited
-                  ? VISITED_NODE_CLASSES.node
-                  : isPath
-                    ? PATH_NODE_CLASSES.node
-                    : DEFAULT_NODE_CLASSES.node;
-          const textClass = isImbalanced
-            ? IMBALANCED_NODE_CLASSES.text
-            : isRotationNode
-              ? ROTATION_NODE_CLASSES.text
-              : isActive
-                ? activeClasses.text
-                : isVisited
-                  ? VISITED_NODE_CLASSES.text
-                  : isPath
-                    ? PATH_NODE_CLASSES.text
-                    : DEFAULT_NODE_CLASSES.text;
+          const tone = nodeTone(node.value);
+          const classes = NODE_CLASSES[tone ?? "default"];
           const metrics = formatNodeMetrics(node);
 
           return (
@@ -217,14 +157,15 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
                 cx={node.x}
                 cy={node.y}
                 r="25"
-                strokeWidth={isImbalanced || isRotationNode || isActive ? 6 : 2.5}
-                className={`${nodeClasses} drop-shadow-sm`}
+                strokeWidth={isActedOn(node.value) ? 6 : 2.5}
+                className={`${classes.node} drop-shadow-sm`}
+                data-tone={tone ?? undefined}
               />
               <text
                 x={node.x}
                 y={node.y + 5}
                 textAnchor="middle"
-                className={`${textClass} text-sm font-black`}
+                className={`${classes.text} text-sm font-black`}
               >
                 {node.value}
               </text>
