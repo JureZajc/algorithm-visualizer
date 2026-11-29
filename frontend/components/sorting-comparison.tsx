@@ -2,7 +2,19 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { ActionRow, Alert, Button, EmptyState, FormField, inputClassName, Panel, SectionHeader } from "@/components/ui-primitives";
+import {
+  ActionRow,
+  Alert,
+  Button,
+  EmptyState,
+  FormField,
+  inputClassName,
+  MetricTile,
+  Panel,
+  SectionHeader,
+  SubsectionHeading,
+  ValueLabel,
+} from "@/components/ui-primitives";
 import { useVisualizationRun } from "@/hooks/use-visualization-run";
 import { fetchSortingSteps, generateRandomNumbers } from "@/lib/api";
 import { SORTING_PRESETS } from "@/lib/array-presets";
@@ -200,9 +212,9 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
         </div>
 
         <div className="mb-5">
-          <div className="mb-2 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <h3 className="m-0 text-sm font-extrabold text-slate-900">Algorithms</h3>
-            <span className="text-xs font-bold text-slate-500">{selectedAlgorithms.length} selected</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <SubsectionHeading>Algorithms</SubsectionHeading>
+            <span className="mb-2 text-xs font-bold text-slate-500">{selectedAlgorithms.length} selected</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {(Object.keys(ALGORITHM_LABELS) as SortingAlgorithm[]).map((algorithm) => {
@@ -248,7 +260,8 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
           <Panel className="p-5" aria-labelledby={summaryHeadingId}>
             <h2 className="mb-4 text-lg font-extrabold tracking-normal text-slate-950" id={summaryHeadingId}>Comparison summary</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* Beside the chart at lg, one card per row leaves room for two columns of tiles. */}
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {results.map((result) => (
                 <ComparisonCard
                   key={result.algorithm}
@@ -259,7 +272,7 @@ export function SortingComparison({ initialQuery, onQueryChange, ...props }: Met
             </div>
           </Panel>
 
-          <Panel className="p-5" aria-labelledby={chartHeadingId}>
+          <Panel className="self-start p-5" aria-labelledby={chartHeadingId}>
             <h2 className="mb-4 text-lg font-extrabold tracking-normal text-slate-950" id={chartHeadingId}>Step count</h2>
             <div className="grid gap-4">
               {results.map((result) => (
@@ -317,7 +330,7 @@ function SharedInputPreview({ numbers }: { numbers: number[] }) {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-      <span className="mb-1 block text-xs font-extrabold uppercase tracking-[0.09em] text-slate-500">Shared input</span>
+      <ValueLabel>Shared input</ValueLabel>
       <span className="break-words font-mono text-xs font-medium text-slate-800">[{preview}]</span>
     </div>
   );
@@ -331,7 +344,7 @@ function ComparisonCard({
   isWinner: boolean;
 }) {
   return (
-    <article className={isWinner ? "rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm" : "rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm"}>
+    <article className={isWinner ? "@container rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm" : "@container rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm"}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <h3 className="m-0 text-base font-extrabold tracking-normal text-slate-950">{result.algorithmName}</h3>
         {isWinner ? (
@@ -340,23 +353,14 @@ function ComparisonCard({
           </span>
         ) : null}
       </div>
-      <dl className="grid grid-cols-2 gap-3">
-        <Metric label="Total steps" value={String(result.totalSteps)} />
-        <Metric label="Comparisons" value={String(result.comparisons)} />
-        <Metric label="Swaps" value={String(result.swaps)} />
-        <Metric label="Overwrites" value={String(result.overwrites)} />
-        <Metric className="col-span-2" label="Avg. time" value={result.timeComplexity} />
+      {/* The longest label, "Comparisons", needs a card 20rem wide to sit in two tile columns. */}
+      <dl className="grid gap-2 @xs:grid-cols-2">
+        <MetricTile inDescriptionList label="Total steps">{result.totalSteps}</MetricTile>
+        <MetricTile inDescriptionList label="Comparisons">{result.comparisons}</MetricTile>
+        <MetricTile inDescriptionList label="Swaps">{result.swaps}</MetricTile>
+        <MetricTile inDescriptionList label="Overwrites">{result.overwrites}</MetricTile>
+        <MetricTile className="@xs:col-span-2" inDescriptionList label="Avg. time">{result.timeComplexity}</MetricTile>
       </dl>
     </article>
-  );
-}
-
-// A <dl> may group each <dt> and <dd> in one <div>, but no deeper.
-function Metric({ className, label, value }: { className?: string; label: string; value: string }) {
-  return (
-    <div className={className}>
-      <dt className="mb-1 text-xs font-extrabold uppercase tracking-[0.09em] text-slate-500">{label}</dt>
-      <dd className="m-0 font-mono text-sm font-bold text-slate-950">{value}</dd>
-    </div>
   );
 }

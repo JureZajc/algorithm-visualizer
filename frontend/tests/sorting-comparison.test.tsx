@@ -1,7 +1,47 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { SortingComparison } from "@/components/sorting-comparison";
 import { MetricTile } from "@/components/ui-primitives";
+import * as api from "@/lib/api";
+import type { SortingAlgorithm, SortingStepsResponse } from "@/types/sorting";
+
+vi.mock("@/lib/api", () => ({
+  fetchSortingSteps: vi.fn(),
+  generateRandomNumbers: vi.fn(),
+}));
+
+const props = { algorithms: [], isMetadataLoading: false, metadataError: null };
+
+/** A response with the given step count; the steps themselves are not drawn. */
+function response(algorithm: SortingAlgorithm, stepCount: number): SortingStepsResponse {
+  return { algorithm, input: { numbers: [] }, steps: [], step_count: stepCount } as unknown as SortingStepsResponse;
+}
+
+/** Runs the default comparison, Bubble, Selection, and Insertion Sort, with these step counts. */
+async function compare(bubble: number, selection: number, insertion: number) {
+  const counts: Partial<Record<SortingAlgorithm, number>> = { bubble_sort: bubble, selection_sort: selection, insertion_sort: insertion };
+  vi.mocked(api.fetchSortingSteps).mockImplementation(async (_numbers, algorithm) => response(algorithm, counts[algorithm]!));
+  render(<SortingComparison {...props} />);
+  fireEvent.click(screen.getByRole("button", { name: "Run comparison" }));
+  await screen.findByRole("heading", { name: "Comparison summary" });
+}
+
+beforeEach(() => {
+  for (const mock of Object.values(api)) vi.mocked(mock).mockReset();
+});
+
+describe("Compare results", () => {
+  it("shows each count in a card as a term and its value", async () => {
+    await compare(120, 90, 40);
+    const card = screen.getAllByRole("article").find((article) => within(article).queryByRole("heading", { name: "Insertion Sort" }))!;
+    const term = within(card).getByText("Total steps");
+    expect(term.tagName).toBe("DT");
+    expect(term.nextElementSibling?.tagName).toBe("DD");
+    expect(term.nextElementSibling?.textContent).toBe("40");
+    expect(within(card).getByText("Fewest steps")).toBeTruthy();
+  });
+});
 
 describe("MetricTile", () => {
   it("renders its label and value as spans outside a description list", () => {
