@@ -10688,5 +10688,3243 @@
         }
       ]
     }
+  },
+  "prim_default": {
+    "algorithm": "prim",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Add candidate edges from node A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Add candidate edges from node B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 2,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 2,
+        "description": "Add candidate edges from node C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 2,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Add candidate edges from node D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "E",
+        "neighbor": "D",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 4,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 4,
+        "description": "Add candidate edges from node E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 4,
+        "description": "Prim's minimum spanning forest is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "prim_mst": {
+    "algorithm": "prim",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Add candidate edges from node A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "total_weight": 3,
+        "description": "Add candidate edges from node C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from C to B.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Add candidate edges from node B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 8,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 8,
+        "description": "Add candidate edges from node D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 8,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "E",
+        "neighbor": "D",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 9,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 9,
+        "description": "Add candidate edges from node E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 9,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 9,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 9,
+        "description": "Inspect edge from E to F.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "F",
+        "neighbor": "E",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Add candidate edges from node F.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from C to E.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from D to F.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Prim's minimum spanning forest is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        }
+      ]
+    }
+  },
+  "prim_disconnected": {
+    "algorithm": "prim",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Add candidate edges from node A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Add candidate edges from node B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 4
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Add candidate edges from node C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Add candidate edges from node D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "E",
+        "neighbor": "D",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          }
+        ],
+        "total_weight": 6,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          }
+        ],
+        "total_weight": 6,
+        "description": "Add candidate edges from node E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          }
+        ],
+        "total_weight": 6,
+        "description": "Inspect edge from E to F.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "F",
+        "neighbor": "E",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 5
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          }
+        ],
+        "total_weight": 8,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          }
+        ],
+        "total_weight": 8,
+        "description": "Add candidate edges from node F.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          }
+        ],
+        "total_weight": 8,
+        "description": "Inspect edge from D to F.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          }
+        ],
+        "total_weight": 8,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 2
+          }
+        ],
+        "total_weight": 8,
+        "description": "Prim's minimum spanning forest is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 3
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 5
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        }
+      ]
+    }
+  },
+  "prim_tie": {
+    "algorithm": "prim",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Add candidate edges from node A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Add candidate edges from node B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          }
+        ],
+        "total_weight": 2,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "D",
+        "neighbor": "B",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "D",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Add candidate edges from node D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Accept the lightest edge to an unvisited node.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Add candidate edges from node C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "D",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Inspect edge from D to C.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "D",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Reject the edge because its target is visited.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 2
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 5,
+        "description": "Prim's minimum spanning forest is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        }
+      ]
+    }
   }
 }

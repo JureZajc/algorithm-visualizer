@@ -70,6 +70,10 @@ const pinned: Record<string, string> = {
   topological_sort_parallel: "1 next-node, 7 frontier-join",
   kruskal_default: "1 edge-decision, 5 edge-decision",
   kruskal_mst: "1 edge-decision, 5 edge-decision, 9 edge-decision, 12 next-edge, 15 edge-decision",
+  prim_default: "1 next-edge, 4 next-edge, 7 next-edge, 11 edge-decision",
+  prim_mst: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 15 next-edge, 19 edge-decision, 23 edge-decision",
+  prim_disconnected: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 14 edge-decision, 17 edge-decision",
+  prim_tie: "4 next-edge, 8 edge-decision, 11 edge-decision",
 
   // Dynamic programming
 

@@ -16,12 +16,12 @@ const answers = (items: readonly LearningQuestion[]) => items.map((item) => [ite
 
 describe("graph learning questions", () => {
   // The first preset, Simple path, is what each algorithm runs on before the learner changes anything.
-  it.each(["dijkstra_default", "a_star_default", "topological_sort_default", "kruskal_default"])("asks at least one checkpoint in the default run %s", (name) => {
+  it.each(["dijkstra_default", "a_star_default", "topological_sort_default", "kruskal_default", "prim_default"])("asks at least one checkpoint in the default run %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag", "kruskal_mst"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag", "kruskal_mst", "prim_mst"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -168,6 +168,50 @@ describe("graph learning questions", () => {
     it("asks nothing when the next step does not show the expected answer", () => {
       expect(questions("kruskal_mst", undefined, (steps) => { steps[9].type = "accept_edge"; }).some((item) => item.stepIndex === 9)).toBe(false);
       expect(questions("kruskal_mst", undefined, (steps) => { steps[2].edge = steps[4].edge; }).some((item) => item.stepIndex === 2)).toBe(false);
+    });
+  });
+
+  describe("Prim", () => {
+    it("asks which candidate edge Prim adds next, against edges that do not leave the tree", () => {
+      const mst = questions("prim_mst", "next-edge");
+      // At step 13 the queue gives up A-B first, an edge to a node visited since it was queued.
+      expect(answers(mst)).toEqual([[1, "A-C (3)"], [4, "C-B (2)"], [7, "C-D (3)"], [10, "D-E (1)"], [15, "E-F (4)"]]);
+      expect(mst[0].prompt).toBe("Which edge will Prim add to the spanning tree next?");
+      // B-C and D-E join two nodes that are not visited yet.
+      expect(mst[0].choices).toEqual(["A-B (4)", "A-C (3)", "B-C (2)", "D-E (1)"]);
+      expect(mst[0].explanation).toBe("Prim adds the lightest candidate edge, one that joins a visited node to a node not yet visited: A-C (3). D-E (1) is lighter, but it does not reach a new node from the tree.");
+      // A-B joins two visited nodes.
+      expect(mst[4].explanation).toContain("A-B (4) is as light, but it does not reach a new node from the tree.");
+      const disconnected = questions("prim_disconnected", "next-edge");
+      expect(answers(disconnected)).toEqual([[1, "A-B (2)"], [4, "B-C (1)"], [10, "D-E (3)"], [13, "E-F (2)"]]);
+      // Step 10 starts the second component.
+      expect(disconnected[2].choices).toEqual(["A-C (4)", "D-E (3)", "D-F (5)", "E-F (2)"]);
+      // The last candidate in Simple path leaves only tree edges to compare it with.
+      expect(answers(questions("prim_default", "next-edge"))).toEqual([[1, "A-B (1)"], [4, "B-C (1)"], [7, "C-D (1)"]]);
+    });
+
+    it("skips equal candidate weights and offers only candidates without the run's edges", () => {
+      // A-B and A-C both weigh 2 when A starts the tree.
+      expect(answers(questions("prim_tie", "next-edge"))).toEqual([[4, "B-D (1)"], [7, "A-C (2)"]]);
+      const { algorithm, steps, context } = run("prim_mst");
+      const candidatesOnly = generateQuestions(algorithm, steps, { ...context, edges: undefined }).filter((item) => item.kind === "next-edge");
+      expect(candidatesOnly.map((item) => item.stepIndex)).toEqual([1, 4, 7, 10, 15]);
+      expect(candidatesOnly[0].choices).toEqual(["A-B (4)", "A-C (3)"]);
+      const simple = run("prim_default");
+      expect(generateQuestions(simple.algorithm, simple.steps, { nodes: simple.context.nodes }).some((item) => item.kind === "next-edge")).toBe(false);
+    });
+
+    it("asks whether Prim accepts the edge it takes from the queue", () => {
+      const mst = questions("prim_mst", "edge-decision");
+      expect(mst.map((item) => [item.stepIndex, item.correctChoice])).toEqual([[2, 0], [5, 0], [8, 0], [11, 0], [14, 1], [16, 0], [19, 1], [21, 1], [23, 1]]);
+      expect(mst[4].prompt).toBe("Prim inspects A-B (4). Does it accept or reject the edge?");
+      expect(mst[4].choices).toEqual(["Accept A-B", "Reject A-B: it would form a cycle"]);
+      expect(mst[4].explanation).toBe("B is already visited, so A-B would form a cycle.");
+      expect(mst[0].explanation).toBe("C is not visited yet, so Prim accepts A-C and visits C.");
+    });
+
+    it("asks nothing when the next step does not show the expected answer", () => {
+      expect(questions("prim_mst", undefined, (steps) => { steps[2].type = "reject_edge"; }).some((item) => item.stepIndex === 1 || item.stepIndex === 2)).toBe(false);
     });
   });
 });

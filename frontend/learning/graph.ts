@@ -268,9 +268,59 @@ function kruskalNextEdgeQuestion(previous: GraphStep, step: GraphStep, index: nu
     `Kruskal inspects edges from lightest to heaviest. ${edgeLabel(answer)} is the lightest edge not yet inspected.`);
 }
 
+// The canvas draws visited nodes, the tree's edges, and the candidate edges, each with its weight,
+// and the stats list the tree and the candidates.
+export function primQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const pair = graphPair(steps, index);
+  if (!pair) return null;
+  const [previous, step] = pair;
+  if (previous.type === "inspect_edge") return primDecisionQuestion(previous, step, index);
+  const takesNext = step.type === "inspect_edge" && (previous.type === "update_frontier" || previous.type === "reject_edge");
+  return takesNext ? primNextEdgeQuestion(previous, step, steps[index + 1], index, context) : null;
+}
+
+function primDecisionQuestion(previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const edge = previous.edge;
+  if (!edge || !step.edge || !sameEdge(edge, step.edge) || !previous.visited.includes(edge.source)) return null;
+  const rejected = previous.visited.includes(edge.target);
+  if (step.type !== (rejected ? "reject_edge" : "accept_edge")) return null;
+  const name = `${edge.source}-${edge.target}`;
+  return question("prim", index, "edge-decision", `Prim inspects ${edgeLabel(edge)}. Does it accept or reject the edge?`,
+    [`Accept ${name}`, `Reject ${name}: it would form a cycle`], rejected ? 1 : 0,
+    rejected ? `${edge.target} is already visited, so ${name} would form a cycle.`
+      : `${edge.target} is not visited yet, so Prim accepts ${name} and visits ${edge.target}.`);
+}
+
+function primNextEdgeQuestion(previous: GraphStep, step: GraphStep, next: LearningStep | undefined, index: number, context: LearningRunContext): LearningQuestion | null {
+  const candidates = [...previous.frontier_edges].sort((a, b) => a.weight - b.weight);
+  const [answer, runnerUp] = candidates;
+  if (!answer || !step.edge || !next || !("frontier" in next) || !next.edge) return null;
+  // Equal weights come out in the order they were queued, which the learner cannot see.
+  if (runnerUp && runnerUp.weight - answer.weight < EPSILON) return null;
+  // The queue can still hold an edge to a node visited since it was queued. It is no longer drawn
+  // as a candidate, and when it comes out first this step shows it being rejected instead.
+  if (!sameEdge(step.edge, answer) || next.type !== "accept_edge" || !sameEdge(next.edge, answer)) return null;
+  const visited = new Set(previous.visited);
+  const inTree = (edge: GraphEdge) => previous.mst_edges.some((tree) => tree.weight === edge.weight &&
+    ((tree.source === edge.source && tree.target === edge.target) || (tree.source === edge.target && tree.target === edge.source)));
+  // Edges that do not join a visited node to a new one, lightest first. One as light as the answer
+  // is the mistake of taking the lightest edge anywhere, as Kruskal does.
+  const elsewhere = (context.edges ?? []).filter((edge) => edge.source !== edge.target &&
+    visited.has(edge.source) === visited.has(edge.target) && !inTree(edge)).sort((a, b) => a.weight - b.weight);
+  const lure = elsewhere.find((edge) => edge.weight <= answer.weight);
+  const label = edgeLabel(answer);
+  const others = [...new Set([...(lure ? [lure] : []), ...candidates.slice(1), ...elsewhere].map(edgeLabel))].filter((other) => other !== label);
+  const choices = [label, ...others.slice(0, 3)].sort((a, b) => a.localeCompare(b));
+  return question("prim", index, "next-edge", "Which edge will Prim add to the spanning tree next?",
+    choices, choices.indexOf(label),
+    `Prim adds the lightest candidate edge, one that joins a visited node to a node not yet visited: ${label}.` +
+      (lure ? ` ${edgeLabel(lure)} is ${lure.weight < answer.weight ? "lighter" : "as light"}, but it does not reach a new node from the tree.` : ""));
+}
+
 export const graphStrategies: Record<string, LearningStrategy> = {
   dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
   a_star: (steps, index, context) => shortestPathQuestion("a_star", steps, index, context),
   topological_sort: topologicalSortQuestion,
   kruskal: kruskalQuestion,
+  prim: primQuestion,
 };
