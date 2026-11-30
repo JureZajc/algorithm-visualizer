@@ -14,6 +14,7 @@ import { VisualizerWorkspace } from "@/components/visualizer-workspace";
 import { useLearningPlayback } from "@/hooks/use-learning-playback";
 import { useVisualizationRun } from "@/hooks/use-visualization-run";
 import { fetchBacktrackingSteps } from "@/lib/api";
+import { createPreviewMazeGrid } from "@/lib/maze-presets";
 import {
   cloneSudokuBoard,
   createRequest,
@@ -137,54 +138,6 @@ function createPreviewGrid(
     request.cols ?? 7,
     request.preset ?? "classic",
   );
-}
-
-function createPreviewMazeGrid(
-  rows: number,
-  cols: number,
-  preset: MazePreset,
-): BacktrackingCell[][] {
-  const walls = createPreviewWalls(rows, cols, preset);
-  return Array.from({ length: rows }, (_, row) =>
-    Array.from({ length: cols }, (_, column) => {
-      if (row === 0 && column === 0) return "start";
-      if (row === rows - 1 && column === cols - 1) return "end";
-      if (walls.has(`${row}:${column}`)) return "wall";
-      return "empty";
-    }),
-  );
-}
-
-function createPreviewWalls(rows: number, cols: number, preset: MazePreset) {
-  const walls = new Set<string>();
-
-  if (preset === "classic") {
-    for (let row = 1; row < rows - 1; row += 2) {
-      const gap = (row * 2 + Math.floor(cols / 3)) % cols;
-      for (let column = 0; column < cols; column += 1) {
-        if (column !== gap) walls.add(`${row}:${column}`);
-      }
-    }
-  } else if (preset === "rooms") {
-    const middleRow = Math.floor(rows / 2);
-    const middleCol = Math.floor(cols / 2);
-    for (let column = 0; column < cols; column += 1) {
-      if (column !== 1 && column !== cols - 2) walls.add(`${middleRow}:${column}`);
-    }
-    for (let row = 0; row < rows; row += 1) {
-      if (row !== 1 && row !== rows - 2) walls.add(`${row}:${middleCol}`);
-    }
-  }
-
-  for (let column = 0; column < cols; column += 1) {
-    walls.delete(`0:${column}`);
-  }
-  for (let row = 0; row < rows; row += 1) {
-    walls.delete(`${row}:${cols - 1}`);
-  }
-  walls.delete("0:0");
-  walls.delete(`${rows - 1}:${cols - 1}`);
-  return walls;
 }
 
 function describeResult(

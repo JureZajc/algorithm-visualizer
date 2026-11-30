@@ -216,16 +216,20 @@ def _build_walls(rows: int, cols: int, preset: MazePreset) -> set[GridPosition]:
     walls: set[GridPosition] = set()
 
     if preset == "classic":
+        # Every other row is a wall with one gap, and the gap shifts from row to row.
+        # The solver tries right first, so it overshoots most gaps and backtracks.
         for row in range(1, rows - 1, 2):
-            gap = (row * 2 + cols // 3) % cols
+            gap = ((row // 2) * 3 + cols // 3) % cols
             for column in range(cols):
                 if column != gap:
                     walls.add((row, column))
     elif preset == "rooms":
+        # Four rooms. The top-right room has no door down, so the solver, which
+        # enters it first, explores it to a dead end and backtracks.
         middle_row = rows // 2
         middle_col = cols // 2
         for column in range(cols):
-            if column not in {1, cols - 2}:
+            if column != 1:
                 walls.add((middle_row, column))
         for row in range(rows):
             if row not in {1, rows - 2}:
@@ -233,9 +237,12 @@ def _build_walls(rows: int, cols: int, preset: MazePreset) -> set[GridPosition]:
     else:
         walls = set()
 
-    _clear_guaranteed_route(walls, rows, cols)
     walls.discard((0, 0))
     walls.discard((rows - 1, cols - 1))
+    # On a small grid a divider can seal the entrance or the exit into a room.
+    # Only then does the maze fall back to an open top row and right column.
+    if not _route_exists(walls, rows, cols):
+        _clear_guaranteed_route(walls, rows, cols)
     return walls
 
 
@@ -257,6 +264,25 @@ def _clear_guaranteed_route(
         walls.discard((0, column))
     for row in range(rows):
         walls.discard((row, cols - 1))
+
+
+def _route_exists(walls: set[GridPosition], rows: int, cols: int) -> bool:
+    target = (rows - 1, cols - 1)
+    seen = {(0, 0)}
+    frontier = [(0, 0)]
+    while frontier:
+        position = frontier.pop()
+        if position == target:
+            return True
+        for neighbor in _neighbors(position):
+            if (
+                _is_in_bounds(neighbor, rows, cols)
+                and neighbor not in walls
+                and neighbor not in seen
+            ):
+                seen.add(neighbor)
+                frontier.append(neighbor)
+    return False
 
 
 def _neighbors(position: GridPosition) -> list[GridPosition]:

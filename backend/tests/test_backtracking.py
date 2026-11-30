@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from copy import deepcopy
+from typing import get_args
 
 import pytest
 
@@ -15,7 +16,7 @@ from app.algorithms.backtracking.sudoku_solver import (
     MAX_SUDOKU_STEPS,
     sudoku_run,
 )
-from app.algorithms.backtracking.types import BacktrackingStep
+from app.algorithms.backtracking.types import BacktrackingStep, MazePreset
 from app.algorithms.metadata import ALGORITHM_METADATA
 
 
@@ -159,6 +160,31 @@ def test_maze_solver_returns_path_from_start_to_exit() -> None:
     assert path[0] == [0, 0]
     assert path[-1] == [4, 5]
     assert any(step["type"] == "solution_found" for step in steps)
+
+
+@pytest.mark.parametrize("preset", get_args(MazePreset))
+def test_every_preset_maze_is_solvable_at_every_size(preset: MazePreset) -> None:
+    for rows in range(2, 16):
+        for cols in range(2, 16):
+            result = maze_solver_steps(rows, cols, preset)[-1]["result"]
+            assert result is not None
+            assert result["solved"] is True, f"{preset} {rows}x{cols}"
+
+
+@pytest.mark.parametrize(
+    ("preset", "rows", "cols"), [("classic", 7, 7), ("rooms", 9, 9)]
+)
+def test_preset_mazes_lead_the_solver_into_dead_ends(
+    preset: MazePreset, rows: int, cols: int
+) -> None:
+    # The sizes of the frontend's maze presets. The solver tries right first, so
+    # an open top row and right column would take it straight to the exit.
+    steps = maze_solver_steps(rows, cols, preset)
+    first_row = steps[0]["grid"][0]
+    last_column = [row[-1] for row in steps[0]["grid"]]
+
+    assert "wall" in first_row or "wall" in last_column
+    assert sum(step["type"] == "remove" for step in steps) >= 5
 
 
 def test_maze_solver_supports_custom_start_end_and_walls() -> None:
