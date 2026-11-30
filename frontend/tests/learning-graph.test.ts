@@ -16,12 +16,12 @@ const answers = (items: readonly LearningQuestion[]) => items.map((item) => [ite
 
 describe("graph learning questions", () => {
   // The first preset, Simple path, is what each algorithm runs on before the learner changes anything.
-  it.each(["dijkstra_default"])("asks at least one checkpoint in the default run %s", (name) => {
+  it.each(["dijkstra_default", "a_star_default"])("asks at least one checkpoint in the default run %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["dijkstra_weighted", "dijkstra_tie"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -74,6 +74,36 @@ describe("graph learning questions", () => {
     it("asks nothing when the next step does not show the expected answer", () => {
       expect(questions("dijkstra_weighted", undefined, (steps) => { steps[7].current = "B"; }).some((item) => item.stepIndex === 7)).toBe(false);
       expect(questions("dijkstra_weighted", undefined, (steps) => { steps[11].distances!.B = 4; }).some((item) => item.stepIndex === 11)).toBe(false);
+    });
+  });
+
+  describe("A*", () => {
+    it("asks which open-set node has the smallest f = g + h", () => {
+      const friendly = questions("a_star_friendly", "next-node");
+      expect(answers(friendly)).toEqual([[7, "Node B"], [14, "Node D"], [19, "Node C"], [24, "Node E"], [31, "Node F"]]);
+      expect(friendly[0].prompt).toBe("A* removes the open-set node with the smallest f = g + h. Which node does it remove next?");
+      expect(friendly[1].choices).toEqual(["Node C", "Node D", "Node E", "Node F"]);
+      expect(friendly[1].explanation).toBe("D has f = 4 + 3.01 = 7.01, less than C (f = 2 + 5.56 = 7.56) and E (f = 5 + 3.57 = 8.57).");
+    });
+
+    it("skips ties in f and runs without the heuristics the stats list", () => {
+      // B and C mirror each other, so both have f = 3 + 3 when A is done. Then C ties with D at 6 + 0.
+      expect(questions("a_star_tie", "next-node")).toEqual([]);
+      const { algorithm, steps, context } = run("a_star_friendly");
+      expect(generateQuestions(algorithm, steps, { ...context, heuristics: undefined }).some((item) => item.kind === "next-node")).toBe(false);
+      // With these heuristics C would come first, which step 7 contradicts.
+      const misleading = { ...context, heuristics: { ...context.heuristics, C: 4 } };
+      expect(generateQuestions(algorithm, steps, misleading).some((item) => item.stepIndex === 7)).toBe(false);
+    });
+
+    it("asks the g-score an inspected edge leaves on a neighbor that is not closed", () => {
+      const friendly = questions("a_star_friendly", "relax-edge");
+      expect(answers(friendly)).toEqual([[11, "4"], [13, "5"], [18, "6"], [23, "4"], [29, "6"], [30, "9"], [36, "8"]]);
+      expect(friendly[3].prompt).toBe("A* inspects C → E, an edge of weight 2. What is E's g-score after this step?");
+      expect(friendly[3].choices).toEqual(["2", "4", "5"]);
+      expect(friendly[3].explanation).toBe("The path through C gives E 2 + 2 = 4, less than its current 5, so A* lowers its g-score to 4.");
+      expect(friendly[4].explanation).toBe("The path through E would give F 4 + 2 = 6, which is not less than its current 6, so its g-score stays 6.");
+      expect(answers(questions("a_star_default", "relax-edge"))).toEqual([[9, "2"], [14, "3"], [19, "4"]]);
     });
   });
 });

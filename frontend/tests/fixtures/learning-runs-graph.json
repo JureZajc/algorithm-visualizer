@@ -3365,5 +3365,3262 @@
         }
       ]
     }
+  },
+  "a_star_default": {
+    "algorithm": "a_star",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with estimated cost 3.12.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with estimated cost 3.12 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node A to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for B to 1 and estimated cost to 3.42.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with estimated cost 3.42 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node B to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for C to 2 and estimated cost to 3.56.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with estimated cost 3.56 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node C to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for D to 3 and estimated cost to 4.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove D with estimated cost 4.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node D to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "D",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for E to 4 and estimated cost to 4.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove E with estimated cost 4.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node E to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> B -> C -> D -> E.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "A* search is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ],
+      "heuristics": {
+        "A": 3.12,
+        "B": 2.42,
+        "C": 1.56,
+        "D": 1.0,
+        "E": 0.0
+      }
+    }
+  },
+  "a_star_friendly": {
+    "algorithm": "a_star",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with estimated cost 6.64.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with estimated cost 6.64 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node A to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for B to 2 and estimated cost to 6.89.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for C to 2 and estimated cost to 7.56.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with estimated cost 6.89 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node B to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "D",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for D to 4 and estimated cost to 7.01.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "E",
+        "edge": {
+          "source": "B",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "D",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": null,
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "E",
+        "edge": {
+          "source": "B",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "D",
+          "C",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for E to 5 and estimated cost to 8.57.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove D with estimated cost 7.01 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [
+          "C",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node D to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "B",
+        "edge": {
+          "source": "D",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [
+          "C",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [
+          "C",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": null,
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to F.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [
+          "C",
+          "F",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for F to 6 and estimated cost to 7.64.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D"
+        ],
+        "frontier": [
+          "F",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with estimated cost 7.56 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [
+          "F",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node C to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [
+          "F",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [
+          "F",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 5,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "B",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [
+          "E",
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for E to 4 and estimated cost to 7.57.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove E with estimated cost 7.57 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node E to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "B",
+        "edge": {
+          "source": "E",
+          "target": "B",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "C",
+        "edge": {
+          "source": "E",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to F.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "G",
+        "edge": {
+          "source": "E",
+          "target": "G",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to G.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "E",
+        "neighbor": "G",
+        "edge": {
+          "source": "E",
+          "target": "G",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "F",
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for G to 9 and estimated cost to 9.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove F with estimated cost 7.64 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node F to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "F",
+        "neighbor": "D",
+        "edge": {
+          "source": "F",
+          "target": "D",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from F to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "F",
+        "neighbor": "E",
+        "edge": {
+          "source": "F",
+          "target": "E",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from F to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "F",
+        "neighbor": "G",
+        "edge": {
+          "source": "F",
+          "target": "G",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 9
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from F to G.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "F",
+        "neighbor": "G",
+        "edge": {
+          "source": "F",
+          "target": "G",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "F"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for G to 8 and estimated cost to 8.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "G",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "F"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove G with estimated cost 8.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "G",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "F"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node G to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "G",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "F"
+        },
+        "path": [
+          "A",
+          "B",
+          "D",
+          "F",
+          "G"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> B -> D -> F -> G.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "G",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 4,
+          "E": 4,
+          "F": 6,
+          "G": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": "D",
+          "G": "F"
+        },
+        "path": [
+          "A",
+          "B",
+          "D",
+          "F",
+          "G"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "A* search is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "E",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 2
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 2
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        },
+        {
+          "source": "F",
+          "target": "G",
+          "weight": 2
+        },
+        {
+          "source": "E",
+          "target": "G",
+          "weight": 5
+        }
+      ],
+      "heuristics": {
+        "A": 6.64,
+        "B": 4.89,
+        "C": 5.56,
+        "D": 3.01,
+        "E": 3.57,
+        "F": 1.64,
+        "G": 0.0
+      }
+    }
+  },
+  "a_star_tie": {
+    "algorithm": "a_star",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with estimated cost 5.36.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with estimated cost 5.36 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node A to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for B to 3 and estimated cost to 6.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for C to 3 and estimated cost to 6.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with estimated cost 6.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node B to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update g-score for D to 6 and estimated cost to 6.0.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with estimated cost 6.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node C to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "C",
+          "target": "A",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "pop",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove D with estimated cost 6.0 from the open set.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Move node D to the closed set.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> B -> D.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "A* search is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 3
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        }
+      ],
+      "heuristics": {
+        "A": 5.36,
+        "B": 3.0,
+        "C": 3.0,
+        "D": 0.0
+      }
+    }
   }
 }

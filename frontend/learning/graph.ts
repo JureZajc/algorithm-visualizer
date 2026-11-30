@@ -70,11 +70,17 @@ function listText(items: readonly string[]) {
   return items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
 }
 
-type ShortestPathAlgorithm = "dijkstra";
+type ShortestPathAlgorithm = "dijkstra" | "a_star";
 
 const SHORTEST_PATH_TERMS: Record<ShortestPathAlgorithm, { name: string; cost: string }> = {
   dijkstra: { name: "Dijkstra", cost: "distance" },
+  a_star: { name: "A*", cost: "g-score" },
 };
+
+// f = g + h can land a hair off the sum the learner works out, so it is rounded for display.
+function formatNumber(value: number) {
+  return String(Math.round(value * 1e6) / 1e6);
+}
 
 function shortestPathQuestion(algorithm: ShortestPathAlgorithm, steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
   const pair = graphPair(steps, index);
@@ -125,11 +131,15 @@ function priorityQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep,
   // is only asked once the last edge has been relaxed or the queue was just seeded. With a single
   // queued node there is nothing to compare.
   if (!distances || answer === null || previous.type === "inspect_edge" || previous.frontier.length < 2) return null;
+  // A* ranks the open set by f = g + h. The canvas draws g, and the stats list every h.
   const costs = new Map<string, { value: number; text: string }>();
   for (const node of previous.frontier) {
     const distance = distances[node];
-    if (distance === undefined) return null;
-    costs.set(node, { value: distance, text: `distance ${distance}` });
+    const estimate = algorithm === "a_star" ? context.heuristics?.[node] : 0;
+    if (distance === undefined || estimate === undefined || !Number.isFinite(estimate)) return null;
+    costs.set(node, algorithm === "a_star"
+      ? { value: distance + estimate, text: `f = ${distance} + ${estimate} = ${formatNumber(distance + estimate)}` }
+      : { value: distance, text: `distance ${distance}` });
   }
   const lowest = Math.min(...[...costs.values()].map((cost) => cost.value));
   const cheapest = previous.frontier.filter((node) => costs.get(node)!.value - lowest < EPSILON);
@@ -140,11 +150,15 @@ function priorityQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep,
   const unreached = order.filter((node) => distances[node] === undefined);
   const choices = [answer, ...[...queued, ...unreached].slice(0, 3)].sort(byNodeOrder(order));
   const rivals = listText(queued.map((node) => `${node} (${costs.get(node)!.text})`));
-  return question(algorithm, index, "next-node", "Which node will Dijkstra remove from the priority queue next?",
+  const reason = `${answer} has ${costs.get(answer)!.text}, less than ${rivals}.`;
+  return question(algorithm, index, "next-node",
+    algorithm === "a_star" ? "A* removes the open-set node with the smallest f = g + h. Which node does it remove next?"
+      : "Which node will Dijkstra remove from the priority queue next?",
     choices.map((node) => `Node ${node}`), choices.indexOf(answer),
-    `Dijkstra removes the queued node with the smallest distance. ${answer} has ${costs.get(answer)!.text}, less than ${rivals}.`);
+    algorithm === "a_star" ? reason : `Dijkstra removes the queued node with the smallest distance. ${reason}`);
 }
 
 export const graphStrategies: Record<string, LearningStrategy> = {
   dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
+  a_star: (steps, index, context) => shortestPathQuestion("a_star", steps, index, context),
 };

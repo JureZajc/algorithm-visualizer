@@ -60,6 +60,9 @@ const pinned: Record<string, string> = {
   dijkstra_weighted: "7 next-node, 11 relax-edge, 14 next-node, 19 relax-edge, 24 relax-edge",
   dijkstra_tie: "12 next-node, 16 relax-edge",
   dijkstra_unreachable: "7 next-node, 11 relax-edge",
+  a_star_default: "9 relax-edge, 14 relax-edge, 19 relax-edge",
+  a_star_friendly: "7 next-node, 11 relax-edge, 18 relax-edge, 24 next-node, 29 relax-edge, 36 relax-edge",
+  a_star_tie: "11 relax-edge, 16 relax-edge",
 
   // Dynamic programming
 
