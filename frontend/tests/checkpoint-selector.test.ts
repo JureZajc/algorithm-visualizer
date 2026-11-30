@@ -54,6 +54,13 @@ const pinned: Record<string, string> = {
   // Sorting
 
   // Trees
+  inorder_traversal_default: "1 next-move, 5 next-visit, 9 next-visit, 12 next-move, 16 next-visit, 20 next-move, 23 next-visit",
+  inorder_traversal_right_chain: "1 next-visit, 5 next-move, 8 next-move",
+  inorder_traversal_single: "",
+  preorder_traversal_default: "1 next-move, 7 backtrack, 10 next-visit, 13 backtrack, 17 backtrack, 20 next-move, 27 backtrack",
+  preorder_traversal_left_chain: "1 next-move, 4 next-visit",
+  postorder_traversal_default: "1 next-move, 5 next-move, 9 next-visit, 13 next-visit, 16 next-move, 19 next-move, 22 next-visit, 25 next-visit",
+  postorder_traversal_left_chain: "1 next-move, 4 next-visit",
 
   // Graph
 
