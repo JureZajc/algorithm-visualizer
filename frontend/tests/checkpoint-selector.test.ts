@@ -90,6 +90,19 @@ const pinned: Record<string, string> = {
   prim_tie: "4 next-edge, 8 edge-decision, 11 edge-decision",
 
   // Dynamic programming
+  unique_paths_default: "10 dependencies, 15 computed-value, 18 dependencies, 23 computed-value, 27 computed-value, 32 dependencies",
+  unique_paths_single_row: "",
+  coin_change_default: "1 dependencies, 6 computed-value, 11 dependencies, 16 computed-value, 20 computed-value, 25 dependencies, 29 dependencies, 34 computed-value",
+  coin_change_unreachable: "1 dependencies, 4 computed-value, 7 dependencies, 10 computed-value",
+  coin_change_repeated_coin: "",
+  knapsack_default: "3 dependencies, 8 take-or-skip, 16 computed-value, 20 take-or-skip, 27 dependencies, 32 computed-value, 39 dependencies, 44 computed-value",
+  knapsack_tie: "3 dependencies, 6 take-or-skip, 9 dependencies, 12 computed-value",
+  lcs_default: "2 computed-value, 6 computed-value, 12 computed-value, 16 computed-value, 20 computed-value, 26 computed-value, 30 computed-value, 37 lcs-string",
+  lcs_two_answers: "2 computed-value, 6 computed-value, 9 lcs-string",
+  lcs_empty: "",
+  edit_distance_cat_cut: "8 edit-operation, 12 edit-operation, 16 edit-operation, 22 computed-value",
+  edit_distance_match_tie: "8 edit-operation, 12 edit-operation, 16 edit-operation, 22 computed-value",
+  edit_distance_empty: "",
 
   // Backtracking
 };

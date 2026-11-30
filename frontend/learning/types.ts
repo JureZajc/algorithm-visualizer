@@ -1,6 +1,6 @@
 import type { ArrayAlgorithmStep } from "@/types/algorithm";
 import type { BacktrackingStep } from "@/types/backtracking";
-import type { DynamicProgrammingStep } from "@/types/dynamic-programming";
+import type { DynamicProgrammingResponse, DynamicProgrammingStep } from "@/types/dynamic-programming";
 import type { GraphEdge, GraphStep } from "@/types/graph";
 import type { HashTableStep } from "@/types/hash-tables";
 import type { TreeStep } from "@/types/trees";
@@ -25,6 +25,8 @@ export interface LearningRunContext {
   edges?: readonly GraphEdge[];
   /** A* heuristic estimates by node, as the stats list them. */
   heuristics?: Readonly<Record<string, number>>;
+  /** A dynamic programming run's input: the coins, items or strings that label its table. */
+  dynamicProgrammingInput?: DynamicProgrammingResponse["input"];
 }
 
 export type LearningStrategy = (steps: readonly LearningStep[], index: number, context: LearningRunContext) => LearningQuestion | null;
