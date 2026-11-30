@@ -227,8 +227,71 @@ export function knapsackQuestion(steps: readonly LearningStep[], index: number, 
     takeValue === null ? `${tooHeavy} The cell keeps ${skipValue} from the cell above.` : `${options} Both give ${answer}, so ${answer} is stored.`);
 }
 
+// LCS and Edit Distance label rows with the first string's characters and columns with the second's.
+function textPairLabels(context: LearningRunContext, table: readonly (readonly DynamicProgrammingCell[])[]) {
+  const input = context.dynamicProgrammingInput;
+  if (!input || !("text_a" in input)) return null;
+  const labels = tableLabels(["empty", ...input.text_a.split("")], ["empty", ...input.text_b.split("")], table);
+  return labels && { labels, first: input.text_a, second: input.text_b };
+}
+
+function isSubsequence(text: string, of: string) {
+  let position = 0;
+  for (const character of of) if (character === text[position]) position++;
+  return position === text.length;
+}
+
+export function lcsQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const step = tableStep(steps[index]);
+  const run = step && textPairLabels(context, step.table);
+  if (!step || !run) return null;
+  if (step.type === "done") return lcsResultQuestion(steps, index, step, run.first, run.second);
+  const stored = storedValueSteps(steps, index, ["update", "choose"]);
+  if (!stored) return null;
+  const [row, column] = stored.cell;
+  const a = run.labels.rows[row];
+  const b = run.labels.columns[column];
+  const match = step.type === "update";
+  const diagonal: TablePosition = [row - 1, column - 1];
+  const above: TablePosition = [row - 1, column];
+  const left: TablePosition = [row, column - 1];
+  if (row < 1 || column < 1 || match !== (a === b) || !sameCells(step.related_cells, match ? [diagonal] : [above, left])) return null;
+  const fromDiagonal = cellValue(stored.previous.table, diagonal);
+  const fromAbove = cellValue(stored.previous.table, above);
+  const fromLeft = cellValue(stored.previous.table, left);
+  if (fromDiagonal === null || fromAbove === null || fromLeft === null) return null;
+  const larger = Math.max(fromAbove, fromLeft);
+  const answer = match ? fromDiagonal + 1 : larger;
+  if (cellValue(step.table, stored.cell) !== answer) return null;
+  return valueQuestion("lcs", index, `The active cell ${cellName(run.labels, stored.cell)} compares '${a}' with '${b}'. Which LCS length is stored there?`, answer,
+    [match ? larger : fromDiagonal + 1, fromDiagonal, answer + 1, Math.min(fromAbove, fromLeft), answer - 1],
+    match ? `'${a}' matches '${b}', so the cell extends the diagonal: ${fromDiagonal} + 1 = ${answer}.`
+      : `'${a}' and '${b}' differ, so the cell keeps the larger of the cell above (${fromAbove}) and the cell to the left (${fromLeft}): ${answer}.`);
+}
+
+// Asked as the run ends, with the full table in view. The two strings can share several
+// longest common subsequences, so no distractor is one: each is shorter, or does not
+// appear in order in both strings.
+function lcsResultQuestion(steps: readonly LearningStep[], index: number, step: DynamicProgrammingStep, first: string, second: string) {
+  const previous = tableStep(steps[index - 1]);
+  const result = step.result;
+  const last: TablePosition = [first.length, second.length];
+  if (!previous || typeof result !== "string" || result.length === 0 || !samePosition(previous.active_cell, last) ||
+      cellValue(previous.table, last) !== result.length || !isSubsequence(result, first) || !isSubsequence(result, second)) return null;
+  const length = result.length;
+  const isLongest = (text: string) => text.length === length && isSubsequence(text, first) && isSubsequence(text, second);
+  const candidates = [result.slice(0, -1), first.slice(0, length), second.slice(0, length), first.slice(-length), second.slice(-length),
+    first.slice(0, length + 1), second.slice(0, length + 1), [...result].reverse().join("")];
+  const distractors = [...new Set(candidates)].filter((text) => text !== "" && text !== result && !isLongest(text)).slice(0, 3);
+  const choices = [result, ...distractors].sort((x, y) => x < y ? -1 : x > y ? 1 : 0);
+  return question("lcs", index, "lcs-string", `The table is full. Which string is a longest common subsequence of '${first}' and '${second}'?`,
+    choices.map((text) => `'${text}'`), choices.indexOf(result),
+    `The bottom-right cell holds ${length}, the length of a longest common subsequence. '${result}' has ${length} ${length === 1 ? "character" : "characters"} and appears in order in both strings. The other choices are shorter or do not appear in order in both.`);
+}
+
 export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {
   coin_change: coinChangeQuestion,
   knapsack: knapsackQuestion,
+  lcs: lcsQuestion,
   unique_paths: uniquePathsQuestion,
 };

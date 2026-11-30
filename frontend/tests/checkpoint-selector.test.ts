@@ -65,6 +65,9 @@ const pinned: Record<string, string> = {
   coin_change_repeated_coin: "",
   knapsack_default: "2 computed-value, 8 take-or-skip, 15 dependencies, 20 take-or-skip, 26 computed-value, 33 dependencies, 38 computed-value, 45 dependencies",
   knapsack_tie: "3 dependencies, 6 take-or-skip, 9 dependencies, 12 computed-value",
+  lcs_default: "2 computed-value, 6 computed-value, 12 computed-value, 16 computed-value, 20 computed-value, 26 computed-value, 30 computed-value, 37 lcs-string",
+  lcs_two_answers: "2 computed-value, 6 computed-value, 9 lcs-string",
+  lcs_empty: "",
 
   // Backtracking
 };

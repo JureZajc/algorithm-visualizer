@@ -154,8 +154,45 @@ describe("Knapsack questions", () => {
   });
 });
 
+describe("LCS questions", () => {
+  it("asks for the length each cell stores, extending the diagonal on a match and keeping the larger neighbour otherwise", () => {
+    const questions = questionsFor("lcs_default");
+    expect(answers(questions, "computed-value")).toEqual([[2, "1"], [4, "1"], [6, "1"], [8, "1"], [10, "1"], [12, "1"], [14, "1"], [16, "2"],
+      [18, "2"], [20, "1"], [22, "2"], [24, "2"], [26, "1"], [28, "2"], [30, "3"], [32, "1"], [34, "2"], [36, "3"]]);
+    const match = at(questions, 16);
+    expect(match.prompt).toBe("The active cell [C, C] compares 'C' with 'C'. Which LCS length is stored there?");
+    expect(match.choices).toEqual(["1", "2", "3"]);
+    expect(match.explanation).toBe("'C' matches 'C', so the cell extends the diagonal: 1 + 1 = 2.");
+    expect(at(questions, 36).explanation).toBe("'F' and 'E' differ, so the cell keeps the larger of the cell above (3) and the cell to the left (2): 3.");
+  });
+
+  it("asks for the longest common subsequence once the table is full", () => {
+    const question = at(questionsFor("lcs_default"), 37);
+    expect(question.kind).toBe("lcs-string");
+    expect(question.prompt).toBe("The table is full. Which string is a longest common subsequence of 'ABCDEF' and 'ACE'?");
+    expect(question.choices).toEqual(["'ABC'", "'AC'", "'ACE'", "'DEF'"]);
+    expect(question.choices[question.correctChoice]).toBe("'ACE'");
+  });
+
+  it("never offers another longest common subsequence as a distractor", () => {
+    // 'A' and 'B' are both longest common subsequences of 'AB' and 'BA'. The backend reports 'A'.
+    const question = at(questionsFor("lcs_two_answers"), 9);
+    expect(question.choices).toEqual(["'A'", "'AB'", "'BA'"]);
+    expect(question.choices[question.correctChoice]).toBe("'A'");
+  });
+
+  it("asks nothing when a string is empty", () => {
+    expect(questionsFor("lcs_empty")).toEqual([]);
+  });
+
+  it("needs the run's strings to name the cells", () => {
+    expect(questionsFor("lcs_default", {})).toEqual([]);
+    expect(questionsFor("lcs_default", { dynamicProgrammingInput: { text_a: "ABCDE", text_b: "ACE" } })).toEqual([]);
+  });
+});
+
 describe("dynamic programming questions", () => {
-  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable", "knapsack_default", "knapsack_tie"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable", "knapsack_default", "knapsack_tie", "lcs_default", "lcs_two_answers"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -166,7 +203,7 @@ describe("dynamic programming questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["unique_paths_default", "coin_change_default", "knapsack_default"])("provides checkpoints for the default input in %s", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "knapsack_default", "lcs_default"])("provides checkpoints for the default input in %s", (name) => {
     const sample = run(name);
     expect(selectCheckpoints(generateQuestions(sample.algorithm, sample.steps, sample.context), sample.steps.length).length).toBeGreaterThan(0);
   });
