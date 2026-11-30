@@ -66,6 +66,10 @@ const pinned: Record<string, string> = {
   shell_sort_default: "1 gap-shift, 10 next-gap, 18 gap-shift, 26 gap-shift, 36 next-gap, 45 gap-shift, 52 gap-shift, 60 gap-shift",
   shell_sort_duplicates: "1 gap-shift, 4 gap-shift, 7 next-gap, 11 gap-shift, 15 gap-shift",
   shell_sort_sorted: "3 next-gap, 6 gap-shift",
+  cocktail_shaker_sort: "11 pass-turn, 20 pass-turn, 26 pass-turn, 30 pass-turn",
+  cocktail_shaker_sort_sorted: "3 pass-turn",
+  cocktail_shaker_sort_pair: "",
+  cocktail_shaker_sort_duplicates: "6 pass-turn, 11 pass-turn, 14 pass-turn",
 
   // Trees
 

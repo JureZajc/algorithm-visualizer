@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -178,6 +178,32 @@ describe("sorting Learning questions", () => {
       expect(at("shell_sort_default", 36)?.explanation).toContain("3 / 2 = 1.5, rounded down to 1.");
       expect(at("shell_sort_default", 36)?.choices).toEqual(["Gap 1", "Gap 2", "Gap 3"]);
       expect(answers("shell_sort_sorted", "next-gap")).toEqual([[3, "Gap 1"]]);
+    });
+  });
+
+  describe("Cocktail Shaker Sort", () => {
+    const sorted = "None: the array is sorted";
+
+    it("turns around at the end of each pass and shrinks the range", () => {
+      expect(answers("cocktail_shaker_sort", "pass-turn")).toEqual([
+        [11, "Indices 4 and 5 (0 and 3)"], [20, "Indices 1 and 2 (1 and 4)"], [26, "Indices 3 and 4 (4 and 3)"], [30, "Indices 2 and 3 (2 and 3)"], [32, sorted]]);
+      const first = at("cocktail_shaker_sort", 11);
+      expect(first?.prompt).toBe("The left-to-right pass over indices 0 to 6 has finished after 5 swaps. Which pair does Cocktail Shaker Sort compare next?");
+      // Comparing the last pair again, or restarting from the left like Bubble Sort, are the distractors.
+      expect(first?.choices).toEqual(["Indices 0 and 1 (1 and 4)", "Indices 4 and 5 (0 and 3)", "Indices 5 and 6 (3 and 8)", sorted]);
+      expect(first?.explanation).toContain("largest value in its range to index 6");
+      expect(at("cocktail_shaker_sort", 20)?.prompt).toBe("The right-to-left pass over indices 0 to 5 has finished after 4 swaps. Which pair does Cocktail Shaker Sort compare next?");
+      expect(at("cocktail_shaker_sort", 32)?.prompt).toContain("over indices 2 to 4 has finished without a swap");
+      // When the turn starts at the pass's first pair, that pair is offered once.
+      expect(at("cocktail_shaker_sort_duplicates", 14)?.choices).toEqual(["Indices 1 and 2 (1 and 2)", "Indices 2 and 3 (2 and 3)", sorted]);
+    });
+
+    it("finishes after a pass without swaps and never asks in the middle of a pass", () => {
+      expect(answers("cocktail_shaker_sort_sorted", "pass-turn")).toEqual([[3, sorted]]);
+      expect(at("cocktail_shaker_sort_sorted", 3)?.explanation).toBe("The pass made no swaps, so every adjacent pair is in order and the array is sorted.");
+      expect(questionsFor("cocktail_shaker_sort").map((item) => item.stepIndex)).toEqual([11, 20, 26, 30, 32]);
+      // Two values are sorted by one swap, after which no range is left to scan back over.
+      expect(questionsFor("cocktail_shaker_sort_pair")).toEqual([]);
     });
   });
 });

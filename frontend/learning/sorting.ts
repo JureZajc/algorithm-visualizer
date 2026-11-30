@@ -21,11 +21,16 @@ function pairText(values: readonly number[], [left, right]: readonly [number, nu
   return `indices ${left} and ${right} (${values[left]} and ${values[right]})`;
 }
 
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export const sortingStrategies: Record<string, LearningStrategy> = {
   merge_sort: mergeSortQuestion,
   quick_sort: quickSortQuestion,
   heap_sort: heapSortQuestion,
   shell_sort: shellSortQuestion,
+  cocktail_shaker_sort: cocktailShakerSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -321,4 +326,71 @@ function shellGapQuestion(steps: readonly LearningStep[], index: number, step: A
     `Shell Sort has finished its pass with gap ${gap}. Which gap does it use for the next pass?`,
     choices.map((choice) => `Gap ${choice}`), choices.indexOf(next),
     `Shell Sort halves the gap after each pass, rounding down: ${gap} / 2 = ${gap % 2 === 0 ? next : `${gap / 2}, rounded down to ${next}`}.${next === 1 ? " The pass with gap 1 is an ordinary Insertion Sort that finishes the job." : ""}`);
+}
+
+// The left index of a comparison of two neighbours, or null.
+function adjacentCompare(step: ArrayStep | null): number | null {
+  return step?.type === "compare" && step.indices.length === 2 && step.indices[1] === step.indices[0] + 1 ? step.indices[0] : null;
+}
+
+// The comparison before the one at k. A swap always directly follows its comparison.
+function previousCompare(steps: readonly LearningStep[], k: number): number {
+  const before = arrayStep(steps, k - 1);
+  if (before?.type === "compare") return k - 1;
+  return before?.type === "swap" && arrayStep(steps, k - 2)?.type === "compare" ? k - 2 : -1;
+}
+
+// 1 for a comparison made scanning left to right, -1 for right to left. Consecutive
+// comparisons in a pass move one index along, and so does the first one after a turn.
+function scanDirection(steps: readonly LearningStep[], k: number): 1 | -1 | null {
+  const left = adjacentCompare(arrayStep(steps, k));
+  if (left === null) return null;
+  if (k === 0) return 1;
+  const before = adjacentCompare(arrayStep(steps, previousCompare(steps, k)));
+  if (before === null) return null;
+  const direction = left - before;
+  return direction === 1 || direction === -1 ? direction : null;
+}
+
+// Cocktail Shaker Sort turns around at the end of each pass that swapped, and the end it
+// just reached holds its final value. A pass without a swap ends the sort.
+function cocktailShakerSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  if (!step || !previous) return null;
+  const last = previous.type === "swap" ? index - 2 : index - 1;
+  const end = adjacentCompare(arrayStep(steps, last));
+  const direction = scanDirection(steps, last);
+  if (end === null || direction === null || (previous.type === "swap" && !isStep(previous, "swap", end, end + 1))) return null;
+  // The pass ends here only if the next comparison heads the other way, or there is none.
+  if (step.type === "compare" ? adjacentCompare(step) !== end - direction : step.type !== "done") return null;
+  let first = last;
+  for (let k = previousCompare(steps, first); k >= 0 && scanDirection(steps, k) === direction; k = previousCompare(steps, first)) first = k;
+  const start = adjacentCompare(arrayStep(steps, first))!;
+  const swaps = steps.slice(first, index).filter((item) => "array" in item && item.type === "swap").length;
+  const forward = direction === 1;
+  const [from, to] = forward ? [start, end + 1] : [end, start + 1];
+  const turn: [number, number] = forward ? [end - 1, end] : [end + 1, end + 2];
+  // A pass that leaves fewer than two values unsorted ends the sort even after a swap.
+  const turns = swaps > 0;
+  if (turns ? turn[0] < from || turn[1] > to || !isStep(step, "compare", ...turn) : step.type !== "done") return null;
+  const restart: [number, number] = forward ? [from, from + 1] : [to - 1, to];
+  const candidates = [turn, [end, end + 1] as [number, number], restart].filter(([p, q]) => p >= from && q <= to);
+  const pairs = candidates.filter((pair, k) => candidates.findIndex((other) => other[0] === pair[0]) === k).sort((x, y) => x[0] - y[0]);
+  const values = previous.array;
+  const sorted = "None: the array is sorted";
+  const choices = [...pairs.map((pair) => capitalize(pairText(values, pair))), sorted];
+  const swapText = swaps === 0 ? "without a swap" : swaps === 1 ? "after 1 swap" : `after ${swaps} swaps`;
+  let explanation: string;
+  if (!turns) {
+    explanation = from === 0 && to === values.length - 1 ? "The pass made no swaps, so every adjacent pair is in order and the array is sorted."
+      : `The pass made no swaps, so every adjacent pair in ${span(from, to)} is in order. The values outside that range are already in their final places, so the array is sorted.`;
+  } else if (forward) {
+    explanation = `The pass carried the largest value in its range to index ${to}, where it stays. Cocktail Shaker Sort turns around and scans right to left, starting with indices ${turn[0]} and ${turn[1]}.`;
+  } else {
+    explanation = `The pass carried the smallest value in its range to index ${from}, where it stays. Cocktail Shaker Sort turns around and scans left to right, starting with indices ${turn[0]} and ${turn[1]}.`;
+  }
+  return question("cocktail_shaker_sort", index, "pass-turn",
+    `The ${forward ? "left-to-right" : "right-to-left"} pass over ${span(from, to)} has finished ${swapText}. Which pair does Cocktail Shaker Sort compare next?`,
+    choices, turns ? pairs.findIndex((pair) => pair[0] === turn[0]) : choices.length - 1, explanation);
 }
