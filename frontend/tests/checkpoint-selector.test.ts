@@ -70,6 +70,7 @@ const pinned: Record<string, string> = {
   subsets_duplicates: "",
   sudoku_solver_backtrack: "1 digit-validity, 7 digit-validity, 11 digit-validity, 17 digit-validity, 21 no-digit-fits, 26 digit-validity, 32 digit-validity, 36 digit-validity",
   sudoku_solver_no_solution: "3 digit-validity, 7 digit-validity, 11 digit-validity, 15 digit-validity, 19 no-digit-fits",
+  sudoku_solver_cascade: "1 digit-validity, 11 digit-validity, 21 digit-validity, 31 digit-validity, 41 digit-validity, 51 no-digit-fits, 61 digit-validity, 71 digit-validity",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");

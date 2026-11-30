@@ -28,7 +28,7 @@ describe("backtracking learning questions", () => {
   });
 
   it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates", "subsets_default",
-    "sudoku_solver_backtrack", "sudoku_solver_no_solution"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+    "sudoku_solver_backtrack", "sudoku_solver_no_solution", "sudoku_solver_cascade"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -226,6 +226,17 @@ describe("Sudoku Solver learning questions", () => {
     expect(at(questions, 22)?.choices).toEqual([
       "Try 2 at row 1, column 3", "Try 1 at row 1, column 3 again", "Leave row 1, column 3 empty and fill the next empty cell", "Report that the puzzle has no solution"]);
     expect(at(questions, 22)?.explanation).toContain("does not start over");
+  });
+
+  it("asks about backtracking further when the removed digit was 9", () => {
+    const questions = questionsFor("sudoku_solver_cascade");
+    expect(answers(questions, "no-digit-fits")).toEqual([[51, "Remove 9 from row 5, column 8"]]);
+    // 9 leaves row 5, column 8 without digits, so the 1 placed before it goes too.
+    expect(answers(questions, "backtrack")).toEqual([[52, "Remove 1 from row 5, column 2"], [53, "Try 2 at row 5, column 2"]]);
+    expect(at(questions, 52)?.choices).toEqual([
+      "Try 1 at row 5, column 8 again", "Leave row 5, column 8 empty and fill the next empty cell", "Remove 1 from row 5, column 2", "Report that the puzzle has no solution"]);
+    expect(at(questions, 52)?.explanation).toContain("9 was the last digit");
+    expect(at(questions, 53)?.choices.at(-1)).toBe("Remove 6 from row 4, column 5");
   });
 
   it("asks nothing before place, solution, and done steps, or when a step does not match", () => {
