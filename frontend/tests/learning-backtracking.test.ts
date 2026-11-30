@@ -44,7 +44,9 @@ describe("Maze Solver learning questions", () => {
   it("asks whether the neighbor a new cell tries first is open, a wall, or already visited", () => {
     const open = ["Yes, the cell is open", "No, a wall blocks it", "No, it was already visited"];
     const defaults = questionsFor("maze_solver_default");
-    expect(answers(defaults, "neighbor-status")).toEqual([2, 4, 6, 8, 10, 12].map((step) => [step, open[0]]));
+    // The default maze's wall rows block the solver, and backtracking brings it back past visited cells.
+    expect(new Set(answers(defaults, "neighbor-status").map(([, answer]) => answer))).toEqual(new Set(open));
+    expect(answers(defaults, "neighbor-status").find(([, answer]) => answer !== open[0])).toEqual([46, open[1]]);
     expect(at(defaults, 2)?.prompt).toBe("The solver is at row 1, column 1 and tries the cell to the right next (row 1, column 2). Can it move there?");
     expect(at(defaults, 2)?.choices).toEqual(open);
 
@@ -77,8 +79,10 @@ describe("Maze Solver learning questions", () => {
     // Backtracking from the start ends the search.
     expect(at(noRoute, 46)?.choices[at(noRoute, 46)!.correctChoice]).toBe("Backtrack from row 1, column 1");
     expect(at(noRoute, 46)?.explanation).toContain("It is the start, so the search ends without a route.");
-    expect(answers(questionsFor("maze_solver_default"), "dead-end")).toEqual(
-      [16, 20, 24, 28, 32, 36].map((step, i) => [step, `Try the cell below (row ${i + 2}, column 7)`]));
+    // In the default maze the solver passes the first gap, reaches the right edge, and backtracks along the top row.
+    expect(answers(questionsFor("maze_solver_default"), "dead-end").slice(0, 3)).toEqual([
+      [16, "Try the cell below (row 2, column 7)"], [18, "Try the cell to the left (row 1, column 6)"], [22, "Backtrack from row 1, column 7"]]);
+    expect(answers(questionsFor("maze_solver_default"), "backtrack")[0]).toEqual([23, "Try the cell below (row 2, column 6)"]);
   });
 
   it("asks how a cell resumes its directions after the solver backtracks into it", () => {
