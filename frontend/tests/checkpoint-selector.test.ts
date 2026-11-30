@@ -70,6 +70,24 @@ const pinned: Record<string, string> = {
   postorder_traversal_left_chain: "1 next-move, 4 next-visit",
 
   // Graph
+  dijkstra_default: "9 relax-edge, 14 relax-edge, 19 relax-edge",
+  dijkstra_weighted: "7 next-node, 11 relax-edge, 14 next-node, 19 relax-edge, 24 relax-edge",
+  dijkstra_tie: "12 next-node, 16 relax-edge",
+  dijkstra_unreachable: "7 next-node, 11 relax-edge",
+  a_star_default: "9 relax-edge, 14 relax-edge, 19 relax-edge",
+  a_star_friendly: "7 next-node, 11 relax-edge, 18 relax-edge, 24 next-node, 29 relax-edge, 36 relax-edge",
+  a_star_tie: "11 relax-edge, 16 relax-edge",
+  topological_sort_default: "1 next-node, 6 frontier-join, 9 frontier-join, 12 frontier-join",
+  topological_sort_dag: "1 next-node, 5 frontier-join, 8 frontier-join, 13 next-node, 17 frontier-join, 20 frontier-join",
+  topological_sort_sources: "1 next-node, 5 frontier-join, 8 next-node, 12 frontier-join",
+  topological_sort_cycle: "1 next-node",
+  topological_sort_parallel: "1 next-node, 7 frontier-join",
+  kruskal_default: "1 edge-decision, 5 edge-decision",
+  kruskal_mst: "1 edge-decision, 5 edge-decision, 9 edge-decision, 12 next-edge, 15 edge-decision",
+  prim_default: "1 next-edge, 4 next-edge, 7 next-edge, 11 edge-decision",
+  prim_mst: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 15 next-edge, 19 edge-decision, 23 edge-decision",
+  prim_disconnected: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 14 edge-decision, 17 edge-decision",
+  prim_tie: "4 next-edge, 8 edge-decision, 11 edge-decision",
 
   // Dynamic programming
 

@@ -1,7 +1,7 @@
 import type { ArrayAlgorithmStep } from "@/types/algorithm";
 import type { BacktrackingStep } from "@/types/backtracking";
 import type { DynamicProgrammingStep } from "@/types/dynamic-programming";
-import type { GraphStep } from "@/types/graph";
+import type { GraphEdge, GraphStep } from "@/types/graph";
 import type { HashTableStep } from "@/types/hash-tables";
 import type { TreeStep } from "@/types/trees";
 
@@ -21,6 +21,10 @@ export interface LearningQuestion {
 export interface LearningRunContext {
   target?: number;
   nodes?: readonly string[];
+  /** A graph run's edges, as the graph draws them. */
+  edges?: readonly GraphEdge[];
+  /** A* heuristic estimates by node, as the stats list them. */
+  heuristics?: Readonly<Record<string, number>>;
 }
 
 export type LearningStrategy = (steps: readonly LearningStep[], index: number, context: LearningRunContext) => LearningQuestion | null;
