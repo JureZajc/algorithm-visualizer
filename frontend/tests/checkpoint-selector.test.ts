@@ -73,6 +73,9 @@ const pinned: Record<string, string> = {
   gnome_sort: "1 step-or-swap, 4 step-or-swap, 8 step-back, 11 step-or-swap, 15 step-back, 18 step-or-swap",
   gnome_sort_duplicates: "1 step-or-swap, 5 step-or-swap, 8 step-back",
   gnome_sort_sorted: "1 step-or-swap",
+  comb_sort_default: "5 next-gap, 11 next-gap, 21 next-gap, 33 next-gap, 45 next-gap, 60 final-pass, 71 final-pass",
+  comb_sort_reversed: "4 next-gap, 7 next-gap, 13 final-pass, 17 final-pass",
+  comb_sort_sorted: "1 next-gap, 6 final-pass",
 
   // Trees
 

@@ -25,6 +25,10 @@ function capitalize(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+function afterSwaps(swaps: number) {
+  return swaps === 0 ? "without a swap" : swaps === 1 ? "after 1 swap" : `after ${swaps} swaps`;
+}
+
 export const sortingStrategies: Record<string, LearningStrategy> = {
   merge_sort: mergeSortQuestion,
   quick_sort: quickSortQuestion,
@@ -32,6 +36,7 @@ export const sortingStrategies: Record<string, LearningStrategy> = {
   shell_sort: shellSortQuestion,
   cocktail_shaker_sort: cocktailShakerSortQuestion,
   gnome_sort: gnomeSortQuestion,
+  comb_sort: combSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -381,7 +386,6 @@ function cocktailShakerSortQuestion(steps: readonly LearningStep[], index: numbe
   const values = previous.array;
   const sorted = "None: the array is sorted";
   const choices = [...pairs.map((pair) => capitalize(pairText(values, pair))), sorted];
-  const swapText = swaps === 0 ? "without a swap" : swaps === 1 ? "after 1 swap" : `after ${swaps} swaps`;
   let explanation: string;
   if (!turns) {
     explanation = from === 0 && to === values.length - 1 ? "The pass made no swaps, so every adjacent pair is in order and the array is sorted."
@@ -392,7 +396,7 @@ function cocktailShakerSortQuestion(steps: readonly LearningStep[], index: numbe
     explanation = `The pass carried the smallest value in its range to index ${from}, where it stays. Cocktail Shaker Sort turns around and scans left to right, starting with indices ${turn[0]} and ${turn[1]}.`;
   }
   return question("cocktail_shaker_sort", index, "pass-turn",
-    `The ${forward ? "left-to-right" : "right-to-left"} pass over ${span(from, to)} has finished ${swapText}. Which pair does Cocktail Shaker Sort compare next?`,
+    `The ${forward ? "left-to-right" : "right-to-left"} pass over ${span(from, to)} has finished ${afterSwaps(swaps)}. Which pair does Cocktail Shaker Sort compare next?`,
     choices, turns ? pairs.findIndex((pair) => pair[0] === turn[0]) : choices.length - 1, explanation);
 }
 
@@ -446,4 +450,51 @@ function gnomeBackQuestion(index: number, previous: ArrayStep, step: ArrayStep) 
     `Gnome Sort just swapped indices ${left} and ${right}. Which pair does it compare next?`,
     pairs.map((pair) => capitalize(pairText(values, pair))), pairs.indexOf(answer),
     `After a swap, Gnome Sort steps back one position. ${values[left]} moved left to index ${left} and may still be smaller than ${values[left - 1]} at index ${left - 1}, so it compares indices ${left - 1} and ${left}.`);
+}
+
+// Comb Sort compares values a gap apart in passes and shrinks the gap by a factor of 1.3
+// after each pass. Once the gap is 1, it keeps passing until a pass makes no swaps.
+function combSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  if (!step || !previous) return null;
+  // A pass ends with the comparison that reaches the last index, possibly followed by its swap.
+  const last = previous.type === "swap" ? index - 2 : index - 1;
+  const final = arrayStep(steps, last);
+  if (final?.type !== "compare" || final.indices.length !== 2) return null;
+  const [left, right] = final.indices;
+  const gap = right - left;
+  if (gap < 1 || right !== final.array.length - 1 || (previous.type === "swap" && !isStep(previous, "swap", left, right))) return null;
+  // Walk back to the pass's first comparison, of index 0, counting its swaps.
+  let swaps = previous.type === "swap" ? 1 : 0;
+  for (let k = last, first = left; first > 0; first--) {
+    k--;
+    if (isStep(arrayStep(steps, k), "swap", first - 1, first - 1 + gap)) {
+      swaps++;
+      k--;
+    }
+    if (!isStep(arrayStep(steps, k), "compare", first - 1, first - 1 + gap)) return null;
+  }
+  return gap > 1 ? combGapQuestion(index, gap, step) : combFinalPassQuestion(index, swaps, step);
+}
+
+function combGapQuestion(index: number, gap: number, step: ArrayStep) {
+  const next = Math.max(1, Math.floor(gap * 10 / 13));
+  if (!isStep(step, "compare", 0, next)) return null;
+  const choices = gapChoices(next, [Math.floor(gap / 2), gap - 1, next + 1, next - 1, gap]);
+  const exact = (gap * 10) % 13 === 0;
+  return question("comb_sort", index, "next-gap",
+    `Comb Sort has finished its pass with gap ${gap}. It shrinks the gap by a factor of 1.3, rounding down. Which gap does it use next?`,
+    choices.map((choice) => `Gap ${choice}`), choices.indexOf(next),
+    `${gap} / 1.3 ${exact ? `= ${next}` : `≈ ${(gap / 1.3).toFixed(2)}, which rounds down to ${next}`}.${next === 1 ? " From now on Comb Sort compares neighbours, like Bubble Sort, until a pass makes no swaps." : ""}`);
+}
+
+function combFinalPassQuestion(index: number, swaps: number, step: ArrayStep) {
+  const again = swaps > 0;
+  if (again ? !isStep(step, "compare", 0, 1) : step.type !== "done") return null;
+  return question("comb_sort", index, "final-pass",
+    `Comb Sort has finished a pass with gap 1 ${afterSwaps(swaps)}. What happens next?`,
+    ["Another pass with gap 1", "Finish sorting"], again ? 0 : 1,
+    again ? "Reaching gap 1 is not enough: Comb Sort stops only after a pass with gap 1 makes no swaps. This pass swapped, so another pass with gap 1 follows."
+      : "A pass with gap 1 and no swaps means every pair of neighbours is in order, so Comb Sort is finished.");
 }

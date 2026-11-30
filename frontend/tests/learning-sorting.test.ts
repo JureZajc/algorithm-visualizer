@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort", "comb_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort", "comb_sort_default"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -234,6 +234,26 @@ describe("sorting Learning questions", () => {
       expect(first?.choices).toEqual(["Indices 0 and 1 (2 and 4)", "Indices 1 and 2 (4 and 1)", "Indices 2 and 3 (1 and 5)", "Indices 3 and 4 (5 and 3)"]);
       // A swap of indices 0 and 1 cannot step back, and the same pair is compared again.
       expect(at("gnome_sort", 10)).toBeUndefined();
+    });
+  });
+
+  describe("Comb Sort", () => {
+    it("shrinks the gap by a factor of 1.3 between passes", () => {
+      expect(answers("comb_sort_default", "next-gap")).toEqual([[5, "Gap 6"], [11, "Gap 4"], [21, "Gap 3"], [33, "Gap 2"], [45, "Gap 1"]]);
+      const first = at("comb_sort_default", 5);
+      expect(first?.prompt).toBe("Comb Sort has finished its pass with gap 9. It shrinks the gap by a factor of 1.3, rounding down. Which gap does it use next?");
+      // Halving the gap, as Shell Sort does, gives 4.
+      expect(first?.choices).toEqual(["Gap 4", "Gap 6", "Gap 7", "Gap 8"]);
+      expect(first?.explanation).toBe("9 / 1.3 ≈ 6.92, which rounds down to 6.");
+      // Only the end of a pass asks anything.
+      expect(questionsFor("comb_sort_default").map((item) => item.stepIndex)).toEqual([5, 11, 21, 33, 45, 60, 71]);
+    });
+
+    it("keeps passing with gap 1 until a pass makes no swaps", () => {
+      expect(answers("comb_sort_default", "final-pass")).toEqual([[60, "Another pass with gap 1"], [71, "Finish sorting"]]);
+      expect(at("comb_sort_reversed", 13)?.prompt).toBe("Comb Sort has finished a pass with gap 1 after 2 swaps. What happens next?");
+      expect(at("comb_sort_reversed", 17)?.prompt).toBe("Comb Sort has finished a pass with gap 1 without a swap. What happens next?");
+      expect(answers("comb_sort_sorted", "final-pass")).toEqual([[6, "Finish sorting"]]);
     });
   });
 });
