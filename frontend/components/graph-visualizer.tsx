@@ -259,7 +259,7 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
     return run.start({
       onStart: playback.reset,
       request: (signal) => fetchGraphSteps(request, signal),
-      onSuccess: (response) => playback.load(response.steps, true, { nodes: response.nodes }),
+      onSuccess: (response) => playback.load(response.steps, true, { nodes: response.nodes, edges: request.edges, heuristics: response.heuristics ?? undefined }),
       errorMessage: "Could not load graph steps.",
     });
   }
