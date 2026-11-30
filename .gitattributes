@@ -1,0 +1,3 @@
+# Step runs recorded from the backend. GitHub collapses them in pull request diffs
+# and leaves them out of the language statistics.
+frontend/tests/fixtures/*.json linguist-generated=true
