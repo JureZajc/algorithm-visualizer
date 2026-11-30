@@ -289,8 +289,56 @@ function lcsResultQuestion(steps: readonly LearningStep[], index: number, step: 
     `The bottom-right cell holds ${length}, the length of a longest common subsequence. '${result}' has ${length} ${length === 1 ? "character" : "characters"} and appears in order in both strings. The other choices are shorter or do not appear in order in both.`);
 }
 
+// Rows hold the source's characters and columns the target's. Deleting a source character
+// comes from the cell above, inserting a target character from the cell to the left, and
+// replacing or keeping a character from the diagonal.
+export function editDistanceQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const stored = storedValueSteps(steps, index, ["skip", "choose"]);
+  const run = stored && textPairLabels(context, stored.step.table);
+  if (!stored || !run) return null;
+  const { step, previous, cell } = stored;
+  const [row, column] = cell;
+  const a = run.labels.rows[row];
+  const b = run.labels.columns[column];
+  const match = step.type === "skip";
+  const diagonal: TablePosition = [row - 1, column - 1];
+  const above: TablePosition = [row - 1, column];
+  const left: TablePosition = [row, column - 1];
+  if (row < 1 || column < 1 || match !== (a === b) || !sameCells(step.related_cells, match ? [diagonal] : [above, left, diagonal])) return null;
+  const fromDiagonal = cellValue(previous.table, diagonal);
+  const fromAbove = cellValue(previous.table, above);
+  const fromLeft = cellValue(previous.table, left);
+  if (fromDiagonal === null || fromAbove === null || fromLeft === null) return null;
+  const options = [
+    { choice: `Delete '${a}' (cell above + 1)`, name: `Deleting '${a}'`, cost: fromAbove + 1, valid: true },
+    { choice: `Insert '${b}' (cell to the left + 1)`, name: `Inserting '${b}'`, cost: fromLeft + 1, valid: true },
+    // Replacing a character with itself is never cheapest, so it is only offered when they differ.
+    ...match ? [] : [{ choice: `Replace '${a}' with '${b}' (diagonal + 1)`, name: `Replacing '${a}' with '${b}'`, cost: fromDiagonal + 1, valid: true }],
+    { choice: `Keep '${a}' (diagonal, no edit)`, name: `Keeping '${a}'`, cost: fromDiagonal, valid: match },
+  ];
+  const answer = Math.min(...options.filter((option) => option.valid).map((option) => option.cost));
+  if (cellValue(step.table, cell) !== answer) return null;
+  const prompt = `The active cell ${cellName(run.labels, cell)} compares source '${a}' with target '${b}'.`;
+  const keeping = `'${a}' matches '${b}', so keeping it costs the diagonal, ${fromDiagonal}. Deleting would cost ${fromAbove + 1} and inserting ${fromLeft + 1}`;
+  const cheapest = options.filter((option) => option.valid && option.cost === answer);
+  // When two edits tie for the lowest cost, either could be called the right one, so the
+  // question asks for the cost instead.
+  if (cheapest.length === 1) {
+    const [winner] = cheapest;
+    return question("edit_distance", index, "edit-operation", `${prompt} Which edit gives its lowest cost?`,
+      options.map((option) => option.choice), options.indexOf(winner),
+      match ? `${keeping}, so keeping is cheapest and ${answer} is stored.`
+        : `'${a}' and '${b}' differ. Deleting costs ${fromAbove} + 1 = ${fromAbove + 1}, inserting ${fromLeft} + 1 = ${fromLeft + 1}, and replacing ${fromDiagonal} + 1 = ${fromDiagonal + 1}. ${winner.name} is cheapest, so ${answer} is stored.`);
+  }
+  return valueQuestion("edit_distance", index, `${prompt} What cost is stored there?`, answer,
+    [match ? fromDiagonal + 1 : fromDiagonal, fromAbove + 1, fromLeft + 1, answer + 1, answer - 1],
+    match ? `${keeping}. Neither is cheaper, so ${answer} is stored.`
+      : `'${a}' and '${b}' differ, so the cost is one more than the cheapest of the cell above (${fromAbove}), the cell to the left (${fromLeft}) and the diagonal (${fromDiagonal}): ${answer}.`);
+}
+
 export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {
   coin_change: coinChangeQuestion,
+  edit_distance: editDistanceQuestion,
   knapsack: knapsackQuestion,
   lcs: lcsQuestion,
   unique_paths: uniquePathsQuestion,

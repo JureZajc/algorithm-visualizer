@@ -68,6 +68,9 @@ const pinned: Record<string, string> = {
   lcs_default: "2 computed-value, 6 computed-value, 12 computed-value, 16 computed-value, 20 computed-value, 26 computed-value, 30 computed-value, 37 lcs-string",
   lcs_two_answers: "2 computed-value, 6 computed-value, 9 lcs-string",
   lcs_empty: "",
+  edit_distance_cat_cut: "8 edit-operation, 12 edit-operation, 16 edit-operation, 22 computed-value",
+  edit_distance_match_tie: "8 edit-operation, 12 edit-operation, 16 edit-operation, 22 computed-value",
+  edit_distance_empty: "",
 
   // Backtracking
 };

@@ -191,8 +191,42 @@ describe("LCS questions", () => {
   });
 });
 
+describe("Edit Distance questions", () => {
+  it("asks which edit gives a cell its lowest cost when exactly one does", () => {
+    const questions = questionsFor("edit_distance_cat_cut");
+    expect(answers(questions, "edit-operation")).toEqual([[8, "Keep 'c' (diagonal, no edit)"], [10, "Insert 'u' (cell to the left + 1)"],
+      [12, "Insert 't' (cell to the left + 1)"], [14, "Delete 'a' (cell above + 1)"], [16, "Replace 'a' with 'u' (diagonal + 1)"],
+      [20, "Delete 't' (cell above + 1)"], [24, "Keep 't' (diagonal, no edit)"]]);
+    const replace = at(questions, 16);
+    expect(replace.prompt).toBe("The active cell [a, u] compares source 'a' with target 'u'. Which edit gives its lowest cost?");
+    expect(replace.explanation).toBe("'a' and 'u' differ. Deleting costs 1 + 1 = 2, inserting 1 + 1 = 2, and replacing 0 + 1 = 1. Replacing 'a' with 'u' is cheapest, so 1 is stored.");
+    // Replacing a character with itself is never cheapest, so a match does not offer it.
+    expect(at(questions, 8).choices).toEqual(["Delete 'c' (cell above + 1)", "Insert 'c' (cell to the left + 1)", "Keep 'c' (diagonal, no edit)"]);
+  });
+
+  it("asks for the cost instead when two edits tie", () => {
+    const questions = questionsFor("edit_distance_cat_cut");
+    // At [a, t] inserting and replacing both cost 2, and at [t, u] deleting and replacing do.
+    expect(answers(questions, "computed-value")).toEqual([[18, "2"], [22, "2"]]);
+    const match = at(questionsFor("edit_distance_match_tie"), 22);
+    // Keeping 'e' costs the diagonal, 1, and deleting it costs 0 + 1 = 1 as well.
+    expect(match.kind).toBe("computed-value");
+    expect(match.choices[match.correctChoice]).toBe("1");
+    expect(match.explanation).toBe("'e' matches 'e', so keeping it costs the diagonal, 1. Deleting would cost 1 and inserting 3. Neither is cheaper, so 1 is stored.");
+  });
+
+  it("asks nothing when only the empty-prefix row and column are filled", () => {
+    expect(questionsFor("edit_distance_empty")).toEqual([]);
+  });
+
+  it("needs the run's strings to name the cells", () => {
+    expect(questionsFor("edit_distance_cat_cut", {})).toEqual([]);
+  });
+});
+
 describe("dynamic programming questions", () => {
-  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable", "knapsack_default", "knapsack_tie", "lcs_default", "lcs_two_answers"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable", "knapsack_default", "knapsack_tie", "lcs_default", "lcs_two_answers",
+    "edit_distance_cat_cut", "edit_distance_match_tie"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -203,7 +237,9 @@ describe("dynamic programming questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["unique_paths_default", "coin_change_default", "knapsack_default", "lcs_default"])("provides checkpoints for the default input in %s", (name) => {
+  // The *_default runs use each algorithm's default input. Edit Distance's default, kitten to
+  // sitting, takes 99 steps, so its fixture is the shorter cat to cut.
+  it.each(["unique_paths_default", "coin_change_default", "knapsack_default", "lcs_default", "edit_distance_cat_cut"])("provides checkpoints for %s", (name) => {
     const sample = run(name);
     expect(selectCheckpoints(generateQuestions(sample.algorithm, sample.steps, sample.context), sample.steps.length).length).toBeGreaterThan(0);
   });
