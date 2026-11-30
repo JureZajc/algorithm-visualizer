@@ -36,8 +36,8 @@ algorithms on the same input.
   chosen in the header, and remembers the choice
 - Pseudocode with the active line highlighted, and an algorithm overview with
   complexities and notes from `GET /algorithms`
-- Optional Learning mode with prediction checkpoints and session scores for a
-  subset of algorithms. The supported algorithms and the rules are listed under
+- Optional Learning mode with prediction checkpoints and session scores for
+  every algorithm. The rules are listed under
   [Interactive learning](../README.md#interactive-learning) in the root README.
 
 ## Local development
@@ -111,8 +111,11 @@ and layout, and plays the returned steps with the shared hook in
 `hooks/use-step-playback.ts`. Learning mode adds checkpoint gating on top of
 that timeline while keeping session state separate. To support another
 algorithm in Learning mode, add a strategy in `learning/` that builds questions
-from the algorithm's existing backend steps, and register it in
-`learning/question-generator.ts`.
+from the algorithm's existing backend steps, and register it in its category's
+strategy map, such as `sortingStrategies` in `learning/sorting.ts`, which
+`learning/question-generator.ts` merges. Test it against runs recorded from the
+backend in `tests/fixtures/learning-runs-<category>.json`, and pin their
+checkpoints in `tests/checkpoint-selector.test.ts`.
 
 Components color everything with Tailwind palette classes, in both themes.
 `app/globals.css` gives each shade a dark value, so a class keeps its role in the

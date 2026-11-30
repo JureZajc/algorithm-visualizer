@@ -90,7 +90,7 @@ Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negat
 
 ### Interactive learning
 
-Learning mode supports Bubble Sort, Selection Sort, Insertion Sort, Linear Search, Binary Search, BST Insert, BST Search, BFS, DFS, Fibonacci DP, N-Queens, and all four Hash Tables operations. Turn it on before you start a run:
+Learning mode supports all 41 algorithms. Turn it on before you start a run:
 
 ```text
 Start a run → playback stops before a checkpoint → answer or skip
@@ -103,6 +103,7 @@ Start a run → playback stops before a checkpoint → answer or skip
 - Accuracy counts submitted answers only. Skipping earns nothing and resets the streak.
 - Restart starts a new learning session; pausing keeps the current one. Turning Learning mode off keeps your score, but checkpoints passed while it was off earn nothing.
 - Hash Tables asks which bucket a key hashes to only for non-negative integer keys, because string keys hash by the sum of their character codes.
+- A step becomes a question only when its answer follows from what the view shows. Steps that hinge on a tie the view cannot settle, such as equal values in a sort or equal distances in Dijkstra, are skipped, so inputs with many ties get fewer checkpoints.
 
 When a session reaches the last step, its score becomes the algorithm's best score if it has more correct answers than the saved one, or as many from fewer submitted answers. Best scores are kept in the browser's `localStorage`; if storage is unavailable, they last until the page reloads.
 
