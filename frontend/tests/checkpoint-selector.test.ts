@@ -57,7 +57,7 @@ const pinned: Record<string, string> = {
   merge_sort_sorted: "1 split-order, 8 merge-compare, 19 merge-compare",
   merge_sort_single: "",
   quick_sort_default: "5 partition-swap, 8 partition-swap, 17 pivot-position, 28 pivot-position, 32 pivot-position, 37 partition-swap, 43 partition-swap, 50 pivot-position",
-  quick_sort_duplicates: "16 pivot-position, 20 pivot-position",
+  quick_sort_duplicates: "4 partition-swap, 8 partition-swap, 16 pivot-position, 20 pivot-position",
   quick_sort_sorted: "4 pivot-position, 8 pivot-position, 11 pivot-position",
   quick_sort_reversed: "3 partition-swap, 9 pivot-position, 12 pivot-position",
   heap_sort: "2 sift-down, 7 sift-down, 16 extract-max, 20 sift-down, 26 sift-down, 31 extract-max, 37 extract-max, 40 extract-max",

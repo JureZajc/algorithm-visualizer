@@ -129,9 +129,14 @@ describe("sorting Learning questions", () => {
       expect(ofKind(questionsFor("quick_sort_sorted"), "partition-swap")).toEqual([]);
     });
 
-    it("skips partitions with values equal to the pivot, which join the left part by a hidden rule", () => {
-      // Pivot 3 has equal values in its first two ranges. Only the ranges around pivots 1 and 5 are asked about.
-      expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind])).toEqual([[16, "pivot-position"], [20, "pivot-position"]]);
+    it("skips values equal to the pivot, which join the left part by a hidden rule", () => {
+      // Pivot 3 has equal values in its first two ranges, so only the pivots 1 and 5 are asked where they end up.
+      // The 3s compared at steps 1, 5 and 11 are not asked about, but 1 and 4 compared with pivot 3 are.
+      expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind])).toEqual([
+        [4, "partition-swap"], [8, "partition-swap"], [16, "pivot-position"], [20, "pivot-position"]]);
+      expect(at("quick_sort_duplicates", 4)?.choices).toEqual(["Swap 1 with 5 at index 1", "Leave 1 at index 2"]);
+      expect(at("quick_sort_duplicates", 8)?.choices[1]).toBe("Leave 4 at index 4");
+      expect(at("quick_sort_duplicates", 8)?.correctChoice).toBe(1);
     });
   });
 

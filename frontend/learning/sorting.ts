@@ -177,12 +177,15 @@ function partitionSwapQuestion(steps: readonly LearningStep[], index: number, pr
   const values = previous.array;
   const pivot = values[high];
   const value = values[current];
-  if (pivot === undefined || value === undefined || values.slice(low, current + 1).includes(pivot)) return null;
+  // A value equal to the pivot joins the left part by a rule the learner cannot see. Equal values
+  // compared earlier don't matter: the choices name the index the left part ends at.
+  if (pivot === undefined || value === undefined || value === pivot) return null;
   // The left part ends where the first value larger than the pivot sits.
-  const boundary = low + values.slice(low, current).filter((other) => other < pivot).length;
-  if (!values.slice(low, boundary).every((other) => other < pivot) || !values.slice(boundary, current).every((other) => other > pivot)) return null;
-  // With no larger value yet, a smaller value stays put too, and the next step would not tell the cases apart.
-  if (boundary === current) return null;
+  const boundary = low + values.slice(low, current).filter((other) => other <= pivot).length;
+  if (!values.slice(low, boundary).every((other) => other <= pivot) || !values.slice(boundary, current).every((other) => other > pivot)) return null;
+  // With no larger value yet, a smaller value stays put too, and the next step would not tell the
+  // cases apart. Swapping two equal values would look the same as leaving them.
+  if (boundary === current || values[boundary] === value) return null;
   const swaps = value < pivot;
   const revealed = swaps ? isStep(step, "swap", boundary, current)
     : isStep(step, "compare", current + 1, high) || (current + 1 === high && isStep(step, "swap", boundary, high));
