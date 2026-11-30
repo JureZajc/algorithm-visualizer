@@ -52,6 +52,10 @@ const pinned: Record<string, string> = {
   n_queens_unsolved: "3 candidate-validity, 7 backtrack, 10 candidate-validity, 14 backtrack",
 
   // Sorting
+  merge_sort: "1 split-order, 8 merge-compare, 14 split-order, 20 merge-compare, 26 merge-compare, 29 merge-compare",
+  merge_sort_duplicates: "1 split-order, 8 merge-compare, 14 split-order, 20 merge-compare, 27 merge-compare",
+  merge_sort_sorted: "1 split-order, 8 merge-compare, 19 merge-compare",
+  merge_sort_single: "",
 
   // Trees
 
