@@ -54,6 +54,20 @@ const pinned: Record<string, string> = {
   // Sorting
 
   // Trees
+  avl_insert_default: "1 insert-direction, 10 balance-factor, 13 insert-direction, 20 balance-factor, 24 insert-direction, 33 balance-factor, 36 insert-direction, 42 rotation-type",
+  avl_insert_right: "1 insert-direction, 4 insert-direction, 7 balance-factor, 10 rotation-root",
+  avl_insert_left: "1 insert-direction, 4 insert-direction, 7 balance-factor, 10 rotation-root",
+  avl_insert_left_right: "1 insert-direction, 4 insert-direction, 7 balance-factor, 10 rotation-root",
+  avl_insert_right_left: "1 insert-direction, 4 insert-direction, 7 balance-factor, 10 rotation-root",
+  avl_insert_ascending: "1 insert-direction, 7 balance-factor, 12 insert-direction, 20 balance-factor, 23 rotation-root, 31 rotation-type, 34 insert-direction, 39 rotation-type",
+  avl_insert_single: "",
+  inorder_traversal_default: "1 next-move, 5 next-visit, 9 next-visit, 12 next-move, 16 next-visit, 20 next-move, 23 next-visit",
+  inorder_traversal_right_chain: "1 next-visit, 5 next-move, 8 next-move",
+  inorder_traversal_single: "",
+  preorder_traversal_default: "1 next-move, 7 backtrack, 10 next-visit, 13 backtrack, 17 backtrack, 20 next-move, 27 backtrack",
+  preorder_traversal_left_chain: "1 next-move, 4 next-visit",
+  postorder_traversal_default: "1 next-move, 5 next-move, 9 next-visit, 13 next-visit, 16 next-move, 19 next-move, 22 next-visit, 25 next-visit",
+  postorder_traversal_left_chain: "1 next-move, 4 next-visit",
 
   // Graph
 
