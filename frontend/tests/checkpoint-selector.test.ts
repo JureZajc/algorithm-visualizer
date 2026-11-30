@@ -60,6 +60,9 @@ const pinned: Record<string, string> = {
   // Dynamic programming
   unique_paths_default: "10 dependencies, 15 computed-value, 18 dependencies, 23 computed-value, 27 computed-value, 32 dependencies",
   unique_paths_single_row: "",
+  coin_change_default: "1 dependencies, 6 computed-value, 11 dependencies, 16 computed-value, 20 computed-value, 25 dependencies, 29 dependencies, 34 computed-value",
+  coin_change_unreachable: "1 dependencies, 4 computed-value, 7 dependencies, 10 computed-value",
+  coin_change_repeated_coin: "",
 
   // Backtracking
 };

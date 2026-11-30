@@ -1,5 +1,5 @@
 import type { DynamicProgrammingCell, DynamicProgrammingStep, TablePosition } from "@/types/dynamic-programming";
-import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
+import { question, type LearningQuestion, type LearningRunContext, type LearningStep, type LearningStrategy } from "./types";
 
 export function fibonacciQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
   const step = steps[index];
@@ -132,6 +132,57 @@ export function uniquePathsQuestion(steps: readonly LearningStep[], index: numbe
     `${cellName(labels, above)} is reached by ${fromAbove} ${fromAbove === 1 ? "path" : "paths"} and ${cellName(labels, left)} by ${fromLeft}. Every path arrives from one of them, so ${fromAbove} + ${fromLeft} = ${answer} paths are stored.`);
 }
 
+function listing(values: readonly (number | string)[]) {
+  return values.length < 2 ? values.join("") : `${values.slice(0, -1).join(", ")} and ${values[values.length - 1]}`;
+}
+
+// The table holds only counts. Its row labels name the coins, which the steps lack, so
+// Coin Change needs the run's input.
+export function coinChangeQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const step = tableStep(steps[index]);
+  const input = context.dynamicProgrammingInput;
+  if (!step?.active_cell || !input || !("coins" in input)) return null;
+  const { coins } = input;
+  // A repeated coin labels two rows alike, and "without coin 2" would not say which one is meant.
+  if (new Set(coins).size !== coins.length) return null;
+  const labels = tableLabels(["No coins", ...coins.map((coin) => `Coin ${coin}`)],
+    Array.from({ length: input.amount + 1 }, (_, amount) => `Amount ${amount}`), step.table);
+  const [row, amount] = step.active_cell;
+  const coin = coins[row - 1];
+  if (!labels || coin === undefined || amount < 1) return null;
+  const above: TablePosition = [row - 1, amount];
+  const reused: TablePosition = [row, amount - coin];
+  const fits = coin <= amount;
+  if (step.type === "compare") {
+    return dependencyQuestion("coin_change", index, step, labels, fits ? [above, reused] : [above],
+      fits ? [[above, [row - 1, amount - coin]], [above, [row, amount - 1]], [above]]
+        : [[above, [row, amount - 1]], [[row - 1, amount - 1], above], [[row, amount - 1]]],
+      fits ? `${cellName(labels, above)} is the fewest coins for amount ${amount} without coin ${coin}. Using coin ${coin} adds one coin to the fewest for amount ${amount} − ${coin} = ${amount - coin}. That cell, ${cellName(labels, reused)}, is in the same row because a coin can be used more than once.`
+        : `Coin ${coin} is larger than amount ${amount}, so it cannot be used. Only the count without it, ${cellName(labels, above)}, is read.`);
+  }
+  const stored = storedValueSteps(steps, index, ["choose", "skip"]);
+  if (!stored) return null;
+  const without = cellValue(stored.previous.table, above);
+  const remainder = fits ? cellValue(stored.previous.table, reused) : Infinity;
+  if (without === null || remainder === null) return null;
+  const withCoin = remainder + 1;
+  const answer = Math.min(without, withCoin);
+  if (cellValue(step.table, stored.cell) !== answer || step.type !== (withCoin < without ? "choose" : "skip")) return null;
+  const allowed = coins.slice(0, row);
+  const withoutText = without === Infinity ? `Without coin ${coin}, amount ${amount} cannot be made: the cell above is inf.`
+    : `Without coin ${coin}, the cell above needs ${without}.`;
+  const withText = remainder === Infinity ? `Amount ${amount - coin} cannot be made in this row, so using coin ${coin} gives inf.`
+    : `Using coin ${coin} takes one coin more than amount ${amount - coin} needs in this row: ${remainder} + 1 = ${withCoin}.`;
+  const conclusion = answer === Infinity ? "Both options are inf, so the cell stays inf."
+    : withCoin === without ? `Both give ${answer}, so ${answer} is stored.` : `The smaller count, ${answer}, is stored.`;
+  return valueQuestion("coin_change", index,
+    `The active cell ${cellName(labels, stored.cell)} holds the fewest coins that make amount ${amount} from ${allowed.length === 1 ? "coin" : "coins"} ${listing(allowed)}. Which value is stored there?`,
+    answer, [without, withCoin, remainder, answer + 1, answer - 1, 1, 2],
+    fits ? `${withoutText} ${withText} ${conclusion}`
+      : `Coin ${coin} is larger than amount ${amount}, so it cannot be used. The cell keeps ${showValue(without)} from the cell above.`);
+}
+
 export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {
+  coin_change: coinChangeQuestion,
   unique_paths: uniquePathsQuestion,
 };

@@ -1,8 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { DynamicProgrammingVisualizer } from "@/components/dynamic-programming-visualizer";
 import { selectCheckpoints } from "@/learning/checkpoint-selector";
 import { generateQuestions } from "@/learning/question-generator";
 import type { LearningQuestion, LearningRunContext } from "@/learning/types";
 import { run } from "./learning-fixtures";
+
+vi.mock("@/lib/api", () => ({
+  fetchDynamicProgrammingSteps: vi.fn(async () => {
+    const sample = run("coin_change_default");
+    return { algorithm: sample.algorithm, input: sample.context.dynamicProgrammingInput, steps: sample.steps, step_count: sample.steps.length };
+  }),
+}));
 
 function questionsFor(name: string, context?: LearningRunContext) {
   const sample = run(name);
@@ -51,8 +61,54 @@ describe("Unique Paths questions", () => {
   });
 });
 
+describe("Coin Change questions", () => {
+  it("asks which cells a cell reads, from the same row when its coin fits and from above only when it does not", () => {
+    const questions = questionsFor("coin_change_default");
+    expect(answers(questions, "dependencies").map(([step]) => step)).toEqual(Array.from({ length: 18 }, (_, i) => 2 * i + 1));
+    const fits = at(questions, 21);
+    expect(fits.prompt).toBe("Which cells are read to fill [Coin 3, Amount 5]?");
+    expect(fits.choices[fits.correctChoice]).toBe("[Coin 1, Amount 5] and [Coin 3, Amount 2]");
+    // Reading amount 2 from the row above would use coin 3 at most once, as 0/1 knapsack does.
+    expect(fits.choices).toContain("[Coin 1, Amount 2] and [Coin 1, Amount 5]");
+    const tooLarge = at(questions, 13);
+    expect(tooLarge.prompt).toBe("Which cells are read to fill [Coin 3, Amount 1]?");
+    expect(tooLarge.choices[tooLarge.correctChoice]).toBe("Only [Coin 1, Amount 1]");
+    expect(tooLarge.explanation).toContain("Coin 3 is larger than amount 1");
+  });
+
+  it("asks for the fewest coins each cell stores", () => {
+    const questions = questionsFor("coin_change_default");
+    expect(answers(questions, "computed-value")).toEqual([[2, "1"], [4, "2"], [6, "3"], [8, "4"], [10, "5"], [12, "6"],
+      [14, "1"], [16, "2"], [18, "1"], [20, "2"], [22, "3"], [24, "2"], [26, "1"], [28, "2"], [30, "1"], [32, "1"], [34, "2"], [36, "2"]]);
+    const kept = at(questions, 36);
+    expect(kept.prompt).toBe("The active cell [Coin 4, Amount 6] holds the fewest coins that make amount 6 from coins 1, 3 and 4. Which value is stored there?");
+    expect(kept.choices).toEqual(["1", "2", "3"]);
+    expect(kept.explanation).toBe("Without coin 4, the cell above needs 2. Using coin 4 takes one coin more than amount 2 needs in this row: 2 + 1 = 3. The smaller count, 2, is stored.");
+    // The unreachable amount above is offered as a distractor.
+    expect(at(questions, 2).choices).toEqual(["0", "1", "2", "inf"]);
+  });
+
+  it("asks about amounts that cannot be made, which the table shows as inf", () => {
+    const questions = questionsFor("coin_change_unreachable");
+    expect(answers(questions, "computed-value")).toEqual([[2, "inf"], [4, "1"], [6, "inf"], [8, "inf"], [10, "1"], [12, "inf"]]);
+    expect(at(questions, 6).explanation).toContain("Both options are inf, so the cell stays inf.");
+    expect(answers(questions, "dependencies").map(([, answer]) => answer)).toEqual(["Only [No coins, Amount 1]",
+      "[No coins, Amount 2] and [Coin 2, Amount 0]", "[No coins, Amount 3] and [Coin 2, Amount 1]",
+      "Only [Coin 2, Amount 1]", "Only [Coin 2, Amount 2]", "Only [Coin 2, Amount 3]"]);
+  });
+
+  it("asks nothing when a coin repeats, since two rows then share a label", () => {
+    expect(questionsFor("coin_change_repeated_coin")).toEqual([]);
+  });
+
+  it("needs the run's coins to name the rows", () => {
+    expect(questionsFor("coin_change_default", {})).toEqual([]);
+    expect(questionsFor("coin_change_default", { dynamicProgrammingInput: { coins: [1, 3, 4], amount: 5 } })).toEqual([]);
+  });
+});
+
 describe("dynamic programming questions", () => {
-  it.each(["unique_paths_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -63,8 +119,19 @@ describe("dynamic programming questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["unique_paths_default"])("provides checkpoints for the default input in %s", (name) => {
+  it.each(["unique_paths_default", "coin_change_default"])("provides checkpoints for the default input in %s", (name) => {
     const sample = run(name);
     expect(selectCheckpoints(generateQuestions(sample.algorithm, sample.steps, sample.context), sample.steps.length).length).toBeGreaterThan(0);
+  });
+
+  it("passes the run's input from the visualizer, so Coin Change can name its coins", async () => {
+    render(createElement(DynamicProgrammingVisualizer, { algorithms: [], isMetadataLoading: false, metadataError: null }));
+    fireEvent.change(screen.getByLabelText("Dynamic programming algorithm"), { target: { value: "coin_change" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Learning mode" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start visualization" }));
+    await waitFor(() => expect((screen.getByRole("button", { name: "Jump to last step" }) as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(screen.getByRole("button", { name: "Jump to last step" }));
+    expect(screen.getByRole("heading", { name: "What happens next?" })).toBeTruthy();
+    expect(screen.getByText("Which cells are read to fill [Coin 1, Amount 1]?")).toBeTruthy();
   });
 });
