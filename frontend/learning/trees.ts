@@ -46,6 +46,10 @@ function pathTo(root: TreeNode | null, value: number): TreeNode[] | null {
   return below ? [root, ...below] : null;
 }
 
+function findNode(root: TreeNode | null, value: number): TreeNode | null {
+  return pathTo(root, value)?.at(-1) ?? null;
+}
+
 function sameShape(a: TreeNode | null, b: TreeNode | null): boolean {
   if (!a || !b) return a === b;
   return a.value === b.value && sameShape(a.left, b.left) && sameShape(a.right, b.right);
@@ -240,7 +244,146 @@ function backtrackQuestion(algorithm: TraversalAlgorithm, index: number, tree: T
     choices, resumed ? choices.indexOf(`The right subtree of ${resumed.value}`) : choices.length - 1, explanation);
 }
 
+// AVL insert descends like a BST insert, then walks back up the path updating each node's
+// height and balance factor, and rebalances the first node outside -1 to 1 with a rotation.
+function avlInsertQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = steps[index];
+  const previous = steps[index - 1];
+  if (!isTreeStep(step) || !isTreeStep(previous)) return null;
+  switch (step.type) {
+    case "compare":
+      return avlDirectionQuestion(step, steps[index + 1], index);
+    case "balance_check":
+      return balanceFactorQuestion(previous, step, index);
+    case "imbalance":
+      return rotationTypeQuestion(previous, step, index);
+    case "rotate":
+      return rotationRootQuestion(steps, step, index);
+    default:
+      return null;
+  }
+}
+
+function avlDirectionQuestion(step: TreeStep, after: LearningStep | undefined, index: number) {
+  const { target, current_node: current } = step;
+  if (target === null || current === null || target === current || !isTreeStep(after) || after.target !== target) return null;
+  const node = findNode(step.tree, current);
+  if (!node) return null;
+  const side: Side = target < current ? "left" : "right";
+  const child = node[side];
+  // The next step compares with that child, or inserts the value where the child is missing.
+  const revealed = child ? after.type === "compare" && after.current_node === child.value
+    : after.type === "insert" && after.current_node === target && findNode(after.tree, current)?.[side]?.value === target;
+  if (!revealed) return null;
+  return question("avl_insert", index, "insert-direction",
+    `Insert ${target}: which direction should insertion follow from node ${current}?`,
+    ["Follow the left child", "Follow the right child", "Replace the root", "Finish without inserting"],
+    side === "left" ? 0 : 1,
+    `${target} is ${side === "left" ? "smaller" : "larger"} than ${current}, so insertion follows the ${side} child` +
+      (child ? "." : `. ${current} has no ${side} child yet, so ${target} is inserted there.`));
+}
+
+function height(node: TreeNode | null): number | undefined {
+  return node ? node.height : 0;
+}
+
+// The drawing labels every AVL node with its height and balance factor. While the path is
+// updated bottom up, the children of the node being updated already show their final heights.
+function balanceFactorQuestion(previous: TreeStep, step: TreeStep, index: number) {
+  const { target, current_node: value } = step;
+  if (target === null || value === null || (previous.type !== "insert" && previous.type !== "balance_check") || !sameShape(previous.tree, step.tree)) return null;
+  const before = findNode(previous.tree, value);
+  const after = findNode(step.tree, value);
+  if (!before || !after) return null;
+  const left = height(before.left);
+  const right = height(before.right);
+  if (left === undefined || right === undefined || height(after.left) !== left || height(after.right) !== right) return null;
+  const factor = left - right;
+  if (after.balance_factor !== factor || after.height !== Math.max(left, right) + 1 || Math.abs(factor) > 2) return null;
+  const describe = (child: TreeNode | null) => child ? `has height ${child.height} (node ${child.value})` : "is empty (height 0)";
+  return question("avl_insert", index, "balance-factor",
+    `After inserting ${target}, node ${value} is updated next. What is its balance factor, the left subtree's height minus the right subtree's height? An empty subtree has height 0.`,
+    ["-2", "-1", "0", "1", "2"], factor + 2,
+    `The left subtree of ${value} ${describe(before.left)} and the right subtree ${describe(before.right)}, so the balance factor is ${left} - ${right} = ${factor}.` +
+      (Math.abs(factor) > 1 ? ` That is outside -1 to 1, so ${value} is imbalanced.` : ""));
+}
+
+const ROTATIONS = ["left", "right", "left_right", "right_left"] as const;
+type Rotation = typeof ROTATIONS[number];
+
+// The imbalanced node leans toward its taller child. If that child leans the same way, one
+// rotation fixes it; if it leans the other way, the child is rotated first.
+function rotationTypeQuestion(previous: TreeStep, step: TreeStep, index: number) {
+  const value = step.imbalanced_node;
+  const rotation = step.rotation_type;
+  if (value === undefined || value === null || !rotation || step.current_node !== value || step.target === null ||
+      previous.type !== "balance_check" || previous.current_node !== value) return null;
+  const node = findNode(previous.tree, value);
+  const factor = node?.balance_factor;
+  if (!node || factor === undefined || Math.abs(factor) < 2) return null;
+  const heavy: Side = factor > 0 ? "left" : "right";
+  const child = node[heavy];
+  const lean = child?.balance_factor;
+  // A taller child with balance factor 0 never follows an insert, and fits two cases.
+  if (!child || lean === undefined || lean === 0) return null;
+  const same = (lean > 0 ? "left" : "right") === heavy;
+  const expected: Rotation = heavy === "left" ? (same ? "right" : "left_right") : (same ? "left" : "right_left");
+  if (rotation !== expected) return null;
+  const leaning = `${value} is ${heavy}-heavy (balance factor ${factor}), and its ${heavy} child ${child.value}`;
+  const explanations: Record<Rotation, string> = {
+    right: `${leaning} leans left too (balance factor ${lean}). That left-left case needs a single right rotation at ${value}.`,
+    left: `${leaning} leans right too (balance factor ${lean}). That right-right case needs a single left rotation at ${value}.`,
+    left_right: `${leaning} leans right (balance factor ${lean}). That left-right case needs a left rotation at ${child.value}, then a right rotation at ${value}.`,
+    right_left: `${leaning} leans left (balance factor ${lean}). That right-left case needs a right rotation at ${child.value}, then a left rotation at ${value}.`,
+  };
+  return question("avl_insert", index, "rotation-type",
+    `Node ${value} has balance factor ${factor} after inserting ${step.target}. Which rotation rebalances it?`,
+    ["Left rotation", "Right rotation", "Left-right rotation", "Right-left rotation"], ROTATIONS.indexOf(rotation), explanations[rotation]);
+}
+
+// A double rotation shows two rotate steps: first at the imbalanced node's child, then at
+// the imbalanced node. Each lifts the rotated node's child into its place.
+function rotationRootQuestion(steps: readonly LearningStep[], step: TreeStep, index: number) {
+  const rotation = step.rotation_type;
+  const previous = steps[index - 1];
+  const imbalance = isTreeStep(previous) && previous.type === "rotate" ? steps[index - 2] : previous;
+  if (!rotation || !isTreeStep(previous) || !isTreeStep(imbalance) || imbalance.type !== "imbalance" ||
+      imbalance.rotation_type !== rotation || (previous.type === "rotate" && previous.rotation_type !== rotation)) return null;
+  const double = rotation === "left_right" || rotation === "right_left";
+  const second = previous.type === "rotate";
+  if (second && !double) return null;
+  const imbalanced = findNode(previous.tree, imbalance.imbalanced_node ?? Number.NaN);
+  if (!imbalanced) return null;
+  // The direction of this rotate step, and the node it rotates at.
+  const first = double && !second;
+  const childSide: Side = rotation === "left_right" ? "left" : "right";
+  const direction: Side = first ? childSide : rotation === "left" || rotation === "right_left" ? "left" : "right";
+  const rotated = first ? imbalanced[childSide] : imbalanced;
+  const lifted: Side = direction === "left" ? "right" : "left";
+  const path = rotated ? pathTo(previous.tree, rotated.value) : null;
+  const pivot = rotated?.[lifted];
+  if (!rotated || !path || !pivot) return null;
+  // The pivot takes the rotated node's place, and the rotated node becomes its child.
+  const parent = path.at(-2);
+  const top = parent ? findNode(step.tree, parent.value)?.[parent.left === rotated ? "left" : "right"] : step.tree;
+  if (top?.value !== pivot.value || top[direction]?.value !== rotated.value || step.current_node !== pivot.value) return null;
+  const nodes = [...new Set(step.rotation_nodes ?? [])];
+  if (!nodes.includes(pivot.value) || !nodes.includes(rotated.value)) return null;
+  const depth = (value: number) => pathTo(previous.tree, value)?.length ?? 0;
+  const choices = nodes.sort((a, b) => depth(a) - depth(b) || a - b);
+  const label = rotation.replace("_", "-");
+  const prompt = !double ? `A ${direction} rotation at node ${rotated.value} rebalances the tree.`
+    : second ? `The ${label} rotation finishes with a ${direction} rotation at node ${rotated.value}.`
+      : `The ${label} rotation starts with a ${direction} rotation at node ${rotated.value}, the ${childSide} child of ${imbalanced.value}.`;
+  const transfer = pivot[direction];
+  return question("avl_insert", index, "rotation-root", `${prompt} Which node takes ${rotated.value}'s place at the top of its subtree?`,
+    choices.map((value) => `Node ${value}`), choices.indexOf(pivot.value),
+    `A ${direction} rotation lifts the ${lifted} child of ${rotated.value}, ${pivot.value}, into its place, and ${rotated.value} becomes the ${direction} child of ${pivot.value}.` +
+      (transfer ? ` ${pivot.value}'s former ${direction} child, ${transfer.value}, becomes the ${lifted} child of ${rotated.value}.` : ""));
+}
+
 export const treeStrategies: Record<string, LearningStrategy> = {
+  avl_insert: avlInsertQuestion,
   inorder_traversal: (steps, index) => traversalQuestion("inorder_traversal", "inorder", steps, index),
   preorder_traversal: (steps, index) => traversalQuestion("preorder_traversal", "preorder", steps, index),
   postorder_traversal: (steps, index) => traversalQuestion("postorder_traversal", "postorder", steps, index),
