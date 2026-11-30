@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -80,6 +80,38 @@ describe("sorting Learning questions", () => {
       // A right half of one value needs no split, so it is not offered.
       expect(at("merge_sort", 2)?.choices).toEqual(["Split indices 0 to 1", "Merge indices 0 to 1 with index 2"]);
       expect(at("merge_sort", 1)?.prompt).toBe("Merge Sort just split indices 0 to 5 at index 2. What does it do next?");
+    });
+  });
+
+  describe("Quick Sort", () => {
+    it("asks where each pivot ends up once its range is compared", () => {
+      expect(answers("quick_sort_default", "pivot-position")).toEqual([
+        [17, "Index 7"], [28, "Index 2"], [32, "Index 0"], [38, "Index 3"], [44, "Index 5"], [50, "Index 10"], [54, "Index 8"]]);
+      const first = at("quick_sort_default", 17);
+      expect(first?.prompt).toBe("Quick Sort is partitioning indices 0 to 11 around pivot 58 at index 11, and every other value in the range has been compared with it. At which index does the pivot end up?");
+      expect(first?.choices).toEqual(["Index 6", "Index 7", "Index 8", "Index 11"]);
+      expect(first?.explanation).toContain("7 values in the range are smaller than 58 and fill indices 0 to 6");
+      expect(at("quick_sort_default", 32)?.explanation).toBe("17 at index 0 is larger than 8, so the pivot moves to the front of the range, index 0.");
+      // A pivot larger than every other value stays where it is.
+      expect(answers("quick_sort_sorted", "pivot-position")).toEqual([[4, "Index 3"], [8, "Index 2"], [11, "Index 1"]]);
+      expect(at("quick_sort_sorted", 4)?.explanation).toBe("Every value in indices 0 to 2 is smaller than 4, so the pivot stays at index 3.");
+    });
+
+    it("predicts whether a compared value swaps into the left part", () => {
+      expect(answers("quick_sort_default", "partition-swap")).toEqual([
+        [5, "Swap 29 with 83 at index 2"], [7, "Leave 64 at index 4"], [8, "Swap 8 with 83 at index 3"], [10, "Swap 51 with 64 at index 4"],
+        [12, "Swap 36 with 83 at index 5"], [14, "Leave 75 at index 8"], [15, "Swap 23 with 64 at index 6"], [22, "Swap 17 with 42 at index 0"],
+        [24, "Leave 29 at index 2"], [25, "Swap 8 with 42 at index 1"], [27, "Leave 51 at index 4"], [37, "Leave 51 at index 4"], [43, "Swap 36 with 51 at index 4"]]);
+      expect(at("quick_sort_default", 5)?.prompt).toBe("Quick Sort is partitioning indices 0 to 11 around pivot 58 at index 11. 29 at index 3 was just compared with the pivot. What happens next?");
+      expect(at("quick_sort_default", 5)?.choices).toEqual(["Swap 29 with 83 at index 2", "Leave 29 at index 3"]);
+      // Until a larger value turns up, a smaller value is already in the left part and no swap shows it.
+      expect([2, 3, 4].map((step) => at("quick_sort_default", step))).toEqual([undefined, undefined, undefined]);
+      expect(ofKind(questionsFor("quick_sort_sorted"), "partition-swap")).toEqual([]);
+    });
+
+    it("skips partitions with values equal to the pivot, which join the left part by a hidden rule", () => {
+      // Pivot 3 has equal values in its first two ranges. Only the ranges around pivots 1 and 5 are asked about.
+      expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind])).toEqual([[16, "pivot-position"], [20, "pivot-position"]]);
     });
   });
 });

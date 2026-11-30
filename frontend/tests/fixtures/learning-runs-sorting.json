@@ -1731,5 +1731,2105 @@
       }
     ],
     "context": {}
+  },
+  "quick_sort_default": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Partition indices 0 through 11 around pivot 58.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 42 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 17 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 83 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 29 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 64 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 8 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          64,
+          83,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 3 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          64,
+          83,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 51 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          83,
+          64,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 4 and 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          83,
+          64,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 36 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          7
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 5 and 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 75 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 23 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          6,
+          9
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          83,
+          75,
+          64,
+          92,
+          58
+        ],
+        "description": "Swap indices 6 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          83,
+          75,
+          64,
+          92,
+          58
+        ],
+        "description": "Compare 92 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          7,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 58 to index 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          7
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 58 is fixed at index 7.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 0 through 6 around pivot 23.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 42 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 17 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 29 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 8 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 23 to index 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 23 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 0 through 1 around pivot 8.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 17 with pivot 8.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 8 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 8 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 3 through 6 around pivot 29.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 42 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 29 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 29 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 4 through 6 around pivot 42.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 42.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 42.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 4 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 42 to index 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 42 is fixed at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 8 through 11 around pivot 83.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 75 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 64 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 92 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Move pivot 83 to index 10.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Pivot 83 is fixed at index 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Partition indices 8 through 9 around pivot 64.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Compare 75 with pivot 64.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Move pivot 64 to index 8.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Pivot 64 is fixed at index 8.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_duplicates": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Partition indices 0 through 5 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 5 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          5,
+          3,
+          4,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          5,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          5,
+          4,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          5,
+          4,
+          3
+        ],
+        "description": "Compare 4 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Move pivot 3 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 3 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 0 through 2 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 3 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 0 through 1 around pivot 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Move pivot 1 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 1 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 4 through 5 around pivot 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 4 with pivot 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 5 is fixed at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_sorted": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 3 around pivot 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 2 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 3 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 4 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 2 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 2 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 3 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 1 around pivot 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 2 is fixed at index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_reversed": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Partition indices 0 through 3 around pivot 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 4 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 3 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 2 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Move pivot 1 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Pivot 1 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Partition indices 1 through 3 around pivot 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 3 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 2 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Pivot 4 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Partition indices 1 through 2 around pivot 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 3 with pivot 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Move pivot 2 to index 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 2 is fixed at index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
   }
 }
