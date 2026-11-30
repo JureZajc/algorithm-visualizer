@@ -1,4 +1,4 @@
-import { question, type LearningQuestion, type LearningRunContext, type LearningStep } from "./types";
+import { question, type LearningQuestion, type LearningRunContext, type LearningStep, type LearningStrategy } from "./types";
 
 export function bfsQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
   const step = steps[index];
@@ -46,3 +46,5 @@ export function dfsQuestion(steps: readonly LearningStep[], index: number, conte
     choices.map((node) => `Node ${node}`), choices.indexOf(answer),
     `DFS uses a last-in, first-out stack. ${answer} was pushed most recently, so it is on top.`);
 }
+
+export const graphStrategies: Record<string, LearningStrategy> = {};

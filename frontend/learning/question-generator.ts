@@ -1,14 +1,13 @@
 import { binarySearchQuestion, bubbleSortQuestion, insertionSortQuestion, linearSearchQuestion, selectionSortQuestion } from "./arrays";
-import { nQueensQuestion } from "./backtracking";
-import { fibonacciQuestion } from "./dynamic-programming";
-import { bfsQuestion, dfsQuestion } from "./graph";
+import { backtrackingStrategies, nQueensQuestion } from "./backtracking";
+import { dynamicProgrammingStrategies, fibonacciQuestion } from "./dynamic-programming";
+import { bfsQuestion, dfsQuestion, graphStrategies } from "./graph";
 import { hashTableQuestion } from "./hash-tables";
-import { treeQuestion } from "./trees";
-import type { LearningQuestion, LearningRunContext, LearningStep } from "./types";
+import { sortingStrategies } from "./sorting";
+import { treeQuestion, treeStrategies } from "./trees";
+import type { LearningQuestion, LearningRunContext, LearningStep, LearningStrategy } from "./types";
 
-type Strategy = (steps: readonly LearningStep[], index: number, context: LearningRunContext) => LearningQuestion | null;
-
-const strategies: Record<string, Strategy> = {
+const strategies: Record<string, LearningStrategy> = {
   bubble_sort: bubbleSortQuestion,
   selection_sort: selectionSortQuestion,
   insertion_sort: insertionSortQuestion,
@@ -24,6 +23,11 @@ const strategies: Record<string, Strategy> = {
   hash_search_chaining: (steps, index) => hashTableQuestion("hash_search_chaining", steps, index),
   hash_insert_linear_probing: (steps, index) => hashTableQuestion("hash_insert_linear_probing", steps, index),
   hash_search_linear_probing: (steps, index) => hashTableQuestion("hash_search_linear_probing", steps, index),
+  ...sortingStrategies,
+  ...treeStrategies,
+  ...graphStrategies,
+  ...dynamicProgrammingStrategies,
+  ...backtrackingStrategies,
 };
 
 export function supportsLearning(algorithm: string): boolean {

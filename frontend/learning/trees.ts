@@ -1,4 +1,4 @@
-import { question, type LearningQuestion, type LearningStep } from "./types";
+import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 export function treeQuestion(algorithm: "bst_insert" | "bst_search", steps: readonly LearningStep[], index: number): LearningQuestion | null {
   const step = steps[index];
@@ -20,3 +20,5 @@ export function treeQuestion(algorithm: "bst_insert" | "bst_search", steps: read
     target === current ? "The target equals this node, so the search has found its value."
       : `${target} is ${target < current ? "smaller" : "larger"} than ${current}; the search follows the ${target < current ? "left" : "right"} child.`);
 }
+
+export const treeStrategies: Record<string, LearningStrategy> = {};

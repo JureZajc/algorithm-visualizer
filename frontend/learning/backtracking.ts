@@ -1,4 +1,4 @@
-import { question, type LearningQuestion, type LearningStep } from "./types";
+import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 export function nQueensQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
   const step = steps[index];
@@ -19,3 +19,5 @@ export function nQueensQuestion(steps: readonly LearningStep[], index: number): 
     [`Remove the queen at row ${row + 1}, column ${column + 1}`, "Keep all queens and try another square", "Report a complete solution"], 0,
     "This branch could not complete a solution. The algorithm removes its previous choice so it can try another candidate.");
 }
+
+export const backtrackingStrategies: Record<string, LearningStrategy> = {};

@@ -23,6 +23,8 @@ export interface LearningRunContext {
   nodes?: readonly string[];
 }
 
+export type LearningStrategy = (steps: readonly LearningStep[], index: number, context: LearningRunContext) => LearningQuestion | null;
+
 export type QuestionOutcome =
   | { status: "answered"; choice: number; correct: boolean }
   | { status: "skipped" }

@@ -87,7 +87,7 @@ describe("learning panel", () => {
   });
 
   it("explains unsupported algorithms and restores normal controls when toggled off", () => {
-    const { unmount } = render(<Harness algorithm="quick_sort" />);
+    const { unmount } = render(<Harness algorithm="unknown_algorithm" />);
     expect((screen.getByRole("checkbox", { name: "Learning mode" }) as HTMLInputElement).disabled).toBe(true);
     expect(screen.getByText("Learning mode is not available for this algorithm yet")).toBeTruthy();
     unmount();

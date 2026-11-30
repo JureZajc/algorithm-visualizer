@@ -1,4 +1,4 @@
-import { question, type LearningQuestion, type LearningStep } from "./types";
+import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 export function fibonacciQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
   const step = steps[index];
@@ -23,3 +23,5 @@ export function fibonacciQuestion(steps: readonly LearningStep[], index: number)
   return question("fibonacci", index, "computed-value", `What value is stored in F(${k}) next?`,
     choices.map(String), choices.indexOf(answer), `The two preceding entries contain ${a} and ${b}. Their sum, ${answer}, is stored in F(${k}).`);
 }
+
+export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {};

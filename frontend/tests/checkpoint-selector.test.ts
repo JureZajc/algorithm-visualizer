@@ -50,6 +50,16 @@ const pinned: Record<string, string> = {
   ...recorded,
   hash_chaining_insert: "2 chain-or-place, 7 hash-bucket, 11 hash-bucket",
   n_queens_unsolved: "3 candidate-validity, 7 backtrack, 10 candidate-validity, 14 backtrack",
+
+  // Sorting
+
+  // Trees
+
+  // Graph
+
+  // Dynamic programming
+
+  // Backtracking
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");
