@@ -24,6 +24,7 @@ function pairText(values: readonly number[], [left, right]: readonly [number, nu
 export const sortingStrategies: Record<string, LearningStrategy> = {
   merge_sort: mergeSortQuestion,
   quick_sort: quickSortQuestion,
+  heap_sort: heapSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -178,4 +179,77 @@ function partitionSwapQuestion(steps: readonly LearningStep[], index: number, pr
     [`Swap ${value} with ${values[boundary]} at index ${boundary}`, `Leave ${value} at index ${current}`], swaps ? 0 : 1,
     swaps ? `${value} is smaller than the pivot, so it belongs in the left part. ${values[boundary]} at index ${boundary} is the first value larger than the pivot, so Quick Sort swaps the two and the left part grows by one.`
       : `${value} is larger than the pivot, so it stays in the right part and Quick Sort moves on.`);
+}
+
+// Heap Sort restores the heap below a root by comparing the root with its left child,
+// then the larger of the two with the right child, and swapping the root with the
+// largest. Moving the maximum to the end is a swap of index 0 followed by restoring
+// the heap below index 0.
+function heapSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  if (!step || !previous) return null;
+  return extractMaxQuestion(steps, index, previous, step) ?? siftDownQuestion(steps, index, previous, step);
+}
+
+function extractMaxQuestion(steps: readonly LearningStep[], index: number, previous: ArrayStep, step: ArrayStep) {
+  // A swap that restores a heap is followed by restoring the heap below the child it moved to,
+  // never below index 0.
+  if (step.type !== "swap" || step.indices.length !== 2 || step.indices[0] !== 0 || !isStep(arrayStep(steps, index + 1), "heapify", 0)) return null;
+  const last = step.indices[1];
+  const values = previous.array;
+  const heap = values.slice(0, last + 1);
+  const maximum = values[0];
+  if (last < 1 || maximum === undefined || heap.some((value) => value > maximum) || step.array[last] !== maximum || step.array[0] !== values[last]) return null;
+  // Equal values would make two choices name the same value.
+  const others = [last, 1, 2, ...heap.keys()].filter((i) => i > 0 && i <= last && values[i] !== maximum);
+  const distractors = [...new Set(others)].filter((i, k, list) => list.findIndex((j) => values[j] === values[i]) === k).slice(0, 3);
+  const choices = [0, ...distractors].sort((a, b) => values[a] - values[b]);
+  return question("heap_sort", index, "extract-max",
+    `The max heap holds ${span(0, last)}. Which value does Heap Sort move to index ${last} next?`,
+    choices.map((i) => `${values[i]} at index ${i}`), choices.indexOf(0),
+    `A max heap keeps its largest value at the root, index 0. Heap Sort swaps ${maximum} with the last heap value, ${values[last]} at index ${last}, so ${maximum} reaches its final position and the heap shrinks by one.`);
+}
+
+function siftDownQuestion(steps: readonly LearningStep[], index: number, previous: ArrayStep, step: ArrayStep) {
+  // The comparisons that follow a heapify step show which children are inside the heap.
+  if (previous.type !== "compare" || previous.indices.length !== 2 || step.type === "compare") return null;
+  const before = arrayStep(steps, index - 2);
+  let root: number;
+  let children: number[];
+  if (before?.type === "heapify" && before.indices.length === 1) {
+    root = before.indices[0];
+    children = [2 * root + 1];
+    if (!isStep(previous, "compare", root, children[0])) return null;
+  } else {
+    const opening = arrayStep(steps, index - 3);
+    if (opening?.type !== "heapify" || opening.indices.length !== 1) return null;
+    root = opening.indices[0];
+    children = [2 * root + 1, 2 * root + 2];
+    if (!isStep(before, "compare", root, children[0]) || previous.indices[1] !== children[1]) return null;
+  }
+  const values = previous.array;
+  const rootValue = values[root];
+  const family = [root, ...children].map((i) => values[i]);
+  // Equal values leave the larger child, or whether to swap at all, to a tie-break.
+  if (rootValue === undefined || family.some((value) => value === undefined) || new Set(family).size !== family.length) return null;
+  const largest = [root, ...children].reduce((best, i) => values[i] > values[best] ? i : best);
+  // The second comparison is made against the larger of the root and its left child.
+  if (children.length === 2 && previous.indices[0] !== (values[children[0]] > rootValue ? children[0] : root)) return null;
+  const swapsWithChild = step.type === "swap" && step.indices.length === 2 && step.indices[0] === root && children.includes(step.indices[1]);
+  if (largest === root) {
+    // Moving the maximum to the end can swap index 0 with one of its children, which would look like a swap here.
+    if (swapsWithChild || !["heapify", "swap", "done"].includes(step.type)) return null;
+  } else if (!isStep(step, "swap", root, largest)) return null;
+  const stop = "No swap: the heap below this root is restored";
+  const choices = [...children.map((i) => `Swap ${rootValue} with ${values[i]} at index ${i}`), stop];
+  const describedChildren = children.length === 2
+    ? `children ${values[children[0]]} at index ${children[0]} and ${values[children[1]]} at index ${children[1]}`
+    : `one child in the heap, ${values[children[0]]} at index ${children[0]}`;
+  const largerChild = children.length === 2 ? `${values[largest]} is the larger child and is larger than ${rootValue}` : `${values[largest]} is larger than ${rootValue}`;
+  return question("heap_sort", index, "sift-down",
+    `Heap Sort is restoring the heap below index ${root}, which holds ${rootValue}. It has ${describedChildren}. What happens next?`,
+    choices, largest === root ? choices.length - 1 : children.indexOf(largest),
+    largest === root ? `${rootValue} is larger than ${children.length === 2 ? "both children" : "its child"}, so the max-heap property already holds here and nothing moves.`
+      : `${largerChild}, so they swap: in a max heap every parent is at least as large as its children. Heap Sort then keeps restoring the heap below index ${largest}.`);
 }

@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,12 +34,12 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["merge_sort_single"])("asks nothing about the one-value run %s", (name) => {
+  it.each(["merge_sort_single", "heap_sort_single"])("asks nothing about the one-value run %s", (name) => {
     expect(questionsFor(name)).toEqual([]);
   });
 
@@ -112,6 +112,39 @@ describe("sorting Learning questions", () => {
     it("skips partitions with values equal to the pivot, which join the left part by a hidden rule", () => {
       // Pivot 3 has equal values in its first two ranges. Only the ranges around pivots 1 and 5 are asked about.
       expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind])).toEqual([[16, "pivot-position"], [20, "pivot-position"]]);
+    });
+  });
+
+  describe("Heap Sort", () => {
+    const stop = "No swap: the heap below this root is restored";
+
+    it("predicts which child a root swaps with, if any", () => {
+      expect(answers("heap_sort", "sift-down")).toEqual([
+        [2, "Swap 3 with 8 at index 5"], [7, stop], [10, "Swap 4 with 10 at index 1"], [14, "Swap 4 with 5 at index 3"],
+        [20, "Swap 3 with 8 at index 2"], [26, "Swap 1 with 5 at index 1"], [29, "Swap 1 with 4 at index 3"], [35, "Swap 1 with 4 at index 1"]]);
+      const both = at("heap_sort", 20);
+      expect(both?.prompt).toBe("Heap Sort is restoring the heap below index 0, which holds 3. It has children 5 at index 1 and 8 at index 2. What happens next?");
+      expect(both?.choices).toEqual(["Swap 3 with 5 at index 1", "Swap 3 with 8 at index 2", stop]);
+      // Index 5 is in the sorted tail by step 29, so the root at index 1 has a single child in the heap.
+      expect(at("heap_sort", 29)?.prompt).toBe("Heap Sort is restoring the heap below index 1, which holds 1. It has one child in the heap, 4 at index 3. What happens next?");
+      expect(at("heap_sort", 7)?.explanation).toContain("10 is larger than both children");
+    });
+
+    it("skips equal values and a root whose next swap is the maximum moving to the end", () => {
+      // Steps 6, 14 and 20 follow ties between a root and a child or between two children.
+      expect(answers("heap_sort_duplicates", "sift-down")).toEqual([[3, stop]]);
+      // At step 40 the root keeps its place, and the swap of indices 0 and 1 that follows moves the
+      // maximum to the end. It would look like a sift-down swap, so only the extract-max question is asked.
+      expect(at("heap_sort", 40)?.kind).toBe("extract-max");
+    });
+
+    it("moves the root, the heap's maximum, to the end of the heap", () => {
+      expect(answers("heap_sort", "extract-max")).toEqual([[16, "10 at index 0"], [22, "8 at index 0"], [31, "5 at index 0"], [37, "4 at index 0"], [40, "3 at index 0"]]);
+      const first = at("heap_sort", 16);
+      expect(first?.prompt).toBe("The max heap holds indices 0 to 5. Which value does Heap Sort move to index 5 next?");
+      expect(first?.choices).toEqual(["3 at index 5", "5 at index 1", "8 at index 2", "10 at index 0"]);
+      // The second 5 and the second 2 would name the same values as other choices.
+      expect(at("heap_sort_duplicates", 10)?.choices).toEqual(["1 at index 3", "2 at index 4", "5 at index 0"]);
     });
   });
 });

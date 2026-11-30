@@ -60,6 +60,9 @@ const pinned: Record<string, string> = {
   quick_sort_duplicates: "16 pivot-position, 20 pivot-position",
   quick_sort_sorted: "4 pivot-position, 8 pivot-position, 11 pivot-position",
   quick_sort_reversed: "3 partition-swap, 9 pivot-position, 12 pivot-position",
+  heap_sort: "2 sift-down, 7 sift-down, 16 extract-max, 20 sift-down, 26 sift-down, 31 extract-max, 37 extract-max, 40 extract-max",
+  heap_sort_duplicates: "3 sift-down, 10 extract-max, 16 extract-max, 22 extract-max, 25 extract-max",
+  heap_sort_single: "",
 
   // Trees
 
