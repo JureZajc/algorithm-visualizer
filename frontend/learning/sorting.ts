@@ -31,6 +31,7 @@ export const sortingStrategies: Record<string, LearningStrategy> = {
   heap_sort: heapSortQuestion,
   shell_sort: shellSortQuestion,
   cocktail_shaker_sort: cocktailShakerSortQuestion,
+  gnome_sort: gnomeSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -393,4 +394,56 @@ function cocktailShakerSortQuestion(steps: readonly LearningStep[], index: numbe
   return question("cocktail_shaker_sort", index, "pass-turn",
     `The ${forward ? "left-to-right" : "right-to-left"} pass over ${span(from, to)} has finished ${swapText}. Which pair does Cocktail Shaker Sort compare next?`,
     choices, turns ? pairs.findIndex((pair) => pair[0] === turn[0]) : choices.length - 1, explanation);
+}
+
+// Gnome Sort compares a value with its left neighbour. An ordered pair moves it one
+// position forward; an unordered pair is swapped, and it steps one position back.
+function gnomeSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  if (!step || !previous) return null;
+  if (previous.type === "compare") return gnomeStepQuestion(index, previous, step);
+  if (previous.type === "swap") return gnomeBackQuestion(index, previous, step);
+  return null;
+}
+
+function gnomeStepQuestion(index: number, previous: ArrayStep, step: ArrayStep) {
+  const left = adjacentCompare(previous);
+  if (left === null) return null;
+  const right = left + 1;
+  const values = previous.array;
+  const x = values[left];
+  const y = values[right];
+  // An equal pair counts as ordered, a rule the learner cannot see.
+  if (x === undefined || y === undefined || x === y) return null;
+  const forward = right + 1 < values.length;
+  const choices = [`Swap indices ${left} and ${right}`, ...(forward ? [`Step forward and compare indices ${right} and ${right + 1}`] : []), "Finish sorting"];
+  let correct: number;
+  if (x > y) correct = isStep(step, "swap", left, right) ? 0 : -1;
+  else if (forward) correct = isStep(step, "compare", right, right + 1) ? 1 : -1;
+  else correct = step.type === "done" ? choices.length - 1 : -1;
+  if (correct < 0) return null;
+  const explanations = [
+    `${x} is larger than ${y}, so the pair is out of order and Gnome Sort swaps it.`,
+    `${x} is smaller than ${y}, so the pair is in order and Gnome Sort steps forward one position.`,
+    `${x} is smaller than ${y}, and index ${right} is the last index. Gnome Sort has walked off the end with every pair in order, so the array is sorted.`,
+  ];
+  return question("gnome_sort", index, "step-or-swap",
+    `Gnome Sort compared ${x} at index ${left} with ${y} at index ${right}. What happens next?`,
+    choices, correct, explanations[x > y ? 0 : forward ? 1 : 2]);
+}
+
+function gnomeBackQuestion(index: number, previous: ArrayStep, step: ArrayStep) {
+  if (previous.indices.length !== 2) return null;
+  const [left, right] = previous.indices;
+  // After a swap at the start there is no step back; the same pair is compared again.
+  if (right !== left + 1 || left < 1 || !isStep(step, "compare", left - 1, left)) return null;
+  const values = previous.array;
+  const answer: [number, number] = [left - 1, left];
+  const candidates: [number, number][] = [answer, [left, right], [right, right + 1], [0, 1]];
+  const pairs = candidates.filter(([p, q], k) => q < values.length && candidates.findIndex((other) => other[0] === p) === k).sort((a, b) => a[0] - b[0]);
+  return question("gnome_sort", index, "step-back",
+    `Gnome Sort just swapped indices ${left} and ${right}. Which pair does it compare next?`,
+    pairs.map((pair) => capitalize(pairText(values, pair))), pairs.indexOf(answer),
+    `After a swap, Gnome Sort steps back one position. ${values[left]} moved left to index ${left} and may still be smaller than ${values[left - 1]} at index ${left - 1}, so it compares indices ${left - 1} and ${left}.`);
 }

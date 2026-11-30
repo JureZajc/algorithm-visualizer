@@ -70,6 +70,9 @@ const pinned: Record<string, string> = {
   cocktail_shaker_sort_sorted: "3 pass-turn",
   cocktail_shaker_sort_pair: "",
   cocktail_shaker_sort_duplicates: "6 pass-turn, 11 pass-turn, 14 pass-turn",
+  gnome_sort: "1 step-or-swap, 4 step-or-swap, 8 step-back, 11 step-or-swap, 15 step-back, 18 step-or-swap",
+  gnome_sort_duplicates: "1 step-or-swap, 5 step-or-swap, 8 step-back",
+  gnome_sort_sorted: "1 step-or-swap",
 
   // Trees
 

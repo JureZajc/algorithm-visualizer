@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -204,6 +204,36 @@ describe("sorting Learning questions", () => {
       expect(questionsFor("cocktail_shaker_sort").map((item) => item.stepIndex)).toEqual([11, 20, 26, 30, 32]);
       // Two values are sorted by one swap, after which no range is left to scan back over.
       expect(questionsFor("cocktail_shaker_sort_pair")).toEqual([]);
+    });
+  });
+
+  describe("Gnome Sort", () => {
+    it("steps forward past ordered pairs, swaps unordered ones, and finishes at the end", () => {
+      const forward = (left: number) => `Step forward and compare indices ${left} and ${left + 1}`;
+      expect(answers("gnome_sort", "step-or-swap")).toEqual([
+        [1, "Swap indices 0 and 1"], [3, forward(1)], [4, forward(2)], [5, "Swap indices 2 and 3"], [7, "Swap indices 1 and 2"],
+        [9, "Swap indices 0 and 1"], [11, forward(1)], [12, forward(2)], [13, forward(3)], [14, "Swap indices 3 and 4"],
+        [16, "Swap indices 2 and 3"], [18, forward(2)], [19, forward(3)], [20, "Finish sorting"]]);
+      expect(at("gnome_sort", 5)?.prompt).toBe("Gnome Sort compared 5 at index 2 with 1 at index 3. What happens next?");
+      expect(at("gnome_sort", 5)?.choices).toEqual(["Swap indices 2 and 3", forward(3), "Finish sorting"]);
+      // The last pair has no pair after it to step forward to.
+      expect(at("gnome_sort", 14)?.choices).toEqual(["Swap indices 3 and 4", "Finish sorting"]);
+      expect(answers("gnome_sort_sorted", "step-or-swap")).toEqual([[1, forward(1)], [2, "Finish sorting"]]);
+    });
+
+    it("skips equal pairs, which count as ordered by a hidden rule", () => {
+      // Steps 3, 8 and 10 compare 2 with 2, 1 with 1 and 2 with 2.
+      expect(answers("gnome_sort_duplicates", "step-or-swap").map(([step]) => step)).toEqual([1, 3, 5, 7, 10]);
+    });
+
+    it("steps back after a swap", () => {
+      expect(answers("gnome_sort", "step-back")).toEqual([
+        [6, "Indices 1 and 2 (4 and 1)"], [8, "Indices 0 and 1 (2 and 1)"], [15, "Indices 2 and 3 (4 and 3)"], [17, "Indices 1 and 2 (2 and 3)"]]);
+      const first = at("gnome_sort", 6);
+      expect(first?.prompt).toBe("Gnome Sort just swapped indices 2 and 3. Which pair does it compare next?");
+      expect(first?.choices).toEqual(["Indices 0 and 1 (2 and 4)", "Indices 1 and 2 (4 and 1)", "Indices 2 and 3 (1 and 5)", "Indices 3 and 4 (5 and 3)"]);
+      // A swap of indices 0 and 1 cannot step back, and the same pair is compared again.
+      expect(at("gnome_sort", 10)).toBeUndefined();
     });
   });
 });

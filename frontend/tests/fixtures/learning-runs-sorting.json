@@ -7915,5 +7915,572 @@
       }
     ],
     "context": {}
+  },
+  "gnome_sort": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 4 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 5 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        "description": "Compare 4 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          4,
+          5,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 5 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        "description": "Compare 4 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "gnome_sort_duplicates": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 2 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "gnome_sort_sorted": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
   }
 }
