@@ -23,7 +23,7 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
 }
 
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default", "heap_sort"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default", "heap_sort"])("provides checkpoints for %s", (name) => {
+  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default"])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -145,6 +145,39 @@ describe("sorting Learning questions", () => {
       expect(first?.choices).toEqual(["3 at index 5", "5 at index 1", "8 at index 2", "10 at index 0"]);
       // The second 5 and the second 2 would name the same values as other choices.
       expect(at("heap_sort_duplicates", 10)?.choices).toEqual(["1 at index 3", "2 at index 4", "5 at index 0"]);
+    });
+  });
+
+  describe("Shell Sort", () => {
+    it("follows the value being inserted across shifts in every gap", () => {
+      const shifts = ofKind(questionsFor("shell_sort_default"), "gap-shift");
+      expect(shifts.filter((item) => item.correctChoice === 0).map((item) => [item.stepIndex, item.choices[0]])).toEqual([
+        [3, "Shift 83 to index 8"], [6, "Shift 29 to index 9"], [11, "Shift 42 to index 3"], [15, "Shift 75 to index 5"], [19, "Shift 64 to index 7"],
+        [24, "Shift 51 to index 9"], [26, "Shift 42 to index 6"], [31, "Shift 83 to index 11"], [33, "Shift 75 to index 8"], [37, "Shift 23 to index 1"],
+        [40, "Shift 23 to index 2"], [42, "Shift 17 to index 1"], [48, "Shift 58 to index 6"], [54, "Shift 75 to index 9"], [56, "Shift 64 to index 8"],
+        [58, "Shift 58 to index 7"], [63, "Shift 92 to index 11"]]);
+      // After 64 shifts to index 7, that slot shows 64, but the value being inserted is still 36.
+      const afterShift = at("shell_sort_default", 21);
+      expect(afterShift?.prompt).toBe("Inserting 36 with gap 3: it was compared with 17 at index 1. What happens next?");
+      expect(afterShift?.choices).toEqual(["Shift 17 to index 4", "Stop shifting: 36 belongs at index 4"]);
+      expect(afterShift?.correctChoice).toBe(1);
+      expect(at("shell_sort_default", 3)?.explanation).toContain("shifts it 6 positions to the right");
+      expect(at("shell_sort_default", 1)?.explanation).toBe("42 is smaller than 51, so 51 belongs at index 6, where it already is.");
+    });
+
+    it("skips comparisons with an equal value", () => {
+      // Step 12 compares the inserted 1 with 1, and steps 15 and 16 compare 3 with 3.
+      expect(answers("shell_sort_duplicates", "gap-shift").map(([step]) => step)).toEqual([1, 4, 5, 8, 11, 15]);
+    });
+
+    it("halves the gap between passes", () => {
+      expect(answers("shell_sort_default", "next-gap")).toEqual([[10, "Gap 3"], [36, "Gap 1"]]);
+      const first = at("shell_sort_default", 10);
+      expect(first?.prompt).toBe("Shell Sort has finished its pass with gap 6. Which gap does it use for the next pass?");
+      expect(first?.choices).toEqual(["Gap 2", "Gap 3", "Gap 4", "Gap 5"]);
+      expect(at("shell_sort_default", 36)?.explanation).toContain("3 / 2 = 1.5, rounded down to 1.");
+      expect(at("shell_sort_default", 36)?.choices).toEqual(["Gap 1", "Gap 2", "Gap 3"]);
+      expect(answers("shell_sort_sorted", "next-gap")).toEqual([[3, "Gap 1"]]);
     });
   });
 });

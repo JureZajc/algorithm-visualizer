@@ -25,6 +25,7 @@ export const sortingStrategies: Record<string, LearningStrategy> = {
   merge_sort: mergeSortQuestion,
   quick_sort: quickSortQuestion,
   heap_sort: heapSortQuestion,
+  shell_sort: shellSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -252,4 +253,72 @@ function siftDownQuestion(steps: readonly LearningStep[], index: number, previou
     choices, largest === root ? choices.length - 1 : children.indexOf(largest),
     largest === root ? `${rootValue} is larger than ${children.length === 2 ? "both children" : "its child"}, so the max-heap property already holds here and nothing moves.`
       : `${largerChild}, so they swap: in a max heap every parent is at least as large as its children. Heap Sort then keeps restoring the heap below index ${largest}.`);
+}
+
+// Shell Sort runs an insertion pass for each gap. A shift copies the larger value forward,
+// so the value being inserted is read from the comparison that starts its round.
+function shellSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  if (!step || !previous) return null;
+  return shellGapQuestion(steps, index, step) ?? (previous.type === "compare" ? shellShiftQuestion(steps, index, previous, step) : null);
+}
+
+// A round continues while each comparison follows a shift into the slot above the
+// compared pair, and that shift followed the comparison of the pair one gap higher.
+function gappedRound(steps: readonly LearningStep[], index: number): { value: number; source: number } | null {
+  for (let k = index; k >= 0; k -= 2) {
+    const step = arrayStep(steps, k);
+    if (!step || step.type !== "compare" || step.indices.length !== 2) return null;
+    const [left, right] = step.indices;
+    const gap = right - left;
+    if (gap < 1) return null;
+    if (isStep(arrayStep(steps, k - 1), "overwrite", right + gap) && isStep(arrayStep(steps, k - 2), "compare", right, right + gap)) continue;
+    const value = step.array[right];
+    return value === undefined ? null : { value, source: right };
+  }
+  return null;
+}
+
+function shellShiftQuestion(steps: readonly LearningStep[], index: number, previous: ArrayStep, step: ArrayStep) {
+  const round = gappedRound(steps, index - 1);
+  const [left, right] = previous.indices;
+  const compared = previous.array[left];
+  // Shell Sort stops at an equal value, but the pseudocode only promises to shift larger ones.
+  if (!round || compared === undefined || compared === round.value) return null;
+  const gap = right - left;
+  const shift = compared > round.value;
+  const writes = (value: number) => isStep(step, "overwrite", right) && step.array[right] === value;
+  const revealed = shift ? writes(compared) : right === round.source ? step.type === "compare" || step.type === "done" : writes(round.value);
+  if (!revealed) return null;
+  const distance = gap === 1 ? "one position" : `${gap} positions`;
+  return question("shell_sort", index, "gap-shift",
+    `Inserting ${round.value} with gap ${gap}: it was compared with ${compared} at index ${left}. What happens next?`,
+    [`Shift ${compared} to index ${right}`, `Stop shifting: ${round.value} belongs at index ${right}`], shift ? 0 : 1,
+    shift ? `${compared} is larger than ${round.value}, so Shell Sort shifts it ${distance} to the right, to index ${right}, and keeps looking for ${round.value}'s place.`
+      : `${compared} is smaller than ${round.value}, so ${round.value} belongs at index ${right}${right === round.source ? ", where it already is" : ""}.`);
+}
+
+// Gap values other than the answer, at least 1 and in the order given, deduplicated, with the answer.
+function gapChoices(answer: number, distractors: readonly number[]) {
+  const others = [...new Set(distractors)].filter((gap) => gap >= 1 && gap !== answer);
+  return [answer, ...others.slice(0, 3)].sort((a, b) => a - b);
+}
+
+function shellGapQuestion(steps: readonly LearningStep[], index: number, step: ArrayStep) {
+  // A new pass starts by comparing index 0 with the index one new gap away.
+  if (step.type !== "compare" || step.indices.length !== 2 || step.indices[0] !== 0) return null;
+  const next = step.indices[1];
+  let k = index - 1;
+  while (k >= 0 && arrayStep(steps, k)?.type === "overwrite") k--;
+  const last = arrayStep(steps, k);
+  if (last?.type !== "compare" || last.indices.length !== 2) return null;
+  const gap = last.indices[1] - last.indices[0];
+  // Within a pass, a comparison of index 0 continues a round with the same gap.
+  if (gap === next || next !== Math.floor(gap / 2)) return null;
+  const choices = gapChoices(next, [gap - 1, next + 1, next - 1, gap]);
+  return question("shell_sort", index, "next-gap",
+    `Shell Sort has finished its pass with gap ${gap}. Which gap does it use for the next pass?`,
+    choices.map((choice) => `Gap ${choice}`), choices.indexOf(next),
+    `Shell Sort halves the gap after each pass, rounding down: ${gap} / 2 = ${gap % 2 === 0 ? next : `${gap / 2}, rounded down to ${next}`}.${next === 1 ? " The pass with gap 1 is an ordinary Insertion Sort that finishes the job." : ""}`);
 }

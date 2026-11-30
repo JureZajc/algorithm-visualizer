@@ -63,6 +63,9 @@ const pinned: Record<string, string> = {
   heap_sort: "2 sift-down, 7 sift-down, 16 extract-max, 20 sift-down, 26 sift-down, 31 extract-max, 37 extract-max, 40 extract-max",
   heap_sort_duplicates: "3 sift-down, 10 extract-max, 16 extract-max, 22 extract-max, 25 extract-max",
   heap_sort_single: "",
+  shell_sort_default: "1 gap-shift, 10 next-gap, 18 gap-shift, 26 gap-shift, 36 next-gap, 45 gap-shift, 52 gap-shift, 60 gap-shift",
+  shell_sort_duplicates: "1 gap-shift, 4 gap-shift, 7 next-gap, 11 gap-shift, 15 gap-shift",
+  shell_sort_sorted: "3 next-gap, 6 gap-shift",
 
   // Trees
 
