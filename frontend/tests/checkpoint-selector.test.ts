@@ -105,6 +105,17 @@ const pinned: Record<string, string> = {
   edit_distance_empty: "",
 
   // Backtracking
+  maze_solver_default: "2 neighbor-status, 6 neighbor-status, 12 neighbor-status, 16 dead-end, 24 dead-end, 28 dead-end, 32 dead-end, 36 dead-end",
+  maze_solver_dead_end: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 24 neighbor-status, 28 neighbor-status",
+  maze_solver_no_route: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 28 neighbor-status, 34 dead-end, 39 dead-end, 46 dead-end",
+  maze_solver_winding: "2 neighbor-status, 8 dead-end, 12 dead-end, 20 neighbor-status, 24 dead-end",
+  permutations_default: "2 choose-or-skip, 10 complete-or-extend, 23 next-candidate, 27 complete-or-extend, 35 choose-or-skip, 45 next-candidate, 52 complete-or-extend, 63 choose-or-skip",
+  permutations_duplicates: "3 complete-or-extend, 14 choose-or-skip, 18 complete-or-extend, 30 choose-or-skip, 36 choose-or-skip, 47 complete-or-extend, 52 complete-or-extend, 64 choose-or-skip",
+  subsets_default: "3 next-decision, 8 after-record, 11 after-record, 15 next-decision, 21 next-decision, 26 after-record, 29 after-record, 36 next-decision",
+  subsets_duplicates: "",
+  sudoku_solver_backtrack: "1 digit-validity, 7 digit-validity, 11 digit-validity, 17 digit-validity, 21 no-digit-fits, 26 digit-validity, 32 digit-validity, 36 digit-validity",
+  sudoku_solver_no_solution: "3 digit-validity, 7 digit-validity, 11 digit-validity, 15 digit-validity, 19 no-digit-fits",
+  sudoku_solver_cascade: "1 digit-validity, 11 digit-validity, 21 digit-validity, 31 digit-validity, 41 digit-validity, 51 no-digit-fits, 61 digit-validity, 71 digit-validity",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");
