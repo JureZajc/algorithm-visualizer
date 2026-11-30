@@ -68,6 +68,8 @@ const pinned: Record<string, string> = {
   topological_sort_sources: "1 next-node, 5 frontier-join, 8 next-node, 12 frontier-join",
   topological_sort_cycle: "1 next-node",
   topological_sort_parallel: "1 next-node, 7 frontier-join",
+  kruskal_default: "1 edge-decision, 5 edge-decision",
+  kruskal_mst: "1 edge-decision, 5 edge-decision, 9 edge-decision, 12 next-edge, 15 edge-decision",
 
   // Dynamic programming
 

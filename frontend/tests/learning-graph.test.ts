@@ -16,12 +16,12 @@ const answers = (items: readonly LearningQuestion[]) => items.map((item) => [ite
 
 describe("graph learning questions", () => {
   // The first preset, Simple path, is what each algorithm runs on before the learner changes anything.
-  it.each(["dijkstra_default", "a_star_default", "topological_sort_default"])("asks at least one checkpoint in the default run %s", (name) => {
+  it.each(["dijkstra_default", "a_star_default", "topological_sort_default", "kruskal_default"])("asks at least one checkpoint in the default run %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag", "kruskal_mst"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -139,6 +139,35 @@ describe("graph learning questions", () => {
     it("skips an edge drawn twice, whose arrows hide part of the in-degree", () => {
       // A → B appears twice: the first copy leaves B waiting although every arrow into B comes from A.
       expect(answers(questions("topological_sort_parallel", "frontier-join"))).toEqual([[7, "Add C to the frontier"]]);
+    });
+  });
+
+  describe("Kruskal", () => {
+    it("asks whether an inspected edge would close a cycle in the spanning tree", () => {
+      const mst = questions("kruskal_mst", "edge-decision");
+      expect(mst.map((item) => [item.stepIndex, item.correctChoice])).toEqual([[1, 0], [3, 0], [5, 0], [7, 0], [9, 1], [11, 0], [13, 1], [15, 1], [17, 1]]);
+      expect(mst[4].prompt).toBe("Kruskal inspects A-B (4). Does it accept or reject the edge?");
+      expect(mst[4].choices).toEqual(["Accept A-B", "Reject A-B: it would form a cycle"]);
+      expect(mst[4].explanation).toBe("A and B are already connected by spanning-tree edges A-C (3) and B-C (2), so A-B would form a cycle.");
+      expect(mst[0].explanation).toBe("No spanning-tree edges connect D and E yet, so D-E joins two separate parts without forming a cycle.");
+      // Simple path has no cycle, so every edge is accepted.
+      expect(answers(questions("kruskal_default", "edge-decision"))).toEqual([[1, "Accept A-B"], [3, "Accept B-C"], [5, "Accept C-D"], [7, "Accept D-E"]]);
+    });
+
+    it("asks which candidate edge is the lightest, skipping equal weights", () => {
+      const mst = questions("kruskal_mst", "next-edge");
+      // A-C and C-D both weigh 3, and A-B and E-F both weigh 4: steps 4 and 8 are ties. D-F is the last candidate at step 16.
+      expect(answers(mst)).toEqual([[2, "B-C (2)"], [6, "C-D (3)"], [10, "E-F (4)"], [12, "B-D (5)"], [14, "C-E (6)"]]);
+      expect(mst[0].prompt).toBe("Which edge does Kruskal inspect next?");
+      expect(mst[0].choices).toEqual(["A-B (4)", "A-C (3)", "B-C (2)", "C-D (3)"]);
+      expect(mst[0].explanation).toBe("Kruskal inspects edges from lightest to heaviest. B-C (2) is the lightest edge not yet inspected.");
+      // Every edge in Simple path weighs 1.
+      expect(questions("kruskal_default", "next-edge")).toEqual([]);
+    });
+
+    it("asks nothing when the next step does not show the expected answer", () => {
+      expect(questions("kruskal_mst", undefined, (steps) => { steps[9].type = "accept_edge"; }).some((item) => item.stepIndex === 9)).toBe(false);
+      expect(questions("kruskal_mst", undefined, (steps) => { steps[2].edge = steps[4].edge; }).some((item) => item.stepIndex === 2)).toBe(false);
     });
   });
 });

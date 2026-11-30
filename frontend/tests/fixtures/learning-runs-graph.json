@@ -9102,5 +9102,1591 @@
         }
       ]
     }
+  },
+  "kruskal_default": {
+    "algorithm": "kruskal",
+    "steps": [
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from A to B with weight 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Inspect edge from B to C with weight 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 2,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          }
+        ],
+        "total_weight": 2,
+        "description": "Inspect edge from C to D with weight 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from D to E with weight 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 4,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 1
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 1
+          },
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 4,
+        "description": "Kruskal's minimum spanning forest is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "kruskal_mst": {
+    "algorithm": "kruskal",
+    "steps": [
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [],
+        "total_weight": 0,
+        "description": "Inspect edge from D to E with weight 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          }
+        ],
+        "total_weight": 1,
+        "description": "Inspect edge from B to C with weight 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 3,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          }
+        ],
+        "total_weight": 3,
+        "description": "Inspect edge from A to C with weight 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "total_weight": 6,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          }
+        ],
+        "total_weight": 6,
+        "description": "Inspect edge from C to D with weight 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "weight": 4
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 9,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 9,
+        "description": "Inspect edge from A to B with weight 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          },
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 9,
+        "description": "Reject the edge because it would form a cycle.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          }
+        ],
+        "total_weight": 9,
+        "description": "Inspect edge from E to F with weight 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "accept_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "B",
+            "target": "D",
+            "weight": 5
+          },
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Accept the edge because it connects two components.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from B to D with weight 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "C",
+            "target": "E",
+            "weight": 6
+          },
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because it would form a cycle.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from C to E with weight 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [
+          {
+            "source": "D",
+            "target": "F",
+            "weight": 7
+          }
+        ],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because it would form a cycle.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Inspect edge from D to F with weight 7.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "reject_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Reject the edge because it would form a cycle.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": null,
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [
+          {
+            "source": "D",
+            "target": "E",
+            "weight": 1
+          },
+          {
+            "source": "B",
+            "target": "C",
+            "weight": 2
+          },
+          {
+            "source": "A",
+            "target": "C",
+            "weight": 3
+          },
+          {
+            "source": "C",
+            "target": "D",
+            "weight": 3
+          },
+          {
+            "source": "E",
+            "target": "F",
+            "weight": 4
+          }
+        ],
+        "total_weight": 13,
+        "description": "Kruskal's minimum spanning forest is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 6
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 7
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 4
+        }
+      ]
+    }
   }
 }

@@ -1,4 +1,4 @@
-import type { GraphStep } from "@/types/graph";
+import type { GraphEdge, GraphStep } from "@/types/graph";
 import { question, type LearningQuestion, type LearningRunContext, type LearningStep, type LearningStrategy } from "./types";
 
 export function bfsQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
@@ -204,8 +204,73 @@ function nextOrderedQuestion(previous: GraphStep, step: GraphStep, index: number
       `${waiting.length === 1 ? "has an incoming edge from a node" : "have incoming edges from nodes"} not yet ordered.`);
 }
 
+// The stats list edges this way.
+function edgeLabel(edge: GraphEdge) {
+  return `${edge.source}-${edge.target} (${edge.weight})`;
+}
+
+function sameEdge(a: GraphEdge, b: GraphEdge) {
+  return a.source === b.source && a.target === b.target && a.weight === b.weight;
+}
+
+// The spanning-tree edges on the way from one node to another, or null when no path joins them.
+function treePath(edges: readonly GraphEdge[], from: string, to: string): GraphEdge[] | null {
+  const routes = new Map<string, GraphEdge[]>([[from, []]]);
+  const queue = [from];
+  for (let i = 0; i < queue.length; i++) {
+    const node = queue[i];
+    if (node === to) return routes.get(node)!;
+    for (const edge of edges) {
+      const next = edge.source === node ? edge.target : edge.target === node ? edge.source : null;
+      if (next !== null && !routes.has(next)) {
+        routes.set(next, [...routes.get(node)!, edge]);
+        queue.push(next);
+      }
+    }
+  }
+  return null;
+}
+
+// The canvas draws accepted edges green and the edges not yet inspected as dashed candidates, each
+// with its weight, and the stats list both.
+export function kruskalQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const pair = graphPair(steps, index);
+  if (!pair) return null;
+  const [previous, step] = pair;
+  if (previous.type === "inspect_edge") return kruskalDecisionQuestion(previous, step, index);
+  const inspectsNext = step.type === "inspect_edge" && (previous.type === "accept_edge" || previous.type === "reject_edge");
+  return inspectsNext ? kruskalNextEdgeQuestion(previous, step, index) : null;
+}
+
+function kruskalDecisionQuestion(previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const edge = previous.edge;
+  if (!edge || !step.edge || !sameEdge(edge, step.edge) || edge.source === edge.target) return null;
+  if (step.type !== "accept_edge" && step.type !== "reject_edge") return null;
+  const route = treePath(previous.mst_edges, edge.source, edge.target);
+  const accepted = step.type === "accept_edge";
+  if (accepted !== (route === null)) return null;
+  const name = `${edge.source}-${edge.target}`;
+  return question("kruskal", index, "edge-decision", `Kruskal inspects ${edgeLabel(edge)}. Does it accept or reject the edge?`,
+    [`Accept ${name}`, `Reject ${name}: it would form a cycle`], accepted ? 0 : 1,
+    route === null ? `No spanning-tree edges connect ${edge.source} and ${edge.target} yet, so ${name} joins two separate parts without forming a cycle.`
+      : `${edge.source} and ${edge.target} are already connected by spanning-tree ${route.length === 1 ? "edge" : "edges"} ${listText(route.map(edgeLabel))}, so ${name} would form a cycle.`);
+}
+
+function kruskalNextEdgeQuestion(previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const remaining = [...previous.frontier_edges].sort((a, b) => a.weight - b.weight);
+  if (remaining.length < 2 || !step.edge) return null;
+  const [answer, runnerUp] = remaining;
+  // Equal weights are taken in input order, which the learner cannot see.
+  if (runnerUp.weight - answer.weight < EPSILON || !sameEdge(answer, step.edge)) return null;
+  const choices = [...new Set(remaining.slice(0, 4).map(edgeLabel))].sort((a, b) => a.localeCompare(b));
+  return question("kruskal", index, "next-edge", "Which edge does Kruskal inspect next?",
+    choices, choices.indexOf(edgeLabel(answer)),
+    `Kruskal inspects edges from lightest to heaviest. ${edgeLabel(answer)} is the lightest edge not yet inspected.`);
+}
+
 export const graphStrategies: Record<string, LearningStrategy> = {
   dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
   a_star: (steps, index, context) => shortestPathQuestion("a_star", steps, index, context),
   topological_sort: topologicalSortQuestion,
+  kruskal: kruskalQuestion,
 };
