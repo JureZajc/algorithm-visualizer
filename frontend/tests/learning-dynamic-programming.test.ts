@@ -107,8 +107,55 @@ describe("Coin Change questions", () => {
   });
 });
 
+describe("Knapsack questions", () => {
+  it("asks which cells a cell reads, from the row above when the item fits", () => {
+    const questions = questionsFor("knapsack_default");
+    // At capacity 0 no item fits and every other cell would lie outside the table, so there is nothing to ask.
+    expect(answers(questions, "dependencies").map(([step]) => step)).toEqual([3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 27, 29, 31, 33, 35, 39, 41, 43, 45, 47]);
+    const fits = at(questions, 23);
+    expect(fits.prompt).toBe("Which cells are read to fill [Item 2 w3, Cap 5]?");
+    expect(fits.choices[fits.correctChoice]).toBe("[Item 1 w2, Cap 2] and [Item 1 w2, Cap 5]");
+    // Reading capacity 2 from the same row would take item 2 twice.
+    expect(fits.choices).toContain("[Item 1 w2, Cap 5] and [Item 2 w3, Cap 2]");
+    const tooHeavy = at(questions, 15);
+    expect(tooHeavy.choices[tooHeavy.correctChoice]).toBe("Only [Item 1 w2, Cap 1]");
+  });
+
+  it("asks whether an item that fits is taken or skipped, stating its value", () => {
+    const questions = questionsFor("knapsack_default");
+    expect(answers(questions, "take-or-skip")).toEqual([[6, "Take item 1"], [8, "Take item 1"], [10, "Take item 1"], [12, "Take item 1"],
+      [20, "Take item 2"], [22, "Take item 2"], [24, "Take item 2"], [34, "Take item 3"], [36, "Skip item 3"], [48, "Skip item 4"]]);
+    const skipped = at(questions, 36);
+    expect(skipped.prompt).toBe("Item 3 weighs 4 and is worth 5. Does the best value at capacity 5 take item 3 or skip it?");
+    expect(skipped.explanation).toBe("Skipping keeps 7 from the cell above. Taking it adds 5 to 0, the best at capacity 1 without it, for 5. 5 is less than 7, so item 3 is skipped.");
+  });
+
+  it("asks for the stored value when the item does not fit", () => {
+    const questions = questionsFor("knapsack_default");
+    expect(answers(questions, "computed-value")).toEqual([[2, "0"], [4, "0"], [14, "0"], [16, "0"], [18, "3"],
+      [26, "0"], [28, "0"], [30, "3"], [32, "4"], [38, "0"], [40, "0"], [42, "3"], [44, "4"], [46, "5"]]);
+    const question = at(questions, 32);
+    expect(question.prompt).toBe("Item 3 weighs 4 and is worth 5. What best value is stored in the active cell [Item 3 w4, Cap 3]?");
+    expect(question.choices).toEqual(["3", "4", "5", "9"]);
+  });
+
+  it("asks for the value, not the choice, when taking and skipping tie", () => {
+    const questions = questionsFor("knapsack_tie");
+    expect(answers(questions, "take-or-skip").map(([step]) => step)).toEqual([4, 6]);
+    const tie = at(questions, 12);
+    expect(tie.kind).toBe("computed-value");
+    expect(tie.choices[tie.correctChoice]).toBe("2");
+    expect(tie.explanation).toContain("Both give 2, so 2 is stored.");
+  });
+
+  it("needs the run's weights and values", () => {
+    expect(questionsFor("knapsack_default", {})).toEqual([]);
+    expect(questionsFor("knapsack_default", { dynamicProgrammingInput: { weights: [2, 3, 4, 5], values: [3, 4, 5], capacity: 5 } })).toEqual([]);
+  });
+});
+
 describe("dynamic programming questions", () => {
-  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "coin_change_unreachable", "knapsack_default", "knapsack_tie"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -119,7 +166,7 @@ describe("dynamic programming questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["unique_paths_default", "coin_change_default"])("provides checkpoints for the default input in %s", (name) => {
+  it.each(["unique_paths_default", "coin_change_default", "knapsack_default"])("provides checkpoints for the default input in %s", (name) => {
     const sample = run(name);
     expect(selectCheckpoints(generateQuestions(sample.algorithm, sample.steps, sample.context), sample.steps.length).length).toBeGreaterThan(0);
   });

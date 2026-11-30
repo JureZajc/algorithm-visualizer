@@ -182,7 +182,53 @@ export function coinChangeQuestion(steps: readonly LearningStep[], index: number
       : `Coin ${coin} is larger than amount ${amount}, so it cannot be used. The cell keeps ${showValue(without)} from the cell above.`);
 }
 
+// The row labels show each item's weight but not its value, so the prompts state the value.
+export function knapsackQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const step = tableStep(steps[index]);
+  const input = context.dynamicProgrammingInput;
+  if (!step?.active_cell || !input || !("weights" in input) || input.values.length !== input.weights.length) return null;
+  const labels = tableLabels(["0 items", ...input.weights.map((weight, item) => `Item ${item + 1} w${weight}`)],
+    Array.from({ length: input.capacity + 1 }, (_, capacity) => `Cap ${capacity}`), step.table);
+  const [item, capacity] = step.active_cell;
+  const weight = input.weights[item - 1];
+  const worth = input.values[item - 1];
+  if (!labels || weight === undefined || worth === undefined) return null;
+  const above: TablePosition = [item - 1, capacity];
+  const rest: TablePosition = [item - 1, capacity - weight];
+  const fits = weight <= capacity;
+  const tooHeavy = `Item ${item} weighs ${weight}, more than capacity ${capacity}, so it cannot be taken.`;
+  if (step.type === "compare") {
+    return dependencyQuestion("knapsack", index, step, labels, fits ? [above, rest] : [above],
+      fits ? [[above, [item, capacity - weight]], [above, [item - 1, capacity - 1]], [above]]
+        : [[above, [item, capacity - 1]], [[item - 1, capacity - 1], above], [[item, capacity - 1]]],
+      fits ? `Skipping item ${item} keeps ${cellName(labels, above)}. Taking it adds its value to the best at capacity ${capacity} − ${weight} = ${capacity - weight} without it, ${cellName(labels, rest)}. That cell is in the row above because each item can be taken only once.`
+        : `${tooHeavy} Only ${cellName(labels, above)} is read.`);
+  }
+  const stored = storedValueSteps(steps, index, ["choose", "skip"]);
+  if (!stored) return null;
+  const skipValue = cellValue(stored.previous.table, above);
+  const restValue = fits ? cellValue(stored.previous.table, rest) : null;
+  if (skipValue === null || (fits && restValue === null)) return null;
+  const takeValue = restValue === null ? null : restValue + worth;
+  const taken = takeValue !== null && takeValue > skipValue;
+  const answer = taken ? takeValue : skipValue;
+  if (cellValue(step.table, stored.cell) !== answer || step.type !== (taken ? "choose" : "skip")) return null;
+  const itemText = `Item ${item} weighs ${weight} and is worth ${worth}.`;
+  const options = takeValue === null ? "" : `Skipping keeps ${skipValue} from the cell above. Taking it adds ${worth} to ${restValue}, the best at capacity ${capacity - weight} without it, for ${takeValue}.`;
+  // Taking and skipping can give the same value, and an item that does not fit leaves no
+  // choice. Both cases ask for the stored value instead.
+  if (takeValue !== null && takeValue !== skipValue) {
+    return question("knapsack", index, "take-or-skip", `${itemText} Does the best value at capacity ${capacity} take item ${item} or skip it?`,
+      [`Take item ${item}`, `Skip item ${item}`], taken ? 0 : 1,
+      `${options} ${taken ? `${takeValue} is more than ${skipValue}, so item ${item} is taken.` : `${takeValue} is less than ${skipValue}, so item ${item} is skipped.`}`);
+  }
+  return valueQuestion("knapsack", index, `${itemText} What best value is stored in the active cell ${cellName(labels, stored.cell)}?`, answer,
+    [answer + worth, restValue ?? worth, worth, answer + 1, answer - 1],
+    takeValue === null ? `${tooHeavy} The cell keeps ${skipValue} from the cell above.` : `${options} Both give ${answer}, so ${answer} is stored.`);
+}
+
 export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {
   coin_change: coinChangeQuestion,
+  knapsack: knapsackQuestion,
   unique_paths: uniquePathsQuestion,
 };
