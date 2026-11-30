@@ -20,12 +20,12 @@ function at(questions: readonly LearningQuestion[], stepIndex: number): Learning
 }
 
 describe("backtracking learning questions", () => {
-  it.each(["maze_solver_default", "permutations_default"])("asks at least one checkpoint for the default input in %s", (name) => {
+  it.each(["maze_solver_default", "permutations_default", "subsets_default"])("asks at least one checkpoint for the default input in %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates", "subsets_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -151,5 +151,41 @@ describe("Permutations learning questions", () => {
     const sample = run("permutations_default");
     (sample.steps[5] as BacktrackingStep).type = "try";
     expect(at(generateQuestions(sample.algorithm, sample.steps, sample.context), 5)).toBeUndefined();
+  });
+});
+
+describe("Subsets learning questions", () => {
+  it("asks whether the search decides the next value or records the subset", () => {
+    const questions = questionsFor("subsets_default");
+    const decisions = answers(questions, "next-decision");
+    expect(decisions.filter(([, answer]) => answer.startsWith("Decide"))).toEqual([
+      [3, "Decide whether to include B"], [5, "Decide whether to include C"], [13, "Decide whether to include C"],
+      [21, "Decide whether to include B"], [23, "Decide whether to include C"], [31, "Decide whether to include C"]]);
+    expect(decisions.filter(([, answer]) => answer.startsWith("Record"))).toEqual([
+      [7, "Record the subset A, B, C"], [10, "Record the subset A, B"], [15, "Record the subset A, C"], [18, "Record the subset A"],
+      [25, "Record the subset B, C"], [28, "Record the subset B"], [33, "Record the subset C"], [36, "Record the empty subset"]]);
+    expect(at(questions, 10)?.prompt).toBe("C was left out of the current subset. What happens next?");
+    expect(at(questions, 10)?.choices).toEqual(["Decide whether to include another value", "Record the subset A, B"]);
+  });
+
+  it("asks which decision is undone after a subset is recorded, and when the search finishes", () => {
+    const questions = questionsFor("subsets_default");
+    expect(answers(questions, "after-record")).toEqual([
+      [8, "Remove C"], [11, "Remove B"], [16, "Remove C"], [19, "Remove A"],
+      [26, "Remove C"], [29, "Remove B"], [34, "Remove C"], [37, "Finish: every subset has been recorded"]]);
+    expect(at(questions, 11)?.prompt).toBe("The subset A, B was recorded. What happens next?");
+    // C is left out of A, B, but its include branch came first, so including it is not next.
+    expect(at(questions, 11)?.choices).toEqual(["Remove A", "Remove B", "Include C", "Finish: every subset has been recorded"]);
+    expect(at(questions, 37)?.choices).toEqual(["Include C", "Finish: every subset has been recorded"]);
+    expect(at(questions, 37)?.explanation).toContain("All 8 subsets have been recorded.");
+  });
+
+  it("asks nothing after a decide or remove step, whose next move is fixed and already shown", () => {
+    const questions = questionsFor("subsets_default");
+    for (const step of [2, 4, 6, 9, 12, 17, 20]) expect(at(questions, step)).toBeUndefined();
+  });
+
+  it("asks nothing when a value is repeated", () => {
+    expect(questionsFor("subsets_duplicates")).toEqual([]);
   });
 });

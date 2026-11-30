@@ -11313,5 +11313,1330 @@
       }
     ],
     "context": {}
+  },
+  "subsets_default": {
+    "algorithm": "subsets",
+    "steps": [
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Start with an empty subset.",
+        "pseudocode_line": 1,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 0,
+          "decision": "start",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'A'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "decision": "decide",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'A' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "decision": "include",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'B'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "decide",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'B' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "include",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'C'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "decide",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'C' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "include",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A, B, C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 1,
+          "generated_item": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'C' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "unchoose",
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'C' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "exclude",
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A, B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 2,
+          "generated_item": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'B' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "unchoose",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'B' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "exclude",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'C'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "decide",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'C' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "include",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A, C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 3,
+          "generated_item": [
+            "A",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'C' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "unchoose",
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'C' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "exclude",
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 4,
+          "generated_item": [
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'A' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "decision": "unchoose",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'A' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "decision": "exclude",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'B'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "decide",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'B' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "include",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'C'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "decide",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'C' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "include",
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: B, C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 5,
+          "generated_item": [
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'C' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "unchoose",
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'C' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "exclude",
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 6,
+          "generated_item": [
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'B' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "unchoose",
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'B' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "exclude",
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'C'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "decide",
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'C' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "include",
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 7,
+          "generated_item": [
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'C' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "decision": "unchoose",
+          "generated_count": 7
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'C' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "decision": "exclude",
+          "generated_count": 7
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: empty set.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "decision": "record",
+          "generated_count": 8,
+          "generated_item": []
+        }
+      },
+      {
+        "type": "done",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Generated 8 subsets.",
+        "pseudocode_line": 8,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "subsets": [
+            [
+              "A",
+              "B",
+              "C"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            []
+          ],
+          "count": 8
+        }
+      }
+    ],
+    "context": {}
+  },
+  "subsets_duplicates": {
+    "algorithm": "subsets",
+    "steps": [
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Start with an empty subset.",
+        "pseudocode_line": 1,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 0,
+          "decision": "start",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'A'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "decision": "decide",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'A' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "decision": "include",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'A'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "decide",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'A' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "include",
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 2,
+          "decision": "record",
+          "generated_count": 1,
+          "generated_item": [
+            "A",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'A' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "unchoose",
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'A' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "exclude",
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 2,
+          "decision": "record",
+          "generated_count": 2,
+          "generated_item": [
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'A' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "decision": "unchoose",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'A' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "decision": "exclude",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Decide whether to include 'A'.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "decide",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Include 'A' in the current subset.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "include",
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 2,
+          "decision": "record",
+          "generated_count": 3,
+          "generated_item": [
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Remove 'A' before exploring the exclude branch.",
+        "pseudocode_line": 6,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "decision": "unchoose",
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Exclude 'A' and continue.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "decision": "exclude",
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Record subset: empty set.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 2,
+          "decision": "record",
+          "generated_count": 4,
+          "generated_item": []
+        }
+      },
+      {
+        "type": "done",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Generated 4 subsets.",
+        "pseudocode_line": 8,
+        "result": {
+          "values": [
+            "A",
+            "A"
+          ],
+          "subsets": [
+            [
+              "A",
+              "A"
+            ],
+            [
+              "A"
+            ],
+            [
+              "A"
+            ],
+            []
+          ],
+          "count": 4
+        }
+      }
+    ],
+    "context": {}
   }
 }

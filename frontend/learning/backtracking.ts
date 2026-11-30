@@ -252,7 +252,70 @@ function completePermutationQuestion(index: number, step: BacktrackingStep, stat
       : `The permutation holds ${partial.length} of ${values.length} values, so it is not complete yet. The search moves on to position ${partial.length + 1}.`);
 }
 
+// A decide step is always followed by including the value, and a remove step by leaving it
+// out. The pseudocode shows the first and the remove step's description states the second,
+// so neither is asked.
+export function subsetsQuestion(steps: Steps, index: number): LearningQuestion | null {
+  const step = gridStep(steps[index]);
+  const previous = gridStep(steps[index - 1]);
+  const state = listState(previous);
+  // With a repeated value, "include A" or "remove A" would not say which copy.
+  if (!step || !previous || !state || hasDuplicates(state.values)) return null;
+  const next = listState(step);
+  if (previous.type === "choose" || (previous.type === "try" && state.decision === "exclude")) return nextDecisionQuestion(index, step, previous, state, next);
+  if (previous.type === "solution_found") return afterRecordQuestion(index, step, state, next);
+  return null;
+}
+
+function subsetName(items: readonly string[]): string {
+  return items.length ? `the subset ${items.join(", ")}` : "the empty subset";
+}
+
+function nextDecisionQuestion(index: number, step: BacktrackingStep, previous: BacktrackingStep, state: ListBacktrackingState, next: ListBacktrackingState | null): LearningQuestion | null {
+  const { values, partial } = state;
+  const position = state.active_index;
+  const item = state.active_item;
+  const included = previous.type === "choose";
+  if (position === null || item === null || values[position] !== item || included !== partial.includes(item)) return null;
+  const following = values[position + 1];
+  const revealed = following === undefined ? step.type === "solution_found" && sameItems(next?.generated_item, partial)
+    : step.type === "try" && next?.decision === "decide" && next.active_index === position + 1;
+  if (!revealed) return null;
+  const subset = subsetName(partial);
+  return question("subsets", index, "next-decision", `${item} was ${included ? "included in" : "left out of"} the current subset. What happens next?`,
+    [following === undefined ? "Decide whether to include another value" : `Decide whether to include ${following}`, `Record ${subset}`],
+    following === undefined ? 1 : 0,
+    following === undefined ? `${item} is the last input value, so every value has been decided. The search records ${subset}.`
+      : `${following} has not been decided yet, so the search decides whether to include it before recording anything.`);
+}
+
+// The search includes a value before it excludes it, so after a record it undoes the
+// latest value in the subset: every value after it has had both branches explored.
+function afterRecordQuestion(index: number, step: BacktrackingStep, state: ListBacktrackingState, next: ListBacktrackingState | null): LearningQuestion | null {
+  const { values, partial } = state;
+  if (!sameItems(state.generated_item, partial)) return null;
+  const last = partial.at(-1);
+  const revealed = last === undefined ? step.type === "done"
+    : step.type === "unchoose" && next?.active_item === last && next.active_index === values.indexOf(last);
+  if (!revealed) return null;
+  const choices = [...new Set(partial.length > 1 ? [partial[0], last] : partial)].map((item) => `Remove ${item}`);
+  const missing = values.filter((value) => !partial.includes(value)).at(-1);
+  if (missing !== undefined) choices.push(`Include ${missing}`);
+  choices.push("Finish: every subset has been recorded");
+  let explanation: string;
+  if (last === undefined) {
+    explanation = `Every value is left out on this branch, and each value's include branch was explored before its exclude branch, so no decision is left to undo. All ${state.generated_count} subsets have been recorded.`;
+  } else if (last === values.at(-1)) {
+    explanation = `${last} is the last input value, and it was included on this branch. The search removes it to explore the branch that leaves it out.`;
+  } else {
+    explanation = `Every value after ${last} has already been both included and left out on this branch, so the latest decision left to undo is including ${last}. The search removes it to explore the branch that leaves it out.`;
+  }
+  return question("subsets", index, "after-record", `${capitalize(subsetName(partial))} was recorded. What happens next?`, choices,
+    last === undefined ? choices.length - 1 : choices.indexOf(`Remove ${last}`), explanation);
+}
+
 export const backtrackingStrategies: Record<string, LearningStrategy> = {
   maze_solver: mazeSolverQuestion,
   permutations: permutationsQuestion,
+  subsets: subsetsQuestion,
 };
