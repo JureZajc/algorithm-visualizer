@@ -235,9 +235,10 @@ function textPairLabels(context: LearningRunContext, table: readonly (readonly D
   return labels && { labels, first: input.text_a, second: input.text_b };
 }
 
+// Characters are compared as the labels split them, by UTF-16 unit.
 function isSubsequence(text: string, of: string) {
   let position = 0;
-  for (const character of of) if (character === text[position]) position++;
+  for (let index = 0; index < of.length && position < text.length; index++) if (of[index] === text[position]) position++;
   return position === text.length;
 }
 
