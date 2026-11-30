@@ -158,7 +158,54 @@ function priorityQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep,
     algorithm === "a_star" ? reason : `Dijkstra removes the queued node with the smallest distance. ${reason}`);
 }
 
+// Topological sort keeps each node's remaining in-degree in `distances`. The canvas labels those
+// numbers "g =", so the questions rely instead on what it draws plainly: the edges' arrows, the
+// ordered nodes, and the frontier.
+export function topologicalSortQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const pair = graphPair(steps, index);
+  if (!pair) return null;
+  const [previous, step] = pair;
+  if (previous.type === "inspect_edge") return frontierJoinQuestion(steps, previous, step, index);
+  return step.type === "add_to_result" ? nextOrderedQuestion(previous, step, index, context) : null;
+}
+
+function frontierJoinQuestion(steps: readonly LearningStep[], previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const { current, neighbor } = previous;
+  if (current === null || neighbor === null || !previous.distances || !step.distances) return null;
+  const degree = previous.distances[neighbor];
+  if (degree === undefined || degree < 1) return null;
+  // A repeated edge is drawn on top of the first, so the arrows would undercount the in-degree.
+  const copies = steps.filter((other) => "frontier" in other && other.type === "inspect_edge" && other.current === current && other.neighbor === neighbor);
+  if (copies.length > 1) return null;
+  const joins = degree === 1;
+  const added = step.type === "update_frontier" && step.neighbor === neighbor && step.frontier.includes(neighbor);
+  if (added !== joins || step.distances[neighbor] !== degree - 1 || (!joins && step.frontier.includes(neighbor))) return null;
+  return question("topological_sort", index, "frontier-join",
+    `After inspecting ${current} → ${neighbor}, what does topological sort do with ${neighbor}?`,
+    [`Add ${neighbor} to the frontier`, `Wait: ${neighbor} still has an edge from a node not yet ordered`], joins ? 0 : 1,
+    joins ? `${current} → ${neighbor} was ${neighbor}'s last remaining incoming edge. Its in-degree drops to 0, so ${neighbor} joins the frontier.`
+      : `${neighbor}'s in-degree drops from ${degree} to ${degree - 1}: another edge into ${neighbor} comes from a node not yet ordered, so ${neighbor} waits.`);
+}
+
+function nextOrderedQuestion(previous: GraphStep, step: GraphStep, index: number, context: LearningRunContext): LearningQuestion | null {
+  const answer = step.current;
+  const degrees = previous.distances;
+  if (answer === null || !degrees || previous.frontier[0] !== answer || step.result.at(-1) !== answer) return null;
+  const ordered = new Set(previous.result);
+  const order = nodeOrder(context, previous);
+  // Any frontier node would be a valid next node, and only the queue order, which nothing marks
+  // as such, decides between them. So the other choices are nodes still waiting on an edge.
+  const waiting = order.filter((node) => !ordered.has(node) && !previous.frontier.includes(node) && (degrees[node] ?? 0) > 0).slice(0, 3);
+  if (waiting.length === 0) return null;
+  const choices = [answer, ...waiting].sort(byNodeOrder(order));
+  return question("topological_sort", index, "next-node", "Which node does topological sort add to the order next?",
+    choices.map((node) => `Node ${node}`), choices.indexOf(answer),
+    `${answer} has in-degree 0: no edge into it comes from a node not yet ordered. ${listText(waiting)} still ` +
+      `${waiting.length === 1 ? "has an incoming edge from a node" : "have incoming edges from nodes"} not yet ordered.`);
+}
+
 export const graphStrategies: Record<string, LearningStrategy> = {
   dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
   a_star: (steps, index, context) => shortestPathQuestion("a_star", steps, index, context),
+  topological_sort: topologicalSortQuestion,
 };

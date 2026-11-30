@@ -6622,5 +6622,2485 @@
         "D": 0.0
       }
     }
+  },
+  "topological_sort_default": {
+    "algorithm": "topological_sort",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Collect all nodes with zero in-degree.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "add_to_result",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add A to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Topological sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "topological_sort_dag": {
+    "algorithm": "topological_sort",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Collect all nodes with zero in-degree.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "add_to_result",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add A to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "E",
+        "edge": {
+          "source": "B",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 2,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to E.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "add_to_result",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to E.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "F",
+        "edge": {
+          "source": "D",
+          "target": "F",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 2,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to F.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "add_to_result",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 1,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 1,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to F.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [
+          "F"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add F to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add F to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "F",
+        "neighbor": "G",
+        "edge": {
+          "source": "F",
+          "target": "G",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from F to G.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "F",
+        "neighbor": "G",
+        "edge": {
+          "source": "F",
+          "target": "G",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "G"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add G to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "G",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add G to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0,
+          "F": 0,
+          "G": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Topological sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "E",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 1
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        },
+        {
+          "source": "F",
+          "target": "G",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "topological_sort_sources": {
+    "algorithm": "topological_sort",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A",
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 2,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Collect all nodes with zero in-degree.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "add_to_result",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 2,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add A to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 2,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "add_to_result",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 1,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 2
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to E.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "add_to_result",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add D to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add E to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Topological sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "topological_sort_cycle": {
+    "algorithm": "topological_sort",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1,
+          "D": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Collect all nodes with zero in-degree.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "add_to_result",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1,
+          "D": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add A to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1,
+          "D": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "cycle_detected",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "A cycle was detected, so no complete topological order exists.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Topological sort stopped after detecting a cycle.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "B",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "topological_sort_parallel": {
+    "algorithm": "topological_sort",
+    "steps": [
+      {
+        "type": "update_frontier",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Collect all nodes with zero in-degree.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "add_to_result",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add A to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add B to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "update_frontier",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the zero in-degree frontier.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "add_to_result",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add C to the topological order.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "previous": null,
+        "path": [],
+        "result": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Topological sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        }
+      ]
+    }
   }
 }

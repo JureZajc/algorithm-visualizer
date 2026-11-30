@@ -63,6 +63,11 @@ const pinned: Record<string, string> = {
   a_star_default: "9 relax-edge, 14 relax-edge, 19 relax-edge",
   a_star_friendly: "7 next-node, 11 relax-edge, 18 relax-edge, 24 next-node, 29 relax-edge, 36 relax-edge",
   a_star_tie: "11 relax-edge, 16 relax-edge",
+  topological_sort_default: "1 next-node, 6 frontier-join, 9 frontier-join, 12 frontier-join",
+  topological_sort_dag: "1 next-node, 5 frontier-join, 8 frontier-join, 13 next-node, 17 frontier-join, 20 frontier-join",
+  topological_sort_sources: "1 next-node, 5 frontier-join, 8 next-node, 12 frontier-join",
+  topological_sort_cycle: "1 next-node",
+  topological_sort_parallel: "1 next-node, 7 frontier-join",
 
   // Dynamic programming
 

@@ -16,12 +16,12 @@ const answers = (items: readonly LearningQuestion[]) => items.map((item) => [ite
 
 describe("graph learning questions", () => {
   // The first preset, Simple path, is what each algorithm runs on before the learner changes anything.
-  it.each(["dijkstra_default", "a_star_default"])("asks at least one checkpoint in the default run %s", (name) => {
+  it.each(["dijkstra_default", "a_star_default", "topological_sort_default"])("asks at least one checkpoint in the default run %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -104,6 +104,41 @@ describe("graph learning questions", () => {
       expect(friendly[3].explanation).toBe("The path through C gives E 2 + 2 = 4, less than its current 5, so A* lowers its g-score to 4.");
       expect(friendly[4].explanation).toBe("The path through E would give F 4 + 2 = 6, which is not less than its current 6, so its g-score stays 6.");
       expect(answers(questions("a_star_default", "relax-edge"))).toEqual([[9, "2"], [14, "3"], [19, "4"]]);
+    });
+  });
+
+  describe("topological sort", () => {
+    it("asks which node joins the order next, offering only nodes still waiting on an edge", () => {
+      const dag = questions("topological_sort_dag", "next-node");
+      // Steps 10 and 15 follow an inspected edge, so they ask about that edge instead. G, the last
+      // node, has no waiting node to compare with.
+      expect(answers(dag)).toEqual([[1, "Node A"], [6, "Node B"], [13, "Node D"], [18, "Node F"]]);
+      expect(dag[0].prompt).toBe("Which node does topological sort add to the order next?");
+      // C is in the frontier too and could equally go next, so it is not offered.
+      expect(dag[1].choices).toEqual(["Node B", "Node D", "Node E", "Node F"]);
+      expect(dag[1].explanation).toBe("B has in-degree 0: no edge into it comes from a node not yet ordered. D, E, and F still have incoming edges from nodes not yet ordered.");
+      const sources = questions("topological_sort_sources", "next-node");
+      expect(answers(sources)).toEqual([[1, "Node A"], [8, "Node C"]]);
+      expect(sources[0].choices).toEqual(["Node A", "Node C", "Node D", "Node E"]);
+      const chain = questions("topological_sort_default", "next-node");
+      expect(answers(chain)).toEqual([[1, "Node A"], [4, "Node B"], [7, "Node C"], [10, "Node D"]]);
+      expect(chain[3].explanation).toBe("D has in-degree 0: no edge into it comes from a node not yet ordered. E still has an incoming edge from a node not yet ordered.");
+    });
+
+    it("asks whether an inspected edge frees its target to join the frontier", () => {
+      const dag = questions("topological_sort_dag", "frontier-join");
+      expect(dag.map((item) => [item.stepIndex, item.correctChoice])).toEqual([[3, 0], [5, 0], [8, 0], [10, 1], [12, 0], [15, 1], [17, 0], [20, 0]]);
+      expect(dag[3].prompt).toBe("After inspecting B → E, what does topological sort do with E?");
+      expect(dag[3].choices).toEqual(["Add E to the frontier", "Wait: E still has an edge from a node not yet ordered"]);
+      expect(dag[3].explanation).toBe("E's in-degree drops from 2 to 1: another edge into E comes from a node not yet ordered, so E waits.");
+      expect(dag[4].explanation).toBe("C → E was E's last remaining incoming edge. Its in-degree drops to 0, so E joins the frontier.");
+      // B's other incoming edge comes from D, inside the cycle, so B never joins.
+      expect(answers(questions("topological_sort_cycle", "frontier-join"))).toEqual([[3, "Wait: B still has an edge from a node not yet ordered"]]);
+    });
+
+    it("skips an edge drawn twice, whose arrows hide part of the in-degree", () => {
+      // A → B appears twice: the first copy leaves B waiting although every arrow into B comes from A.
+      expect(answers(questions("topological_sort_parallel", "frontier-join"))).toEqual([[7, "Add C to the frontier"]]);
     });
   });
 });
