@@ -60,6 +60,10 @@ const pinned: Record<string, string> = {
   // Dynamic programming
 
   // Backtracking
+  maze_solver_default: "2 neighbor-status, 6 neighbor-status, 12 neighbor-status, 16 dead-end, 24 dead-end, 28 dead-end, 32 dead-end, 36 dead-end",
+  maze_solver_dead_end: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 24 neighbor-status, 28 neighbor-status",
+  maze_solver_no_route: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 28 neighbor-status, 34 dead-end, 39 dead-end, 46 dead-end",
+  maze_solver_winding: "2 neighbor-status, 8 dead-end, 12 dead-end, 20 neighbor-status, 24 dead-end",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");
