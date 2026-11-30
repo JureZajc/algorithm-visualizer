@@ -5,6 +5,7 @@ import { DynamicProgrammingVisualizer } from "@/components/dynamic-programming-v
 import { selectCheckpoints } from "@/learning/checkpoint-selector";
 import { generateQuestions } from "@/learning/question-generator";
 import type { LearningQuestion, LearningRunContext } from "@/learning/types";
+import type { DynamicProgrammingStep } from "@/types/dynamic-programming";
 import { run } from "./learning-fixtures";
 
 vi.mock("@/lib/api", () => ({
@@ -97,6 +98,12 @@ describe("Coin Change questions", () => {
       "Only [Coin 2, Amount 1]", "Only [Coin 2, Amount 2]", "Only [Coin 2, Amount 3]"]);
   });
 
+  it("never asks about amount 0, which the run sets to 0 coins before filling any cell", () => {
+    const sample = run("coin_change_default");
+    const questions = generateQuestions(sample.algorithm, sample.steps, sample.context);
+    expect(questions.filter((item) => (sample.steps[item.stepIndex] as DynamicProgrammingStep).active_cell?.[1] === 0)).toEqual([]);
+  });
+
   it("asks nothing when a coin repeats, since two rows then share a label", () => {
     expect(questionsFor("coin_change_repeated_coin")).toEqual([]);
   });
@@ -110,7 +117,7 @@ describe("Coin Change questions", () => {
 describe("Knapsack questions", () => {
   it("asks which cells a cell reads, from the row above when the item fits", () => {
     const questions = questionsFor("knapsack_default");
-    // At capacity 0 no item fits and every other cell would lie outside the table, so there is nothing to ask.
+    // Capacity 0 cells (compare steps 1, 13, 25 and 37) are never asked about.
     expect(answers(questions, "dependencies").map(([step]) => step)).toEqual([3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 27, 29, 31, 33, 35, 39, 41, 43, 45, 47]);
     const fits = at(questions, 23);
     expect(fits.prompt).toBe("Which cells are read to fill [Item 2 w3, Cap 5]?");
@@ -132,11 +139,20 @@ describe("Knapsack questions", () => {
 
   it("asks for the stored value when the item does not fit", () => {
     const questions = questionsFor("knapsack_default");
-    expect(answers(questions, "computed-value")).toEqual([[2, "0"], [4, "0"], [14, "0"], [16, "0"], [18, "3"],
-      [26, "0"], [28, "0"], [30, "3"], [32, "4"], [38, "0"], [40, "0"], [42, "3"], [44, "4"], [46, "5"]]);
+    expect(answers(questions, "computed-value")).toEqual([[4, "0"], [16, "0"], [18, "3"],
+      [28, "0"], [30, "3"], [32, "4"], [40, "0"], [42, "3"], [44, "4"], [46, "5"]]);
     const question = at(questions, 32);
     expect(question.prompt).toBe("Item 3 weighs 4 and is worth 5. What best value is stored in the active cell [Item 3 w4, Cap 3]?");
     expect(question.choices).toEqual(["3", "4", "5", "9"]);
+  });
+
+  it("asks nothing at capacity 0, where nothing fits and every cell stores 0", () => {
+    for (const name of ["knapsack_default", "knapsack_tie"]) {
+      const sample = run(name);
+      const atCapacityZero = generateQuestions(sample.algorithm, sample.steps, sample.context)
+        .filter((item) => (sample.steps[item.stepIndex] as DynamicProgrammingStep).active_cell?.[1] === 0);
+      expect(atCapacityZero, name).toEqual([]);
+    }
   });
 
   it("asks for the value, not the choice, when taking and skipping tie", () => {

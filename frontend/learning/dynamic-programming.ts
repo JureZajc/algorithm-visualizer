@@ -192,7 +192,8 @@ export function knapsackQuestion(steps: readonly LearningStep[], index: number, 
   const [item, capacity] = step.active_cell;
   const weight = input.weights[item - 1];
   const worth = input.values[item - 1];
-  if (!labels || weight === undefined || worth === undefined) return null;
+  // Weights are positive, so nothing fits at capacity 0 and every such cell stores 0.
+  if (!labels || weight === undefined || worth === undefined || capacity < 1) return null;
   const above: TablePosition = [item - 1, capacity];
   const rest: TablePosition = [item - 1, capacity - weight];
   const fits = weight <= capacity;
