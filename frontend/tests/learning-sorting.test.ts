@@ -129,14 +129,16 @@ describe("sorting Learning questions", () => {
       expect(ofKind(questionsFor("quick_sort_sorted"), "partition-swap")).toEqual([]);
     });
 
-    it("skips values equal to the pivot, which join the left part by a hidden rule", () => {
-      // Pivot 3 has equal values in its first two ranges, so only the pivots 1 and 5 are asked where they end up.
-      // The 3s compared at steps 1, 5 and 11 are not asked about, but 1 and 4 compared with pivot 3 are.
-      expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind])).toEqual([
-        [4, "partition-swap"], [8, "partition-swap"], [16, "pivot-position"], [20, "pivot-position"]]);
-      expect(at("quick_sort_duplicates", 4)?.choices).toEqual(["Swap 1 with 5 at index 1", "Leave 1 at index 2"]);
-      expect(at("quick_sort_duplicates", 8)?.choices[1]).toBe("Leave 4 at index 4");
-      expect(at("quick_sort_duplicates", 8)?.correctChoice).toBe(1);
+    it("asks about values equal to the pivot, and states that they go left", () => {
+      expect(questionsFor("quick_sort_duplicates").map((item) => [item.stepIndex, item.kind, item.choices[item.correctChoice]])).toEqual([
+        [4, "partition-swap", "Swap 1 with 5 at index 1"], [6, "partition-swap", "Swap 3 with 5 at index 2"],
+        [8, "pivot-position", "Index 3"], [13, "pivot-position", "Index 2"], [16, "pivot-position", "Index 0"], [20, "pivot-position", "Index 5"]]);
+      // The rule decides the answer only where a value equals the pivot, so only those prompts state it.
+      const rule = "Values equal to the pivot go to its left, like smaller ones.";
+      expect(questionsFor("quick_sort_duplicates").filter((item) => item.prompt.includes(rule)).map((item) => item.stepIndex)).toEqual([6, 8, 13]);
+      expect(at("quick_sort_duplicates", 6)?.explanation).toContain("3 is equal to the pivot, so it belongs in the left part.");
+      expect(at("quick_sort_duplicates", 8)?.explanation).toBe(
+        "3 values in the range are no larger than 3 and fill indices 0 to 2, so the pivot moves to index 3, between them and the larger values.");
     });
   });
 

@@ -112,7 +112,7 @@ ALGORITHM_PSEUDOCODE = {
     "quick_sort": [
         "choose the final value as the pivot",
         "compare each value with the pivot",
-        "swap smaller values into the left partition",
+        "swap values no larger than the pivot into the left partition",
         "move the pivot between the partitions",
         "recursively sort both partitions",
         "return the sorted array",

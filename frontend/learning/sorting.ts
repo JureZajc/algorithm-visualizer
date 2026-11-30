@@ -116,6 +116,7 @@ function mergeSplitQuestion(index: number, previous: ArrayStep, step: ArrayStep)
 // Quick Sort partitions with the last value of a range as its pivot. Values no larger
 // than the pivot are swapped to the front of the range, in order, and the pivot then
 // moves to the first index after them.
+const EQUAL_RULE = " Values equal to the pivot go to its left, like smaller ones.";
 function quickSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
   const step = arrayStep(steps, index);
   const previous = arrayStep(steps, index - 1);
@@ -148,23 +149,25 @@ function pivotPositionQuestion(steps: readonly LearningStep[], index: number, pr
   const values = previous.array;
   const pivot = values[high];
   const others = values.slice(low, high);
-  // Values equal to the pivot join the left part, a rule the learner cannot see.
-  if (pivot === undefined || others.includes(pivot)) return null;
-  const smaller = others.filter((value) => value < pivot).length;
-  if (low + smaller !== target || (target !== high && step.array[target] !== pivot)) return null;
+  if (pivot === undefined) return null;
+  const left = others.filter((value) => value <= pivot).length;
+  if (low + left !== target || (target !== high && step.array[target] !== pivot)) return null;
   const candidates = [target, target - 1, target + 1, high, low, target - 2, target + 2].filter((i) => i >= low && i <= high);
   const choices = [...new Set(candidates)].slice(0, 4).sort((a, b) => a - b);
   const single = high - low === 1;
+  // A value equal to the pivot also joins the left part, so the prompt says so when the range holds one.
+  const ties = others.includes(pivot);
+  const belongs = ties ? "no larger than" : "smaller than";
   let explanation: string;
-  if (smaller === 0) {
+  if (left === 0) {
     explanation = `${single ? `${values[low]} at index ${low} is larger than ${pivot}` : `No value in ${span(low, high - 1)} is smaller than ${pivot}`}, so the pivot moves to the front of the range, index ${low}.`;
   } else if (target === high) {
-    explanation = `${single ? `${values[low]} at index ${low} is` : `Every value in ${span(low, high - 1)} is`} smaller than ${pivot}, so the pivot stays at index ${high}.`;
+    explanation = `${single ? `${values[low]} at index ${low} is` : `Every value in ${span(low, high - 1)} is`} ${belongs} ${pivot}, so the pivot stays at index ${high}.`;
   } else {
-    explanation = `${smaller === 1 ? "1 value in the range is" : `${smaller} values in the range are`} smaller than ${pivot} and ${smaller === 1 ? "fills" : "fill"} ${span(low, target - 1)}, so the pivot moves to index ${target}, between the smaller and the larger values.`;
+    explanation = `${left === 1 ? "1 value in the range is" : `${left} values in the range are`} ${belongs} ${pivot} and ${left === 1 ? "fills" : "fill"} ${span(low, target - 1)}, so the pivot moves to index ${target}, between ${left === 1 ? "it" : "them"} and the larger values.`;
   }
   return question("quick_sort", index, "pivot-position",
-    `Quick Sort is partitioning ${span(low, high)} around pivot ${pivot} at index ${high}, and every other value in the range has been compared with it. At which index does the pivot end up?`,
+    `Quick Sort is partitioning ${span(low, high)} around pivot ${pivot} at index ${high}, and every other value in the range has been compared with it.${ties ? EQUAL_RULE : ""} At which index does the pivot end up?`,
     choices.map((i) => `Index ${i}`), choices.indexOf(target), explanation);
 }
 
@@ -177,23 +180,22 @@ function partitionSwapQuestion(steps: readonly LearningStep[], index: number, pr
   const values = previous.array;
   const pivot = values[high];
   const value = values[current];
-  // A value equal to the pivot joins the left part by a rule the learner cannot see. Equal values
-  // compared earlier don't matter: the choices name the index the left part ends at.
-  if (pivot === undefined || value === undefined || value === pivot) return null;
+  if (pivot === undefined || value === undefined) return null;
   // The left part ends where the first value larger than the pivot sits.
   const boundary = low + values.slice(low, current).filter((other) => other <= pivot).length;
   if (!values.slice(low, boundary).every((other) => other <= pivot) || !values.slice(boundary, current).every((other) => other > pivot)) return null;
   // With no larger value yet, a smaller value stays put too, and the next step would not tell the
   // cases apart. Swapping two equal values would look the same as leaving them.
   if (boundary === current || values[boundary] === value) return null;
-  const swaps = value < pivot;
+  const swaps = value <= pivot;
+  const equal = value === pivot;
   const revealed = swaps ? isStep(step, "swap", boundary, current)
     : isStep(step, "compare", current + 1, high) || (current + 1 === high && isStep(step, "swap", boundary, high));
   if (!revealed) return null;
   return question("quick_sort", index, "partition-swap",
-    `Quick Sort is partitioning ${span(low, high)} around pivot ${pivot} at index ${high}. ${value} at index ${current} was just compared with the pivot. What happens next?`,
+    `Quick Sort is partitioning ${span(low, high)} around pivot ${pivot} at index ${high}. ${value} at index ${current} was just compared with the pivot.${equal ? EQUAL_RULE : ""} What happens next?`,
     [`Swap ${value} with ${values[boundary]} at index ${boundary}`, `Leave ${value} at index ${current}`], swaps ? 0 : 1,
-    swaps ? `${value} is smaller than the pivot, so it belongs in the left part. ${values[boundary]} at index ${boundary} is the first value larger than the pivot, so Quick Sort swaps the two and the left part grows by one.`
+    swaps ? `${value} is ${equal ? "equal to" : "smaller than"} the pivot, so it belongs in the left part. ${values[boundary]} at index ${boundary} is the first value larger than the pivot, so Quick Sort swaps the two and the left part grows by one.`
       : `${value} is larger than the pivot, so it stays in the right part and Quick Sort moves on.`);
 }
 
