@@ -7,6 +7,12 @@ import type { LegendTone } from "@/components/ui-primitives";
 import { useVisualizationDescriptionId } from "@/components/visualization-description";
 import type { GraphEdge, GraphNodePosition, GraphStep, GraphStepType } from "@/types/graph";
 
+/** What the number a step stores per node in `distances` means, such as "d" for "distance". */
+export interface NodeValueLabel {
+  symbol: string;
+  name: string;
+}
+
 interface GraphCanvasProps {
   nodes: GraphNodePosition[];
   edges: GraphEdge[];
@@ -16,6 +22,8 @@ interface GraphCanvasProps {
   showStart: boolean;
   showTarget: boolean;
   step: GraphStep | null;
+  /** Names the number drawn under each node. Without it, no number is drawn. */
+  nodeValue?: NodeValueLabel;
   isPlacementActive?: boolean;
   /** Names the node waiting to be placed in the keyboard placement label. */
   pendingNodeId?: string | null;
@@ -131,6 +139,7 @@ export function GraphCanvas({
   showStart,
   showTarget,
   step,
+  nodeValue,
   isPlacementActive = false,
   pendingNodeId = null,
   onCanvasClick,
@@ -281,6 +290,7 @@ export function GraphCanvas({
             const isActive = step !== null && (step.current === node.id || step.neighbor === node.id);
             const tone = nodeTone(step, node.id, states);
             const classes = NODE_CLASSES[tone ?? "default"];
+            const value = nodeValue ? step?.distances?.[node.id] : undefined;
 
             return (
               <g key={node.id} className="transition-all duration-200">
@@ -288,8 +298,8 @@ export function GraphCanvas({
                 {showTarget && node.id === target ? <circle cx={node.x} cy={node.y} r="36" strokeWidth="3" className="fill-none stroke-rose-500" data-tone={TARGET_RING_TONE} /> : null}
                 <circle cx={node.x} cy={node.y} r="25" strokeWidth={isActive ? 6 : 2.5} className={`${classes.node} drop-shadow-sm`} data-tone={tone ?? undefined} />
                 <text x={node.x} y={node.y + 5} textAnchor="middle" className={`${classes.text} text-sm font-black`}>{node.id}</text>
-                {step?.distances?.[node.id] !== undefined ? <text x={node.x} y={node.y + 48} textAnchor="middle" className="fill-slate-700 text-[11px] font-bold">g = {step.distances[node.id]}</text> : null}
-                <title>{`Node ${node.id}${showStart && node.id === start ? ", start" : ""}${showTarget && node.id === target ? ", target" : ""}`}</title>
+                {nodeValue && value !== undefined ? <text x={node.x} y={node.y + 48} textAnchor="middle" className="fill-slate-700 text-[11px] font-bold">{nodeValue.symbol} = {value}</text> : null}
+                <title>{`Node ${node.id}${showStart && node.id === start ? ", start" : ""}${showTarget && node.id === target ? ", target" : ""}${nodeValue && value !== undefined ? `, ${nodeValue.name} ${value}` : ""}`}</title>
               </g>
             );
           })}

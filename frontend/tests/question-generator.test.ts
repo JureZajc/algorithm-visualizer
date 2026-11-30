@@ -240,9 +240,9 @@ describe("question generation", () => {
   });
 
   it("handles unsupported, empty, and insufficient-context runs", () => {
-    expect(supportsLearning("quick_sort")).toBe(false);
+    expect(supportsLearning("unknown_algorithm")).toBe(false);
     expect(supportsLearning("toString")).toBe(false);
-    expect(generateQuestions("quick_sort", run("bubble").steps)).toEqual([]);
+    expect(generateQuestions("unknown_algorithm", run("bubble").steps)).toEqual([]);
     expect(generateQuestions("bubble_sort", [])).toEqual([]);
     expect(question("bubble_sort", 1, "test", "Prompt", ["same", "same"], 0, "Explanation")).toBeNull();
   });

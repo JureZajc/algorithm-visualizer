@@ -1,0 +1,10976 @@
+{
+  "merge_sort": {
+    "algorithm": "merge_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2,
+          5
+        ],
+        "array": [
+          5,
+          2,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Split indices 0 through 5 at index 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          5,
+          2,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Split indices 0 through 2 at index 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          0,
+          1
+        ],
+        "array": [
+          5,
+          2,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Split indices 0 through 1 at index 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          5,
+          2,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Compare 5 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          2,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Write 2 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          2,
+          5,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Write 5 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          5,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Indices 0 through 1 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          2,
+          5,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          5,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Compare 5 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          5,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Write 2 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          2,
+          4,
+          4,
+          7,
+          1,
+          3
+        ],
+        "description": "Write 4 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          7,
+          1,
+          3
+        ],
+        "description": "Write 5 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          7,
+          1,
+          3
+        ],
+        "description": "Indices 0 through 2 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          7,
+          1,
+          3
+        ],
+        "description": "Split indices 3 through 5 at index 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          3,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          7,
+          1,
+          3
+        ],
+        "description": "Split indices 3 through 4 at index 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          7,
+          1,
+          3
+        ],
+        "description": "Compare 7 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          1,
+          3
+        ],
+        "description": "Write 1 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          7,
+          3
+        ],
+        "description": "Write 7 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          7,
+          3
+        ],
+        "description": "Indices 3 through 4 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          7,
+          3
+        ],
+        "description": "Compare 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          7,
+          3
+        ],
+        "description": "Compare 7 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          7,
+          3
+        ],
+        "description": "Write 1 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          3
+        ],
+        "description": "Write 3 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Write 7 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Indices 3 through 5 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Compare 4 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Compare 4 and 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Compare 5 and 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          4,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          5,
+          1,
+          3,
+          7
+        ],
+        "description": "Write 2 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          7
+        ],
+        "description": "Write 3 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          7
+        ],
+        "description": "Write 4 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "description": "Write 5 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "description": "Write 7 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "description": "Indices 0 through 5 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "description": "Merge sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "merge_sort_duplicates": {
+    "algorithm": "merge_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Split indices 0 through 5 at index 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Split indices 0 through 2 at index 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Split indices 0 through 1 at index 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 3 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          1,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Write 3 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Indices 0 through 1 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 3 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Write 3 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Write 3 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Indices 0 through 2 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Split indices 3 through 5 at index 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          3,
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Split indices 3 through 4 at index 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          1,
+          2
+        ],
+        "description": "Write 1 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 2 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Indices 3 through 4 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 2 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 1 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 2 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 2 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Indices 3 through 5 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 3 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 3 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 3 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          1,
+          3,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 1 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "description": "Write 2 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "description": "Write 2 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2
+        ],
+        "description": "Write 3 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "description": "Write 3 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "description": "Indices 0 through 5 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "description": "Merge sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "merge_sort_sorted": {
+    "algorithm": "merge_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Split indices 0 through 4 at index 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Split indices 0 through 2 at index 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Split indices 0 through 1 at index 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 2 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Indices 0 through 1 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 2 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 3 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Indices 0 through 2 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Split indices 3 through 4 at index 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 4 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 5 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Indices 3 through 4 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 1 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 1 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 2 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 3 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 4 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Write 5 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "merge",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Indices 0 through 4 are now merged.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Merge sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "merge_sort_single": {
+    "algorithm": "merge_sort",
+    "steps": [
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          7
+        ],
+        "description": "Merge sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_default": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Partition indices 0 through 11 around pivot 58.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 42 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 17 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 83 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 29 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 64 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          83,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 8 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          64,
+          83,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 3 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          64,
+          83,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 51 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          83,
+          64,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 4 and 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          83,
+          64,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 36 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          7
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Swap indices 5 and 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 75 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          64,
+          83,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare 23 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          6,
+          9
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          83,
+          75,
+          64,
+          92,
+          58
+        ],
+        "description": "Swap indices 6 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          83,
+          75,
+          64,
+          92,
+          58
+        ],
+        "description": "Compare 92 with pivot 58.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          7,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 58 to index 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          7
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 58 is fixed at index 7.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 0 through 6 around pivot 23.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 42 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 17 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 29 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          17,
+          42,
+          29,
+          8,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 8 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          29,
+          42,
+          51,
+          36,
+          23,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 23.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 23 to index 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 23 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 0 through 1 around pivot 8.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 17 with pivot 8.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 8 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 8 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 3 through 6 around pivot 29.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 42 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          42,
+          51,
+          36,
+          29,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 29.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 29 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 29 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 4 through 6 around pivot 42.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 51 with pivot 42.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          51,
+          36,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 36 with pivot 42.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 4 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Move pivot 42 to index 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Pivot 42 is fixed at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Partition indices 8 through 11 around pivot 83.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 75 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 64 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare 92 with pivot 83.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Move pivot 83 to index 10.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Pivot 83 is fixed at index 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Partition indices 8 through 9 around pivot 64.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          83,
+          92
+        ],
+        "description": "Compare 75 with pivot 64.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Move pivot 64 to index 8.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Pivot 64 is fixed at index 8.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_duplicates": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Partition indices 0 through 5 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 5 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          1,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          5,
+          3,
+          4,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          5,
+          3,
+          4,
+          3
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          5,
+          4,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          5,
+          4,
+          3
+        ],
+        "description": "Compare 4 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Move pivot 3 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 3 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 0 through 2 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 3 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 0 through 1 around pivot 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Move pivot 1 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 1 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Partition indices 4 through 5 around pivot 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 4 with pivot 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          5
+        ],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Pivot 5 is fixed at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          3,
+          3,
+          3,
+          4,
+          5
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_sorted": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 3 around pivot 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 2 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 3 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 4 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 2 around pivot 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 2 with pivot 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 3 is fixed at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Partition indices 0 through 1 around pivot 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 with pivot 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 2 is fixed at index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "quick_sort_reversed": {
+    "algorithm": "quick_sort",
+    "steps": [
+      {
+        "type": "partition",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Partition indices 0 through 3 around pivot 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 4 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 3 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare 2 with pivot 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Move pivot 1 to index 0.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Pivot 1 is fixed at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Partition indices 1 through 3 around pivot 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 3 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 2 with pivot 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "partition",
+        "indices": [
+          3
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Pivot 4 is fixed at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Partition indices 1 through 2 around pivot 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "description": "Compare 3 with pivot 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Move pivot 2 to index 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "partition",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pivot 2 is fixed at index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Quick sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "heap_sort": {
+    "algorithm": "heap_sort",
+    "steps": [
+      {
+        "type": "heapify",
+        "indices": [
+          2
+        ],
+        "array": [
+          4,
+          10,
+          3,
+          5,
+          1,
+          8
+        ],
+        "description": "Restore the heap below index 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          4,
+          10,
+          3,
+          5,
+          1,
+          8
+        ],
+        "description": "Compare heap values at indices 2 and 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Swap indices 2 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          5
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Restore the heap below index 5.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 1 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 1 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          4,
+          10,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          10,
+          4,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          10,
+          4,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          10,
+          4,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 1 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          10,
+          4,
+          8,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare heap values at indices 3 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          10,
+          5,
+          8,
+          4,
+          1,
+          3
+        ],
+        "description": "Swap indices 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          3
+        ],
+        "array": [
+          10,
+          5,
+          8,
+          4,
+          1,
+          3
+        ],
+        "description": "Restore the heap below index 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          5
+        ],
+        "array": [
+          3,
+          5,
+          8,
+          4,
+          1,
+          10
+        ],
+        "description": "Move the largest remaining value to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          3,
+          5,
+          8,
+          4,
+          1,
+          10
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          5,
+          8,
+          4,
+          1,
+          10
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          3,
+          5,
+          8,
+          4,
+          1,
+          10
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          8,
+          5,
+          3,
+          4,
+          1,
+          10
+        ],
+        "description": "Swap indices 0 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          2
+        ],
+        "array": [
+          8,
+          5,
+          3,
+          4,
+          1,
+          10
+        ],
+        "description": "Restore the heap below index 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          4
+        ],
+        "array": [
+          1,
+          5,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Move the largest remaining value to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          5,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          5,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          5,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          5,
+          1,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          5,
+          1,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          5,
+          1,
+          3,
+          4,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 1 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          5,
+          4,
+          3,
+          1,
+          8,
+          10
+        ],
+        "description": "Swap indices 1 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          3
+        ],
+        "array": [
+          5,
+          4,
+          3,
+          1,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          4,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Move the largest remaining value to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          4,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          4,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          4,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          4,
+          1,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          4,
+          1,
+          3,
+          5,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          3,
+          1,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Move the largest remaining value to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          3,
+          1,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          3,
+          1,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          3,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Move the largest remaining value to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          3,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          3,
+          4,
+          5,
+          8,
+          10
+        ],
+        "description": "Heap sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "heap_sort_duplicates": {
+    "algorithm": "heap_sort",
+    "steps": [
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 1 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 1 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          5,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          5,
+          2,
+          5,
+          1,
+          2
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          5,
+          2,
+          5,
+          1,
+          2
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          5,
+          2,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 1 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          5,
+          2,
+          5,
+          1,
+          2
+        ],
+        "description": "Compare heap values at indices 1 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          4
+        ],
+        "array": [
+          2,
+          2,
+          5,
+          1,
+          5
+        ],
+        "description": "Move the largest remaining value to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          2,
+          5,
+          1,
+          5
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          2,
+          5,
+          1,
+          5
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          2,
+          2,
+          5,
+          1,
+          5
+        ],
+        "description": "Compare heap values at indices 0 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          5,
+          2,
+          2,
+          1,
+          5
+        ],
+        "description": "Swap indices 0 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          2
+        ],
+        "array": [
+          5,
+          2,
+          2,
+          1,
+          5
+        ],
+        "description": "Restore the heap below index 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Move the largest remaining value to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Compare heap values at indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          1
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        "description": "Restore the heap below index 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        "description": "Move the largest remaining value to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          5,
+          5
+        ],
+        "description": "Compare heap values at indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Move the largest remaining value to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "heapify",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Restore the heap below index 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          2,
+          5,
+          5
+        ],
+        "description": "Heap sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "heap_sort_single": {
+    "algorithm": "heap_sort",
+    "steps": [
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          7
+        ],
+        "description": "Heap sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "shell_sort_default": {
+    "algorithm": "shell_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          7
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          8
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          8
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          83,
+          23,
+          92,
+          58
+        ],
+        "description": "Shift 83 to index 8.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          29,
+          64,
+          8,
+          51,
+          36,
+          83,
+          23,
+          92,
+          58
+        ],
+        "description": "Insert 75 at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          9
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          29,
+          64,
+          8,
+          51,
+          36,
+          83,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          9
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          29,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Shift 29 to index 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          23,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Insert 23 at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          10
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          23,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          11
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          23,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 6 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          23,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          42,
+          17,
+          75,
+          42,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Shift 42 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          23,
+          17,
+          75,
+          42,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Insert 23 at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          23,
+          17,
+          75,
+          42,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          23,
+          17,
+          75,
+          42,
+          64,
+          8,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          23,
+          17,
+          75,
+          42,
+          64,
+          75,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Shift 75 to index 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          64,
+          75,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Insert 8 at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          64,
+          75,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          7
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          64,
+          75,
+          51,
+          36,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          7
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          64,
+          75,
+          51,
+          64,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Shift 64 to index 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          64,
+          75,
+          51,
+          64,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          51,
+          64,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Insert 36 at index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          8
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          51,
+          64,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          9
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          51,
+          64,
+          83,
+          29,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          9
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          51,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Shift 51 to index 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          51,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          6
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Shift 42 to index 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          42,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Insert 29 at index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          10
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          58
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          11
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 83 to index 11.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          8
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          83,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          8
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 75 to index 8.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          75,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Insert 58 at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          23,
+          17,
+          8,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          23,
+          23,
+          8,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 23 to index 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          17,
+          23,
+          8,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Insert 17 at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          17,
+          23,
+          8,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          17,
+          23,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 23 to index 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          23,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          17,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 17 to index 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Insert 8 at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          42,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Shift 58 to index 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          58,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Insert 42 at index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          51,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          75,
+          92,
+          83
+        ],
+        "description": "Shift 75 to index 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          75,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Shift 64 to index 8.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          64,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Shift 58 to index 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          58,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Insert 51 at index 6.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          92
+        ],
+        "description": "Shift 92 to index 11.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          92
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Insert 83 at index 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Shell sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "shell_sort_duplicates": {
+    "algorithm": "shell_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          2,
+          3,
+          1
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          3,
+          1,
+          3,
+          3,
+          3,
+          1
+        ],
+        "description": "Shift 3 to index 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          3,
+          1
+        ],
+        "description": "Insert 2 at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          3,
+          1
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          3,
+          1
+        ],
+        "description": "Compare values 3 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          3,
+          3
+        ],
+        "description": "Shift 3 to index 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Insert 1 at index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          2,
+          2,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Shift 2 to index 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Insert 1 at index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Shift 2 to index 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Insert 1 at index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "description": "Shell sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "shell_sort_sorted": {
+    "algorithm": "shell_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 2 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 2 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 2 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values 1 positions apart.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Shell sort is complete.",
+        "pseudocode_line": 6
+      }
+    ],
+    "context": {}
+  },
+  "cocktail_shaker_sort": {
+    "algorithm": "cocktail_shaker_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          5,
+          1,
+          4,
+          2,
+          8,
+          0,
+          3
+        ],
+        "description": "Compare 5 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          5,
+          4,
+          2,
+          8,
+          0,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          5,
+          4,
+          2,
+          8,
+          0,
+          3
+        ],
+        "description": "Compare 5 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          4,
+          5,
+          2,
+          8,
+          0,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          4,
+          5,
+          2,
+          8,
+          0,
+          3
+        ],
+        "description": "Compare 5 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          8,
+          0,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          8,
+          0,
+          3
+        ],
+        "description": "Compare 5 and 8.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          8,
+          0,
+          3
+        ],
+        "description": "Compare 8 and 0.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          8,
+          3
+        ],
+        "description": "Swap indices 4 and 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          8,
+          3
+        ],
+        "description": "Compare 8 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          3,
+          8
+        ],
+        "description": "Swap indices 5 and 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          3,
+          8
+        ],
+        "description": "Compare 0 and 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          3,
+          8
+        ],
+        "description": "Compare 5 and 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          0,
+          5,
+          3,
+          8
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          4,
+          2,
+          0,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 2 and 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          4,
+          0,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          4,
+          0,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 4 and 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          0,
+          4,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          0,
+          4,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 1 and 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          0,
+          1,
+          4,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          0,
+          1,
+          4,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 1 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          0,
+          1,
+          4,
+          2,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 4 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          3,
+          8
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          3,
+          8
+        ],
+        "description": "Compare 5 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          4,
+          3,
+          5,
+          8
+        ],
+        "description": "Swap indices 4 and 5.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          4,
+          3,
+          5,
+          8
+        ],
+        "description": "Compare 4 and 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Compare 3 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "description": "Cocktail shaker sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {}
+  },
+  "cocktail_shaker_sort_sorted": {
+    "algorithm": "cocktail_shaker_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare 3 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Cocktail shaker sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {}
+  },
+  "cocktail_shaker_sort_pair": {
+    "algorithm": "cocktail_shaker_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2
+        ],
+        "description": "Cocktail shaker sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {}
+  },
+  "cocktail_shaker_sort_duplicates": {
+    "algorithm": "cocktail_shaker_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          3,
+          1,
+          3,
+          1
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          3,
+          1,
+          3,
+          1
+        ],
+        "description": "Compare 3 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          1
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          1
+        ],
+        "description": "Compare 3 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          3,
+          1
+        ],
+        "description": "Compare 3 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          1,
+          3
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          1,
+          3
+        ],
+        "description": "Compare 3 and 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          1,
+          1,
+          3,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          1,
+          3,
+          3
+        ],
+        "description": "Compare 1 and 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          1,
+          3,
+          3
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          3,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          3,
+          3
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        "description": "Cocktail shaker sort is complete.",
+        "pseudocode_line": 7
+      }
+    ],
+    "context": {}
+  },
+  "gnome_sort": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          4,
+          2,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 4 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "description": "Compare 5 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        "description": "Compare 4 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          4,
+          5,
+          3
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 2 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "description": "Compare 5 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        "description": "Compare 4 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 3 and 4.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare 4 and 5.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "gnome_sort_duplicates": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "description": "Swap indices 2 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "description": "Compare 2 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Swap indices 1 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 1.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Compare 2 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "gnome_sort_sorted": {
+    "algorithm": "gnome_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Compare 1 and 2.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Compare 2 and 3.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "description": "Gnome sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "comb_sort_default": {
+    "algorithm": "comb_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          9
+        ],
+        "array": [
+          42,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Compare values with a gap of 9.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          9
+        ],
+        "array": [
+          23,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          58
+        ],
+        "description": "Swap indices 0 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          10
+        ],
+        "array": [
+          23,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          58
+        ],
+        "description": "Compare values with a gap of 9.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          11
+        ],
+        "array": [
+          23,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          58
+        ],
+        "description": "Compare values with a gap of 9.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          11
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Swap indices 2 and 11.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          6
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          7
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          8
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          9
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          10
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          11
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 6.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          4
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          23,
+          17,
+          58,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          5
+        ],
+        "array": [
+          23,
+          8,
+          58,
+          29,
+          64,
+          17,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Swap indices 1 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          23,
+          8,
+          58,
+          29,
+          64,
+          17,
+          51,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          6
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Swap indices 2 and 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          7
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          8
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          9
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          10
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          11
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 4.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          23,
+          8,
+          51,
+          29,
+          64,
+          17,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          2,
+          5
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          64,
+          51,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Swap indices 2 and 5.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          6
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          64,
+          51,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          7
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          64,
+          51,
+          58,
+          36,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          4,
+          7
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          58,
+          64,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Swap indices 4 and 7.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          8
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          58,
+          64,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          9
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          58,
+          64,
+          75,
+          42,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          6,
+          9
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Swap indices 6 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          10
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          11
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          23,
+          8,
+          17,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Swap indices 0 and 2.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          4
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          5
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          6
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          7
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          8
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          9
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          64,
+          75,
+          58,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          7,
+          9
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 7 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          10
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          11
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          17,
+          8,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          51,
+          42,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Swap indices 5 and 6.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          64,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Swap indices 8 and 9.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          83
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Swap indices 10 and 11.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          4,
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          5,
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          6,
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          7,
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          8,
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          9,
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          10,
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Comb sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "comb_sort_reversed": {
+    "algorithm": "comb_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "description": "Swap indices 0 and 3.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          1,
+          4
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "description": "Swap indices 1 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          4
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "description": "Swap indices 0 and 1.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "swap",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Swap indices 3 and 4.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          3,
+          4
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "description": "Comb sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "comb_sort_sorted": {
+    "algorithm": "comb_sort",
+    "steps": [
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 3.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 2.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          0,
+          1
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          1,
+          2
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "indices": [
+          2,
+          3
+        ],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Compare values with a gap of 1.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Comb sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "counting_sort_default": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          8,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 8 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          8,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 17 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 23 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 29 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 36 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 42 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 51 to index 6.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 58 to index 7.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 64 to index 8.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          58
+        ],
+        "description": "Write counted value 75 to index 9.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          58
+        ],
+        "description": "Write counted value 83 to index 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Write counted value 92 to index 11.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "counting_sort_duplicates": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          -2,
+          1,
+          3,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value -2 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          -2,
+          1,
+          3,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value 1 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value 1 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          1,
+          3
+        ],
+        "description": "Write counted value 3 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Write counted value 3 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Write counted value 3 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "counting_sort_single": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          5
+        ],
+        "description": "Write counted value 5 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          5
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  }
+}

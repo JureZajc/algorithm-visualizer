@@ -17,6 +17,13 @@ const hashRuns: Record<string, string> = {
   hash_search_linear_probing: "hash_probing_absent",
 };
 
+// Every algorithm in the catalog may support Learning mode, so Quick Sort is
+// marked unsupported here to keep the disabled state covered.
+vi.mock("@/learning/question-generator", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/learning/question-generator")>();
+  return { ...actual, supportsLearning: (algorithm: string) => algorithm !== "quick_sort" && actual.supportsLearning(algorithm) };
+});
+
 vi.mock("@/lib/api", () => ({
   fetchSortingSteps: vi.fn(async (_numbers: number[], algorithm: string) => ({ steps: run(sortingRuns[algorithm] ?? "bubble").steps })),
   fetchSearchingSteps: vi.fn(async (_numbers: number[], algorithm: string) => ({ steps: run(algorithm === "linear_search" ? "linear_found" : "binary_right").steps })),

@@ -266,7 +266,7 @@ export function DynamicProgrammingVisualizer({ initialQuery, onQueryChange, ...p
       onStart: playback.reset,
       // Built inside the request, as before, so an input it rejects shows as the run's error.
       request: (signal) => fetchDynamicProgrammingSteps(createRequest(algorithm, form), signal),
-      onSuccess: (response) => playback.load(response.steps),
+      onSuccess: (response) => playback.load(response.steps, true, { dynamicProgrammingInput: response.input }),
       errorMessage: "Could not load dynamic programming steps.",
     });
   }

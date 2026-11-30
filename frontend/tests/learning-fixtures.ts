@@ -1,3 +1,8 @@
+import backtracking from "./fixtures/learning-runs-backtracking.json";
+import dynamicProgramming from "./fixtures/learning-runs-dynamic-programming.json";
+import graph from "./fixtures/learning-runs-graph.json";
+import sorting from "./fixtures/learning-runs-sorting.json";
+import trees from "./fixtures/learning-runs-trees.json";
 import fixtures from "./fixtures/learning-runs.json";
 import type { LearningRunContext, LearningStep } from "@/learning/types";
 
@@ -9,7 +14,8 @@ export interface LearningRun {
   context: LearningRunContext;
 }
 
-export const runs = fixtures as unknown as Record<string, LearningRun>;
+// Each category keeps its runs in its own file. Run names are unique across files.
+export const runs = { ...fixtures, ...sorting, ...trees, ...graph, ...dynamicProgramming, ...backtracking } as unknown as Record<string, LearningRun>;
 export function run(name: string): LearningRun {
   return structuredClone(runs[name]);
 }

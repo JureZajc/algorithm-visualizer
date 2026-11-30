@@ -199,7 +199,7 @@ describe("learning playback", () => {
     act(() => vi.advanceTimersByTime(100));
     expect(ordinary.result.current.currentStepIndex).toBe(1);
     expect(ordinary.result.current.isPlaying).toBe(true);
-    const unsupported = renderHook(() => useLearningPlayback<LearningStep>(100, "quick_sort"));
+    const unsupported = renderHook(() => useLearningPlayback<LearningStep>(100, "unknown_algorithm"));
     act(() => { unsupported.result.current.learning.setEnabled(true); unsupported.result.current.load(sample.steps); });
     act(() => vi.advanceTimersByTime(100));
     expect(unsupported.result.current.currentStepIndex).toBe(1);

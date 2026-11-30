@@ -252,7 +252,7 @@ Each algorithm has its own request schema, selected by `algorithm`. An omitted f
 }
 ```
 
-Maze requests can use deterministic presets or a custom `grid` of `rows` rows and `cols` cells, with `[row, column]` coordinates for `start` and `end`. The response's `input` lists `end` under `target`. Sudoku requests accept a 9 × 9 board; puzzles whose brute-force search exceeds 10,000 steps are rejected with HTTP 422. Permutation and subset values are trimmed and limited to 12 characters each.
+Maze requests can use deterministic presets or a custom `grid` of `rows` rows and `cols` cells, with `[row, column]` coordinates for `start` and `end`. Every preset is solvable at every size. `classic` and `rooms` lead the solver into dead ends that it backtracks out of, except on grids too small for their walls, and `open` has no walls. The response's `input` lists `end` under `target`. Sudoku requests accept a 9 × 9 board; puzzles whose brute-force search exceeds 10,000 steps are rejected with HTTP 422. Permutation and subset values are trimmed and limited to 12 characters each.
 
 The response schema also depends on `algorithm`: each one states the shape of its steps' `result`.
 
