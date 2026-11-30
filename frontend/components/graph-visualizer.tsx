@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { GraphCanvas } from "@/components/graph-canvas";
+import { GraphCanvas, type NodeValueLabel } from "@/components/graph-canvas";
 import { GraphEditor, nodeOptions } from "@/components/graph-editor";
 import { LearningPanel } from "@/components/learning-panel";
 import { StepControls } from "@/components/step-controls";
@@ -51,6 +51,13 @@ export const LEGENDS: Record<GraphAlgorithm, LegendItem[]> = {
   topological_sort: [CURRENT, FRONTIER, { label: "Ordered", tone: "teal" }, { label: "Cycle", tone: "rose-soft" }],
   kruskal: [CURRENT, SPANNING_TREE, CANDIDATE, REJECTED],
   prim: [CURRENT, VISITED, SPANNING_TREE, CANDIDATE, REJECTED, START],
+};
+
+// The number each step stores per node, drawn under the node. Only these algorithms store one.
+export const NODE_VALUE_LABELS: Partial<Record<GraphAlgorithm, NodeValueLabel>> = {
+  dijkstra: { symbol: "d", name: "distance" },
+  a_star: { symbol: "g", name: "g-score" },
+  topological_sort: { symbol: "in", name: "in-degree" },
 };
 
 function formatEdges(edges: GraphEdge[]) {
@@ -390,6 +397,7 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
             showStart={needsStart}
             showTarget={needsTarget}
             step={currentStep}
+            nodeValue={NODE_VALUE_LABELS[algorithm]}
             isPlacementActive={isCustom && pendingNodeId !== null && !editingDisabled}
             onCanvasClick={isCustom ? placeNode : undefined}
           />

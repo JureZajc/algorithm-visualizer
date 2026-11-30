@@ -2,16 +2,17 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BacktrackingGrid, gridTrackStyle } from "@/components/backtracking-grid";
 import { GraphCanvas, nextFreeNodePosition } from "@/components/graph-canvas";
-import { GraphVisualizer } from "@/components/graph-visualizer";
+import { GraphVisualizer, NODE_VALUE_LABELS } from "@/components/graph-visualizer";
 import { HashTableView } from "@/components/hash-table-view";
 import { OverflowFrame } from "@/components/overflow-frame";
 import { SudokuGrid } from "@/components/sudoku-grid";
 import { TreeCanvas } from "@/components/tree-canvas";
 import { VisualizationPanel } from "@/components/visualizer-panel";
 import type { BacktrackingCell, SudokuBoard } from "@/types/backtracking";
-import type { GraphStep } from "@/types/graph";
+import type { GraphAlgorithm, GraphStep } from "@/types/graph";
 import type { HashTableSnapshot } from "@/types/hash-tables";
 import type { TreeNode, TreeStep } from "@/types/trees";
+import { runs } from "./learning-fixtures";
 
 vi.mock("@/lib/api", () => ({ fetchGraphSteps: vi.fn() }));
 
@@ -394,6 +395,41 @@ describe("current action halo", () => {
     // The halo is the current action, so it stays amber; the fills show imbalance and rotation.
     expect(drawn.map((halo) => halo.getAttribute("class"))).toEqual(Array(3).fill("pointer-events-none fill-amber-200"));
     expect(drawn[2].compareDocumentPosition(container.querySelector("line")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("graph node values", () => {
+  const props = {
+    nodes: [{ id: "A", x: 100, y: 100 }, { id: "B", x: 250, y: 100 }],
+    edges: [{ source: "A", target: "B", weight: 3 }],
+    start: "A",
+    target: "B",
+    directed: false,
+    showStart: true,
+    showTarget: false,
+  };
+  const step = { type: "relax", current: "A", neighbor: "B", visited: ["A"], frontier: ["B"], distances: { A: 0, B: 3 } } as unknown as GraphStep;
+
+  it("draws each node's number with the symbol the algorithm gives it, and names it in the node's title", () => {
+    const { container } = render(<GraphCanvas {...props} step={step} nodeValue={{ symbol: "d", name: "distance" }} />);
+    expect(Array.from(container.querySelectorAll("text")).map((text) => text.textContent)).toEqual(expect.arrayContaining(["d = 0", "d = 3"]));
+    expect(Array.from(container.querySelectorAll("title")).map((title) => title.textContent)).toEqual(
+      expect.arrayContaining(["Node A, start, distance 0", "Node B, distance 3"]));
+  });
+
+  it("draws no number when the algorithm gives it no name", () => {
+    const { container } = render(<GraphCanvas {...props} step={step} />);
+    expect(Array.from(container.querySelectorAll("text")).some((text) => text.textContent?.includes("="))).toBe(false);
+  });
+
+  it("names the number for every algorithm whose steps store one", () => {
+    const graphRuns = Object.values(runs).filter((run) => run.steps.some((item) => "frontier" in item && "current" in item));
+    const storing = new Set(graphRuns
+      .filter((run) => run.steps.some((item) => Object.keys((item as GraphStep).distances ?? {}).length > 0))
+      .map((run) => run.algorithm));
+    expect([...storing].sort()).toEqual(["a_star", "dijkstra", "topological_sort"]);
+    for (const algorithm of storing) expect(NODE_VALUE_LABELS[algorithm as GraphAlgorithm]).toBeDefined();
+    expect(Object.keys(NODE_VALUE_LABELS).sort()).toEqual([...storing].sort());
   });
 });
 
