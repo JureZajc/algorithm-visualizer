@@ -56,6 +56,10 @@ const pinned: Record<string, string> = {
   // Trees
 
   // Graph
+  dijkstra_default: "9 relax-edge, 14 relax-edge, 19 relax-edge",
+  dijkstra_weighted: "7 next-node, 11 relax-edge, 14 next-node, 19 relax-edge, 24 relax-edge",
+  dijkstra_tie: "12 next-node, 16 relax-edge",
+  dijkstra_unreachable: "7 next-node, 11 relax-edge",
 
   // Dynamic programming
 

@@ -1,1 +1,3369 @@
-{}
+{
+  "dijkstra_default": {
+    "algorithm": "dijkstra",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with distance 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with distance 0 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node A.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to B to 1.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with distance 1 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node B.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to C to 2.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with distance 2 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node C.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to D to 3.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove D with distance 3 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node D.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "C",
+        "edge": {
+          "source": "D",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from D to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "D",
+        "neighbor": "E",
+        "edge": {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to E to 4.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove E with distance 4 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node E.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> B -> C -> D -> E.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": "C",
+          "E": "D"
+        },
+        "path": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Dijkstra's algorithm is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "dijkstra_weighted": {
+    "algorithm": "dijkstra",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with distance 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with distance 0 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node A.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to B to 4.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "C",
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to C to 2.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with distance 2 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node C.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to B to 3.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to E.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "C",
+        "neighbor": "E",
+        "edge": {
+          "source": "C",
+          "target": "E",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "B",
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to E to 5.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with distance 3 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node B.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "E"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": null,
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "E",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to D to 8.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove E with distance 5 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "E",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node E.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "C",
+        "edge": {
+          "source": "E",
+          "target": "C",
+          "weight": 3
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "D",
+        "edge": {
+          "source": "E",
+          "target": "D",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 8
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "B",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "E",
+        "neighbor": "D",
+        "edge": {
+          "source": "E",
+          "target": "D",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to D to 7.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from E to F.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "E",
+        "neighbor": "F",
+        "edge": {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "F",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to F to 6.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove F with distance 6 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": "E"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node F.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": "E"
+        },
+        "path": [
+          "A",
+          "C",
+          "E",
+          "F"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> C -> E -> F.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "F",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "C",
+          "B",
+          "E",
+          "F"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 3,
+          "C": 2,
+          "E": 5,
+          "D": 7,
+          "F": 6
+        },
+        "previous": {
+          "A": null,
+          "B": "C",
+          "C": "A",
+          "D": "E",
+          "E": "C",
+          "F": "E"
+        },
+        "path": [
+          "A",
+          "C",
+          "E",
+          "F"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Dijkstra's algorithm is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 5
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 3
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 2
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 4
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "dijkstra_tie": {
+    "algorithm": "dijkstra",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with distance 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with distance 0 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node A.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to B to 2.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to C to 2.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with distance 2 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node B.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "D",
+        "edge": {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C",
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to D to 3.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with distance 2 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node C.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "D",
+        "edge": {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [
+          "D"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to D.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "pop",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove D with distance 3 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node D.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "path_found",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Found shortest path: A -> B -> D.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": "D",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": "B"
+        },
+        "path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Dijkstra's algorithm is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "dijkstra_unreachable": {
+    "algorithm": "dijkstra",
+    "steps": [
+      {
+        "type": "push",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [
+          "A"
+        ],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Add start node A with distance 0.",
+        "pseudocode_line": 1
+      },
+      {
+        "type": "pop",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove A with distance 0 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "A",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node A.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0
+        },
+        "previous": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "B",
+        "edge": {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to B to 2.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "inspect_edge",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 5
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from A to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "A",
+        "neighbor": "C",
+        "edge": {
+          "source": "A",
+          "target": "C",
+          "weight": 5
+        },
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "B",
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to C to 5.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove B with distance 2 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "B",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node B.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "A",
+        "edge": {
+          "source": "B",
+          "target": "A",
+          "weight": 2
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 5
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "A",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from B to C.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "relax",
+        "current": "B",
+        "neighbor": "C",
+        "edge": {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [
+          "C"
+        ],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Update distance to C to 3.",
+        "pseudocode_line": 6
+      },
+      {
+        "type": "pop",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Remove C with distance 3 from the priority queue.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "visit",
+        "current": "C",
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Visit node C.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "A",
+        "edge": {
+          "source": "C",
+          "target": "A",
+          "weight": 5
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to A.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "inspect_edge",
+        "current": "C",
+        "neighbor": "B",
+        "edge": {
+          "source": "C",
+          "target": "B",
+          "weight": 1
+        },
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Inspect edge from C to B.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "not_found",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "No path exists from A to F.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "current": null,
+        "neighbor": null,
+        "edge": null,
+        "visited": [
+          "A",
+          "B",
+          "C"
+        ],
+        "frontier": [],
+        "distances": {
+          "A": 0,
+          "B": 2,
+          "C": 3
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null,
+          "E": null,
+          "F": null
+        },
+        "path": [],
+        "result": [],
+        "frontier_edges": [],
+        "mst_edges": [],
+        "total_weight": null,
+        "description": "Dijkstra's algorithm is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 1
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 3
+        },
+        {
+          "source": "E",
+          "target": "F",
+          "weight": 2
+        },
+        {
+          "source": "D",
+          "target": "F",
+          "weight": 6
+        }
+      ]
+    }
+  }
+}

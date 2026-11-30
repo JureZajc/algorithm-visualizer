@@ -1,3 +1,4 @@
+import type { GraphStep } from "@/types/graph";
 import { question, type LearningQuestion, type LearningRunContext, type LearningStep, type LearningStrategy } from "./types";
 
 export function bfsQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
@@ -47,4 +48,103 @@ export function dfsQuestion(steps: readonly LearningStep[], index: number, conte
     `DFS uses a last-in, first-out stack. ${answer} was pushed most recently, so it is on top.`);
 }
 
-export const graphStrategies: Record<string, LearningStrategy> = {};
+// Values closer than this look equal on screen, so they count as a tie.
+const EPSILON = 1e-9;
+
+function graphPair(steps: readonly LearningStep[], index: number): [GraphStep, GraphStep] | null {
+  const previous = steps[index - 1];
+  const step = steps[index];
+  return previous && step && "frontier" in previous && "frontier" in step ? [previous, step] : null;
+}
+
+// The run's node order, which node choices follow.
+function nodeOrder(context: LearningRunContext, step: GraphStep): string[] {
+  return [...new Set(context.nodes ?? Object.keys(step.distances ?? {}))];
+}
+
+function byNodeOrder(order: readonly string[]) {
+  return (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
+}
+
+function listText(items: readonly string[]) {
+  return items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
+}
+
+type ShortestPathAlgorithm = "dijkstra";
+
+const SHORTEST_PATH_TERMS: Record<ShortestPathAlgorithm, { name: string; cost: string }> = {
+  dijkstra: { name: "Dijkstra", cost: "distance" },
+};
+
+function shortestPathQuestion(algorithm: ShortestPathAlgorithm, steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const pair = graphPair(steps, index);
+  if (!pair) return null;
+  const [previous, step] = pair;
+  if (previous.type === "inspect_edge") return relaxQuestion(algorithm, previous, step, index);
+  return step.type === "pop" ? priorityQuestion(algorithm, previous, step, index, context) : null;
+}
+
+// The canvas draws every reached node's cost under it. The prompt names the edge weight, since a
+// second edge between the same two nodes would draw its weight on top of this one.
+function relaxQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const { current, neighbor, edge } = previous;
+  const before = previous.distances;
+  const after = step.distances;
+  if (!before || !after || current === null || neighbor === null || !edge || edge.source !== current || edge.target !== neighbor) return null;
+  const base = before[current];
+  if (base === undefined) return null;
+  const known: number | undefined = before[neighbor];
+  const through = base + edge.weight;
+  // A difference this small would turn on rounding the learner cannot see.
+  if (known !== undefined && through !== known && Math.abs(through - known) < EPSILON) return null;
+  const improves = known === undefined || through < known;
+  // An edge back to a settled node never changes its cost. In an undirected graph every node has
+  // such an edge, so asking about them would crowd out the decisions that matter.
+  if (!improves && previous.visited.includes(neighbor)) return null;
+  const answer = improves || known === undefined ? through : known;
+  const relaxed = step.type === "relax" && step.current === current && step.neighbor === neighbor;
+  if (relaxed !== improves || after[neighbor] !== answer) return null;
+  // Besides the answer: the cost before, the sum when it is no improvement, and the bare edge weight.
+  // From the start node the sum is the weight itself, which leaves nothing to choose between.
+  const values = [...new Map([answer, known, through, edge.weight].filter((value): value is number => value !== undefined)
+    .map((value) => [String(value), value])).values()].sort((a, b) => a - b);
+  const { name, cost } = SHORTEST_PATH_TERMS[algorithm];
+  const sum = `${base} + ${edge.weight} = ${through}`;
+  return question(algorithm, index, "relax-edge",
+    `${name} inspects ${current} → ${neighbor}, an edge of weight ${edge.weight}. What is ${neighbor}'s ${cost} after this step?`,
+    values.map(String), values.indexOf(answer),
+    known === undefined ? `${neighbor} had no ${cost} yet. The path through ${current} gives it ${sum}.`
+      : improves ? `The path through ${current} gives ${neighbor} ${sum}, less than its current ${known}, so ${name} lowers its ${cost} to ${through}.`
+        : `The path through ${current} would give ${neighbor} ${sum}, which is not less than its current ${known}, so its ${cost} stays ${known}.`);
+}
+
+function priorityQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep, step: GraphStep, index: number, context: LearningRunContext): LearningQuestion | null {
+  const distances = previous.distances;
+  const answer = step.current;
+  // After an inspected edge the learner would first have to work out that edge's outcome, so this
+  // is only asked once the last edge has been relaxed or the queue was just seeded. With a single
+  // queued node there is nothing to compare.
+  if (!distances || answer === null || previous.type === "inspect_edge" || previous.frontier.length < 2) return null;
+  const costs = new Map<string, { value: number; text: string }>();
+  for (const node of previous.frontier) {
+    const distance = distances[node];
+    if (distance === undefined) return null;
+    costs.set(node, { value: distance, text: `distance ${distance}` });
+  }
+  const lowest = Math.min(...[...costs.values()].map((cost) => cost.value));
+  const cheapest = previous.frontier.filter((node) => costs.get(node)!.value - lowest < EPSILON);
+  // Equal costs are ordered by when each node was queued, which the learner cannot see.
+  if (cheapest.length !== 1 || cheapest[0] !== answer) return null;
+  const order = nodeOrder(context, previous);
+  const queued = previous.frontier.filter((node) => node !== answer);
+  const unreached = order.filter((node) => distances[node] === undefined);
+  const choices = [answer, ...[...queued, ...unreached].slice(0, 3)].sort(byNodeOrder(order));
+  const rivals = listText(queued.map((node) => `${node} (${costs.get(node)!.text})`));
+  return question(algorithm, index, "next-node", "Which node will Dijkstra remove from the priority queue next?",
+    choices.map((node) => `Node ${node}`), choices.indexOf(answer),
+    `Dijkstra removes the queued node with the smallest distance. ${answer} has ${costs.get(answer)!.text}, less than ${rivals}.`);
+}
+
+export const graphStrategies: Record<string, LearningStrategy> = {
+  dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
+};
