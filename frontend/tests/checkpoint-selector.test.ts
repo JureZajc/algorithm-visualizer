@@ -76,6 +76,9 @@ const pinned: Record<string, string> = {
   comb_sort_default: "5 next-gap, 11 next-gap, 21 next-gap, 33 next-gap, 45 next-gap, 60 final-pass, 71 final-pass",
   comb_sort_reversed: "4 next-gap, 7 next-gap, 13 final-pass, 17 final-pass",
   comb_sort_sorted: "1 next-gap, 6 final-pass",
+  counting_sort_default: "1 next-value, 4 next-value, 7 next-value, 10 next-value",
+  counting_sort_duplicates: "1 next-value, 4 next-value",
+  counting_sort_single: "",
 
   // Trees
 

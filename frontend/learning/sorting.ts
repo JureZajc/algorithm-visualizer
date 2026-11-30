@@ -37,6 +37,7 @@ export const sortingStrategies: Record<string, LearningStrategy> = {
   cocktail_shaker_sort: cocktailShakerSortQuestion,
   gnome_sort: gnomeSortQuestion,
   comb_sort: combSortQuestion,
+  counting_sort: countingSortQuestion,
 };
 
 // Merge Sort records every comparison of a merge before it writes the merged values
@@ -497,4 +498,38 @@ function combFinalPassQuestion(index: number, swaps: number, step: ArrayStep) {
     ["Another pass with gap 1", "Finish sorting"], again ? 0 : 1,
     again ? "Reaching gap 1 is not enough: Comb Sort stops only after a pass with gap 1 makes no swaps. This pass swapped, so another pass with gap 1 follows."
       : "A pass with gap 1 and no swaps means every pair of neighbours is in order, so Comb Sort is finished.");
+}
+
+function times(count: number) {
+  return count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
+}
+
+// Counting Sort writes the counted values back in ascending order, each as often as it
+// was counted. The view never shows the counts, so the prompt lists those around the
+// value written last. They are read from the sorted array in the final step.
+function countingSortQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = arrayStep(steps, index);
+  const previous = arrayStep(steps, index - 1);
+  const final = arrayStep(steps, steps.length - 1);
+  if (!step || !previous || final?.type !== "done" || step.type !== "overwrite" || step.indices.length !== 1) return null;
+  const position = step.indices[0];
+  const sorted = final.array;
+  const value = step.array[position];
+  if (position < 1 || !isStep(previous, "overwrite", position - 1) || value !== sorted[position] ||
+      sorted.some((other, i) => i > 0 && other < sorted[i - 1]) || previous.array.slice(0, position).some((other, i) => other !== sorted[i])) return null;
+  const counts = new Map<number, number>();
+  for (const other of sorted) counts.set(other, (counts.get(other) ?? 0) + 1);
+  const values = [...counts.keys()];
+  const last = sorted[position - 1];
+  const from = Math.max(0, values.indexOf(last) - 1);
+  const shown = values.slice(from, from + 4);
+  if (!shown.includes(value)) return null;
+  const count = counts.get(last)!;
+  const written = sorted.slice(0, position).filter((other) => other === last).length;
+  let explanation: string;
+  if (value === last) explanation = `${last} was counted ${times(count)} but written only ${times(written)} so far, so index ${position} gets another ${last}.`;
+  else explanation = `${count === 1 ? `The only ${last} is` : count === 2 ? `Both copies of ${last} are` : `All ${count} copies of ${last} are`} already written, so Counting Sort moves on to the next counted value, ${value}.`;
+  return question("counting_sort", index, "next-value",
+    `Counting Sort has filled ${span(0, position - 1)}. The counted values from ${shown[0]} to ${shown.at(-1)} are ${shown.map((other) => `${other} ×${counts.get(other)}`).join(", ")}. Which value does it write to index ${position}?`,
+    shown.map(String), shown.indexOf(value), explanation);
 }

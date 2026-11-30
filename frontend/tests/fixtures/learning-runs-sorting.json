@@ -10540,5 +10540,437 @@
       }
     ],
     "context": {}
+  },
+  "counting_sort_default": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          8,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 8 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          8,
+          17,
+          83,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 17 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 23 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          64,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 29 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          8,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 36 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 42 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          6
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          36,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 51 to index 6.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          7
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          75,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 58 to index 7.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          8
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          23,
+          92,
+          58
+        ],
+        "description": "Write counted value 64 to index 8.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          9
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          92,
+          58
+        ],
+        "description": "Write counted value 75 to index 9.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          10
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          58
+        ],
+        "description": "Write counted value 83 to index 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          11
+        ],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Write counted value 92 to index 11.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          8,
+          17,
+          23,
+          29,
+          36,
+          42,
+          51,
+          58,
+          64,
+          75,
+          83,
+          92
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "counting_sort_duplicates": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          -2,
+          1,
+          3,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value -2 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          1
+        ],
+        "array": [
+          -2,
+          1,
+          3,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value 1 to index 1.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          2
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          -2,
+          1,
+          3
+        ],
+        "description": "Write counted value 1 to index 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          3
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          1,
+          3
+        ],
+        "description": "Write counted value 3 to index 3.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          4
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Write counted value 3 to index 4.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "overwrite",
+        "indices": [
+          5
+        ],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Write counted value 3 to index 5.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          -2,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
+  },
+  "counting_sort_single": {
+    "algorithm": "counting_sort",
+    "steps": [
+      {
+        "type": "overwrite",
+        "indices": [
+          0
+        ],
+        "array": [
+          5
+        ],
+        "description": "Write counted value 5 to index 0.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "done",
+        "indices": [],
+        "array": [
+          5
+        ],
+        "description": "Counting sort is complete.",
+        "pseudocode_line": 5
+      }
+    ],
+    "context": {}
   }
 }

@@ -22,8 +22,28 @@ function at(name: string, stepIndex: number): LearningQuestion | undefined {
   return questionsFor(name).find((item) => item.stepIndex === stepIndex);
 }
 
+// One run per algorithm that asks every kind of question the algorithm has.
+const mainRuns = {
+  merge_sort: ["merge-compare", "split-order"],
+  quick_sort_default: ["partition-swap", "pivot-position"],
+  heap_sort: ["extract-max", "sift-down"],
+  shell_sort_default: ["gap-shift", "next-gap"],
+  cocktail_shaker_sort: ["pass-turn"],
+  gnome_sort: ["step-back", "step-or-swap"],
+  comb_sort_default: ["final-pass", "next-gap"],
+  counting_sort_duplicates: ["next-value"],
+};
+
+// Runs of the sorting view's default input, 42, 17, 83, 29, 64, 8, 51, 36, 75, 23, 92, 58. The
+// other four algorithms take 79 to 134 steps on it, too long for a fixture.
+const defaultInputRuns = ["quick_sort_default", "shell_sort_default", "comb_sort_default", "counting_sort_default"];
+
 describe("sorting Learning questions", () => {
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort", "comb_sort_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(Object.entries(mainRuns))("asks %s about %j", (name, kinds) => {
+    expect([...new Set(questionsFor(name).map((item) => item.kind))].sort()).toEqual(kinds);
+  });
+
+  it.each(Object.keys(mainRuns))("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -34,7 +54,7 @@ describe("sorting Learning questions", () => {
     expect(generateQuestions(sample.algorithm, sample.steps, sample.context)).toEqual(expected);
   });
 
-  it.each(["merge_sort", "quick_sort_default", "heap_sort", "shell_sort_default", "cocktail_shaker_sort", "gnome_sort", "comb_sort_default"])("provides checkpoints for %s", (name) => {
+  it.each([...new Set([...Object.keys(mainRuns), ...defaultInputRuns])])("provides checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -254,6 +274,28 @@ describe("sorting Learning questions", () => {
       expect(at("comb_sort_reversed", 13)?.prompt).toBe("Comb Sort has finished a pass with gap 1 after 2 swaps. What happens next?");
       expect(at("comb_sort_reversed", 17)?.prompt).toBe("Comb Sort has finished a pass with gap 1 without a swap. What happens next?");
       expect(answers("comb_sort_sorted", "final-pass")).toEqual([[6, "Finish sorting"]]);
+    });
+  });
+
+  describe("Counting Sort", () => {
+    it("writes each counted value as often as it was counted, in ascending order", () => {
+      expect(answers("counting_sort_duplicates", "next-value")).toEqual([[1, "1"], [2, "1"], [3, "3"], [4, "3"], [5, "3"]]);
+      const repeat = at("counting_sort_duplicates", 2);
+      expect(repeat?.prompt).toBe("Counting Sort has filled indices 0 to 1. The counted values from -2 to 3 are -2 ×1, 1 ×2, 3 ×3. Which value does it write to index 2?");
+      expect(repeat?.choices).toEqual(["-2", "1", "3"]);
+      expect(repeat?.explanation).toBe("1 was counted twice but written only once so far, so index 2 gets another 1.");
+      expect(at("counting_sort_duplicates", 3)?.explanation).toBe("Both copies of 1 are already written, so Counting Sort moves on to the next counted value, 3.");
+      // Once the largest value is reached, only it and the value before it are listed.
+      expect(at("counting_sort_duplicates", 5)?.choices).toEqual(["1", "3"]);
+    });
+
+    it("lists the counts around the last value written", () => {
+      const answersByStep = answers("counting_sort_default", "next-value");
+      expect(answersByStep.map(([step]) => step)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+      expect(answersByStep[4]).toEqual([5, "42"]);
+      expect(at("counting_sort_default", 5)?.prompt).toBe("Counting Sort has filled indices 0 to 4. The counted values from 29 to 51 are 29 ×1, 36 ×1, 42 ×1, 51 ×1. Which value does it write to index 5?");
+      // The first value is written at step 0, before any checkpoint can open.
+      expect(questionsFor("counting_sort_single")).toEqual([]);
     });
   });
 });
