@@ -68,6 +68,8 @@ const pinned: Record<string, string> = {
   permutations_duplicates: "3 complete-or-extend, 14 choose-or-skip, 18 complete-or-extend, 30 choose-or-skip, 36 choose-or-skip, 47 complete-or-extend, 52 complete-or-extend, 64 choose-or-skip",
   subsets_default: "3 next-decision, 8 after-record, 11 after-record, 15 next-decision, 21 next-decision, 26 after-record, 29 after-record, 36 next-decision",
   subsets_duplicates: "",
+  sudoku_solver_backtrack: "1 digit-validity, 7 digit-validity, 11 digit-validity, 17 digit-validity, 21 no-digit-fits, 26 digit-validity, 32 digit-validity, 36 digit-validity",
+  sudoku_solver_no_solution: "3 digit-validity, 7 digit-validity, 11 digit-validity, 15 digit-validity, 19 no-digit-fits",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");

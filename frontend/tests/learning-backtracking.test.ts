@@ -20,12 +20,15 @@ function at(questions: readonly LearningQuestion[], stepIndex: number): Learning
 }
 
 describe("backtracking learning questions", () => {
-  it.each(["maze_solver_default", "permutations_default", "subsets_default"])("asks at least one checkpoint for the default input in %s", (name) => {
+  // The default Sudoku puzzle takes 1,434 steps, too many for a fixture, so a nearly solved
+  // puzzle stands in for it.
+  it.each(["maze_solver_default", "permutations_default", "subsets_default", "sudoku_solver_backtrack"])("asks checkpoints for %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates", "subsets_default"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates", "subsets_default",
+    "sudoku_solver_backtrack", "sudoku_solver_no_solution"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -187,5 +190,53 @@ describe("Subsets learning questions", () => {
 
   it("asks nothing when a value is repeated", () => {
     expect(questionsFor("subsets_duplicates")).toEqual([]);
+  });
+});
+
+describe("Sudoku Solver learning questions", () => {
+  it("asks whether a tried digit fits before the try step marks its conflicts", () => {
+    const questions = questionsFor("sudoku_solver_backtrack");
+    const digits = questions.filter((item) => item.kind === "digit-validity");
+    expect(digits.filter((item) => item.correctChoice === 0).map((item) => item.stepIndex)).toEqual([1, 26, 28, 30, 34, 36]);
+    expect(digits.filter((item) => item.correctChoice === 1).map((item) => item.stepIndex)).toEqual([3, 5, 7, 9, 11, 13, 15, 17, 19, 24, 32]);
+    expect(at(questions, 3)?.prompt).toBe("The solver tries 1 at row 1, column 8 next. Can 1 go there?");
+    expect(at(questions, 3)?.choices).toEqual(["Yes, 1 fits", "No, 1 is already in its row, column, or box"]);
+    // The 1 that rules it out was placed by the solver at step 2.
+    expect(at(questions, 3)?.explanation).toBe("1 already appears at row 1, column 3 (same row), so it cannot go here.");
+    expect(at(questions, 7)?.explanation).toBe("3 already appears at row 1, column 2 (same row), row 2, column 7 (same box), and row 8, column 8 (same column), so it cannot go here.");
+    expect(at(questions, 26)?.explanation).toContain("so the solver places it");
+  });
+
+  it("asks what happens when no digit fits: undo the last digit placed, or report no solution", () => {
+    const backtrack = questionsFor("sudoku_solver_backtrack");
+    expect(answers(backtrack, "no-digit-fits")).toEqual([[21, "Remove 1 from row 1, column 3"]]);
+    expect(at(backtrack, 21)?.prompt).toBe("9 conflicts at row 1, column 8, so every digit from 1 to 9 has failed there. What happens next?");
+    expect(at(backtrack, 21)?.choices).toEqual([
+      "Try 1 at row 1, column 8 again", "Leave row 1, column 8 empty and fill the next empty cell", "Remove 1 from row 1, column 3", "Report that the puzzle has no solution"]);
+    // Every cell before row 1, column 1 is a given, so nothing can be undone.
+    const noSolution = questionsFor("sudoku_solver_no_solution");
+    expect(answers(noSolution, "no-digit-fits")).toEqual([[19, "Report that the puzzle has no solution"]]);
+    expect(at(noSolution, 19)?.choices).toHaveLength(3);
+  });
+
+  it("asks how the search resumes after a digit is removed", () => {
+    const questions = questionsFor("sudoku_solver_backtrack");
+    expect(answers(questions, "backtrack")).toEqual([[22, "Try 2 at row 1, column 3"]]);
+    expect(at(questions, 22)?.prompt).toBe("The branch with 1 at row 1, column 3 failed, so 1 was removed. What happens next?");
+    expect(at(questions, 22)?.choices).toEqual([
+      "Try 2 at row 1, column 3", "Try 1 at row 1, column 3 again", "Leave row 1, column 3 empty and fill the next empty cell", "Report that the puzzle has no solution"]);
+    expect(at(questions, 22)?.explanation).toContain("does not start over");
+  });
+
+  it("asks nothing before place, solution, and done steps, or when a step does not match", () => {
+    const questions = questionsFor("sudoku_solver_backtrack");
+    for (const step of [2, 4, 27, 37, 38, 39]) expect(at(questions, step)).toBeUndefined();
+    const sample = run("sudoku_solver_backtrack");
+    const conflicts = (sample.steps[3] as BacktrackingStep).result as { conflicts: number[][] };
+    conflicts.conflicts = [];
+    (sample.steps[21] as BacktrackingStep).active_cell = [0, 7];
+    const changed = generateQuestions(sample.algorithm, sample.steps, sample.context);
+    expect(at(changed, 3)).toBeUndefined();
+    expect(at(changed, 21)).toBeUndefined();
   });
 });

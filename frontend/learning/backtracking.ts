@@ -1,4 +1,4 @@
-import type { BacktrackingStep, GridPosition, ListBacktrackingState } from "@/types/backtracking";
+import type { BacktrackingStep, GridPosition, ListBacktrackingState, SudokuResult } from "@/types/backtracking";
 import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 type Steps = readonly LearningStep[];
@@ -314,8 +314,131 @@ function afterRecordQuestion(index: number, step: BacktrackingStep, state: ListB
     last === undefined ? choices.length - 1 : choices.indexOf(`Remove ${last}`), explanation);
 }
 
+const NO_SOLUTION = "Report that the puzzle has no solution";
+
+type SudokuChoice = { cell: GridPosition; digit: string };
+
+function sudokuResult(step: BacktrackingStep | null): SudokuResult | null {
+  const result = step?.result;
+  return result && "tried_value" in result ? result : null;
+}
+
+function isBoard(grid: readonly (readonly string[])[]): boolean {
+  return grid.length === 9 && grid.every((row) => row.length === 9);
+}
+
+function sharedUnits([row, column]: GridPosition, [otherRow, otherColumn]: GridPosition): string[] {
+  const units: string[] = [];
+  if (row === otherRow) units.push("row");
+  if (column === otherColumn) units.push("column");
+  if (Math.floor(row / 3) === Math.floor(otherRow / 3) && Math.floor(column / 3) === Math.floor(otherColumn / 3)) units.push("box");
+  return units;
+}
+
+function listText(items: readonly string[]): string {
+  return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
+}
+
+function peers(cell: GridPosition): GridPosition[] {
+  const cells: GridPosition[] = [];
+  for (let row = 0; row < 9; row++) {
+    for (let column = 0; column < 9; column++) {
+      if (!same(cell, [row, column]) && sharedUnits(cell, [row, column]).length > 0) cells.push([row, column]);
+    }
+  }
+  return cells;
+}
+
+// The solver always fills the first empty cell, so every cell before `cell` in reading order
+// is filled, and the last one that is not a given holds its most recent choice. Returns
+// null when there is none, and undefined when the board does not match that.
+function lastChoice(givens: readonly (readonly string[])[], grid: readonly (readonly string[])[], [row, column]: GridPosition): SudokuChoice | null | undefined {
+  for (let position = row * 9 + column - 1; position >= 0; position--) {
+    const cell: GridPosition = [Math.floor(position / 9), position % 9];
+    if (givens[cell[0]][cell[1]] !== ".") continue;
+    const digit = grid[cell[0]][cell[1]];
+    return /^[1-9]$/.test(digit) ? { cell, digit } : undefined;
+  }
+  return null;
+}
+
+function undoText(choice: SudokuChoice | null): string {
+  return choice ? `Remove ${choice.digit} from ${cellName(choice.cell)}` : NO_SOLUTION;
+}
+
+function undoRevealed(step: BacktrackingStep, choice: SudokuChoice | null): boolean {
+  const result = sudokuResult(step);
+  return choice ? step.type === "remove" && same(step.active_cell, choice.cell) && result?.tried_value === choice.digit
+    : step.type === "done" && result?.solved === false;
+}
+
+export function sudokuSolverQuestion(steps: Steps, index: number): LearningQuestion | null {
+  const step = gridStep(steps[index]);
+  const previous = gridStep(steps[index - 1]);
+  // The first step shows the submitted puzzle, so its filled cells are the givens.
+  const start = gridStep(steps[0]);
+  if (!step || !previous || start?.type !== "try" || start.active_cell || !isBoard(start.grid) || !isBoard(previous.grid)) return null;
+  if (previous.type === "dead_end" && sudokuResult(previous)?.tried_value === "9") return sudokuExhaustedQuestion(index, step, previous, start.grid);
+  if (previous.type === "remove") return sudokuResumeQuestion(index, step, previous, start.grid);
+  return step.type === "try" ? sudokuDigitQuestion(steps, index, step, previous) : null;
+}
+
+// Asked before the try step, which marks the conflicting cells.
+function sudokuDigitQuestion(steps: Steps, index: number, step: BacktrackingStep, previous: BacktrackingStep): LearningQuestion | null {
+  const cell = step.active_cell;
+  const result = sudokuResult(step);
+  const digit = result?.tried_value;
+  if (!cell || !result || !digit) return null;
+  const conflicts = peers(cell).filter(([row, column]) => previous.grid[row][column] === digit);
+  const key = ([row, column]: readonly number[]) => row * 9 + column;
+  const sorted = (cells: readonly (readonly number[])[]) => cells.map(key).sort((a, b) => a - b).join();
+  const after = gridStep(steps[index + 1]);
+  if (sorted(conflicts) !== sorted(result.conflicts) || !after || !same(after.active_cell, cell) ||
+      after.type !== (conflicts.length ? "dead_end" : "place")) return null;
+  const here = cellName(cell);
+  return question("sudoku_solver", index, "digit-validity", `The solver tries ${digit} at ${here} next. Can ${digit} go there?`,
+    [`Yes, ${digit} fits`, `No, ${digit} is already in its row, column, or box`], conflicts.length ? 1 : 0,
+    conflicts.length ? `${digit} already appears at ${listText(conflicts.map((other) => `${cellName(other)} (same ${sharedUnits(cell, other).join(" and ")})`))}, so it cannot go here.`
+      : `No other cell in row ${cell[0] + 1}, column ${cell[1] + 1}, or its 3×3 box holds ${digit}, so the solver places it.`);
+}
+
+function sudokuExhaustedQuestion(index: number, step: BacktrackingStep, previous: BacktrackingStep, givens: readonly (readonly string[])[]): LearningQuestion | null {
+  const cell = previous.active_cell;
+  const choice = cell ? lastChoice(givens, previous.grid, cell) : undefined;
+  if (!cell || choice === undefined || !undoRevealed(step, choice)) return null;
+  const here = cellName(cell);
+  const choices = [`Try 1 at ${here} again`, `Leave ${here} empty and fill the next empty cell`, undoText(choice)];
+  if (choice) choices.push(NO_SOLUTION);
+  return question("sudoku_solver", index, "no-digit-fits", `9 conflicts at ${here}, so every digit from 1 to 9 has failed there. What happens next?`, choices, 2,
+    choice ? `Every digit has failed at ${here} with the digits placed before it, so one of those choices must change. The solver backtracks to the most recent one: it removes ${choice.digit} from ${cellName(choice.cell)}, the last cell it filled. Givens never change.`
+      : `The solver filled no cell before ${here}, since every earlier cell holds a given, so there is no earlier choice to undo. The solver reports that the puzzle has no solution.`);
+}
+
+function sudokuResumeQuestion(index: number, step: BacktrackingStep, previous: BacktrackingStep, givens: readonly (readonly string[])[]): LearningQuestion | null {
+  const cell = previous.active_cell;
+  const removed = sudokuResult(previous)?.tried_value;
+  const choice = cell ? lastChoice(givens, previous.grid, cell) : undefined;
+  if (!cell || !removed || !/^[1-9]$/.test(removed) || choice === undefined) return null;
+  const here = cellName(cell);
+  const choices = [`Try 1 at ${here} again`, `Leave ${here} empty and fill the next empty cell`, undoText(choice)];
+  const prompt = `The branch with ${removed} at ${here} failed, so ${removed} was removed. What happens next?`;
+  if (removed === "9") {
+    if (!undoRevealed(step, choice)) return null;
+    if (choice) choices.push(NO_SOLUTION);
+    return question("sudoku_solver", index, "backtrack", prompt, choices, 2,
+      `9 was the last digit, so every digit has now failed at ${here}. ` + (choice
+        ? `The solver backtracks further: it removes ${choice.digit} from ${cellName(choice.cell)}, the last cell it filled before ${here}.`
+        : `The solver filled no cell before it, since every earlier cell holds a given, so there is no earlier choice to undo: the puzzle has no solution.`));
+  }
+  const digit = String(Number(removed) + 1);
+  if (step.type !== "try" || !same(step.active_cell, cell) || sudokuResult(step)?.tried_value !== digit) return null;
+  return question("sudoku_solver", index, "backtrack", prompt, [`Try ${digit} at ${here}`, ...choices], 0,
+    `The solver resumes at ${here} with the next digit, ${digit}. ${removed === "1" ? "1 has" : `Digits 1 to ${removed} have`} already been tried there with the cells before it unchanged, so it does not start over.`);
+}
+
 export const backtrackingStrategies: Record<string, LearningStrategy> = {
   maze_solver: mazeSolverQuestion,
   permutations: permutationsQuestion,
   subsets: subsetsQuestion,
+  sudoku_solver: sudokuSolverQuestion,
 };
