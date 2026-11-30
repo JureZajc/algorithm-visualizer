@@ -58,6 +58,8 @@ const pinned: Record<string, string> = {
   // Graph
 
   // Dynamic programming
+  unique_paths_default: "10 dependencies, 15 computed-value, 18 dependencies, 23 computed-value, 27 computed-value, 32 dependencies",
+  unique_paths_single_row: "",
 
   // Backtracking
 };

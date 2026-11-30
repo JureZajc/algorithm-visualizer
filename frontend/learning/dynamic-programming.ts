@@ -1,3 +1,4 @@
+import type { DynamicProgrammingCell, DynamicProgrammingStep, TablePosition } from "@/types/dynamic-programming";
 import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 export function fibonacciQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
@@ -24,4 +25,113 @@ export function fibonacciQuestion(steps: readonly LearningStep[], index: number)
     choices.map(String), choices.indexOf(answer), `The two preceding entries contain ${a} and ${b}. Their sum, ${answer}, is stored in F(${k}).`);
 }
 
-export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {};
+// The questions below name cells the way the table's state summary does: [row label, column label].
+interface TableLabels { rows: readonly string[]; columns: readonly string[] }
+
+function tableStep(step: LearningStep | undefined): DynamicProgrammingStep | null {
+  return step && "table" in step && "related_cells" in step ? step : null;
+}
+
+function tableLabels(rows: readonly string[], columns: readonly string[], table: readonly (readonly DynamicProgrammingCell[])[]): TableLabels | null {
+  return rows.length === table.length && table.every((row) => row.length === columns.length) ? { rows, columns } : null;
+}
+
+function cellName(labels: TableLabels, [row, column]: TablePosition) {
+  return `[${labels.rows[row]}, ${labels.columns[column]}]`;
+}
+
+// Coin Change shows unreachable amounts as "inf".
+function cellValue(table: readonly (readonly DynamicProgrammingCell[])[], [row, column]: TablePosition): number | null {
+  const value = table[row]?.[column];
+  return value === "inf" ? Infinity : typeof value === "number" ? value : null;
+}
+
+function samePosition(a: TablePosition | null, b: TablePosition | null) {
+  return a !== null && b !== null && a[0] === b[0] && a[1] === b[1];
+}
+
+function byPosition(a: TablePosition, b: TablePosition) {
+  return a[0] - b[0] || a[1] - b[1];
+}
+
+function sameCells(a: readonly TablePosition[], b: readonly TablePosition[]) {
+  const key = (cells: readonly TablePosition[]) => [...cells].sort(byPosition).join(" ");
+  return a.length === b.length && key(a) === key(b);
+}
+
+function showValue(value: number) {
+  return value === Infinity ? "inf" : String(value);
+}
+
+// The answer and up to three distractors, in ascending order. Distractors that are not
+// whole counts are dropped, and one equal to the answer is the answer.
+function valueChoices(answer: number, distractors: readonly number[]) {
+  const valid = (value: number) => value === Infinity || (Number.isInteger(value) && value >= 0);
+  return [...new Set([answer, ...distractors.filter(valid)])].slice(0, 4).sort((a, b) => a - b);
+}
+
+function valueQuestion(algorithm: string, index: number, prompt: string, answer: number, distractors: readonly number[], explanation: string) {
+  const choices = valueChoices(answer, distractors);
+  return question(algorithm, index, "computed-value", prompt, choices.map(showValue), choices.indexOf(answer), explanation);
+}
+
+// The compare step that highlights a cell's inputs is followed by the step that stores its value.
+function storedValueSteps(steps: readonly LearningStep[], index: number, types: readonly DynamicProgrammingStep["type"][]) {
+  const step = tableStep(steps[index]);
+  const previous = tableStep(steps[index - 1]);
+  if (!step?.active_cell || !previous || previous.type !== "compare" || !types.includes(step.type) ||
+      !samePosition(step.active_cell, previous.active_cell)) return null;
+  return { step, previous, cell: step.active_cell };
+}
+
+// Asked at the compare step that highlights the cells a value is read from, while the
+// learner still sees the previous cell. Distractors with a cell outside the table, or on
+// the cell being filled, are not offered. The answer has the same shape at every cell, so
+// sorted choices would always put it in the same place: they are rotated by the cell's position.
+function dependencyQuestion(algorithm: string, index: number, step: DynamicProgrammingStep, labels: TableLabels,
+  expected: readonly TablePosition[], distractors: readonly (readonly TablePosition[])[], explanation: string) {
+  const active = step.active_cell;
+  if (step.type !== "compare" || !active || !sameCells(step.related_cells, expected)) return null;
+  const inside = (cell: TablePosition) => cell[0] >= 0 && cell[1] >= 0 && cell[0] < step.table.length &&
+    cell[1] < (step.table[0]?.length ?? 0) && !samePosition(cell, active);
+  const options: TablePosition[][] = [];
+  for (const cells of [expected, ...distractors]) {
+    if (cells.every(inside) && !options.some((other) => sameCells(other, cells))) options.push([...cells].sort(byPosition));
+  }
+  const sorted = options.slice(0, 4).sort((a, b) => byPosition(a[0], b[0]) || a.length - b.length || byPosition(a[a.length - 1], b[b.length - 1]));
+  const shift = (active[0] + active[1]) % sorted.length;
+  const selected = [...sorted.slice(shift), ...sorted.slice(0, shift)];
+  const describe = (cells: readonly TablePosition[]) => cells.length === 1 ? `Only ${cellName(labels, cells[0])}`
+    : cells.map((cell) => cellName(labels, cell)).join(" and ");
+  return question(algorithm, index, "dependencies", `Which cells are read to fill ${cellName(labels, active)}?`,
+    selected.map(describe), selected.findIndex((cells) => sameCells(cells, expected)), explanation);
+}
+
+export function uniquePathsQuestion(steps: readonly LearningStep[], index: number): LearningQuestion | null {
+  const step = tableStep(steps[index]);
+  if (!step?.active_cell) return null;
+  const labels = tableLabels(step.table.map((_, row) => `Row ${row}`), (step.table[0] ?? []).map((_, column) => `Col ${column}`), step.table);
+  const [row, column] = step.active_cell;
+  if (!labels || row < 1 || column < 1) return null;
+  const above: TablePosition = [row - 1, column];
+  const left: TablePosition = [row, column - 1];
+  const diagonal: TablePosition = [row - 1, column - 1];
+  if (step.type === "compare") {
+    return dependencyQuestion("unique_paths", index, step, labels, [above, left], [[diagonal, above], [diagonal, left], [left]],
+      `A path enters ${cellName(labels, step.active_cell)} either from the cell above, ${cellName(labels, above)}, or from the cell to its left, ${cellName(labels, left)}. Their counts are added.`);
+  }
+  const stored = storedValueSteps(steps, index, ["update"]);
+  if (!stored) return null;
+  const fromAbove = cellValue(stored.previous.table, above);
+  const fromLeft = cellValue(stored.previous.table, left);
+  if (fromAbove === null || fromLeft === null) return null;
+  const answer = fromAbove + fromLeft;
+  if (cellValue(step.table, stored.cell) !== answer) return null;
+  return valueQuestion("unique_paths", index, `How many paths are stored in ${cellName(labels, stored.cell)} next?`, answer,
+    [fromAbove * fromLeft, fromAbove, fromLeft, answer + 1].filter((value) => value > 0),
+    `${cellName(labels, above)} is reached by ${fromAbove} ${fromAbove === 1 ? "path" : "paths"} and ${cellName(labels, left)} by ${fromLeft}. Every path arrives from one of them, so ${fromAbove} + ${fromLeft} = ${answer} paths are stored.`);
+}
+
+export const dynamicProgrammingStrategies: Record<string, LearningStrategy> = {
+  unique_paths: uniquePathsQuestion,
+};
