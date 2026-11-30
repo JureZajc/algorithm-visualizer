@@ -1,4 +1,4 @@
-import type { BacktrackingStep, GridPosition } from "@/types/backtracking";
+import type { BacktrackingStep, GridPosition, ListBacktrackingState } from "@/types/backtracking";
 import { question, type LearningQuestion, type LearningStep, type LearningStrategy } from "./types";
 
 type Steps = readonly LearningStep[];
@@ -173,6 +173,86 @@ function mazeResumeQuestion(steps: Steps, index: number, step: BacktrackingStep,
     tried === DIRECTIONS.length - 1 ? choices.length - 1 : options.indexOf(tried + 1), explanation);
 }
 
+function listState(step: BacktrackingStep | null): ListBacktrackingState | null {
+  const result = step?.result;
+  return result && "partial" in result ? result : null;
+}
+
+function sameItems(a: readonly string[] | undefined, b: readonly string[]): boolean {
+  return !!a && a.length === b.length && a.every((item, i) => item === b[i]);
+}
+
+function hasDuplicates(values: readonly string[]): boolean {
+  return new Set(values).size !== values.length;
+}
+
+export function permutationsQuestion(steps: Steps, index: number): LearningQuestion | null {
+  const step = gridStep(steps[index]);
+  const previous = gridStep(steps[index - 1]);
+  const state = listState(previous);
+  if (!step || !previous || !state || state.depth !== state.partial.length) return null;
+  const next = listState(step);
+  if (previous.type === "try") return chooseOrSkipQuestion(index, step, state, next);
+  if (previous.type === "unchoose") return nextCandidateQuestion(index, step, state, next);
+  if (previous.type === "choose") return completePermutationQuestion(index, step, state, next);
+  return null;
+}
+
+function chooseOrSkipQuestion(index: number, step: BacktrackingStep, state: ListBacktrackingState, next: ListBacktrackingState | null): LearningQuestion | null {
+  const { values, partial, used = [] } = state;
+  const position = state.active_index;
+  const item = state.active_item;
+  if (position === null || item === null || values[position] !== item || used.length !== values.length) return null;
+  // With a repeated value, the view does not show which copy the permutation already holds.
+  if (values.filter((value) => value === item).length !== 1 || used[position] !== partial.includes(item)) return null;
+  const skip = used[position];
+  const slot = partial.length + 1;
+  const revealed = !skip ? step.type === "choose" && next?.active_index === position && sameItems(next.partial, [...partial, item])
+    : position + 1 < values.length ? step.type === "try" && next?.active_index === position + 1 && next.depth === partial.length
+      : step.type === "unchoose";
+  if (!revealed) return null;
+  return question("permutations", index, "choose-or-skip", `${item} is considered for position ${slot} of the permutation. What happens next?`,
+    [`Choose ${item} for position ${slot}`, `Skip ${item}: it is already in the current permutation`], skip ? 1 : 0,
+    skip ? `${item} is already in the current permutation (${partial.join(", ")}). A permutation uses each value once, so ${item} is skipped.`
+      : partial.length === 0 ? `The permutation is still empty, so ${item} is chosen for position 1.`
+        : `${item} is not in the current permutation (${partial.join(", ")}) yet, so it is chosen for position ${slot}.`);
+}
+
+function nextCandidateQuestion(index: number, step: BacktrackingStep, state: ListBacktrackingState, next: ListBacktrackingState | null): LearningQuestion | null {
+  const { values, partial } = state;
+  const removedIndex = state.active_index;
+  const removed = state.active_item;
+  if (removedIndex === null || removed === null || values[removedIndex] !== removed || hasDuplicates(values)) return null;
+  const candidate = values[removedIndex + 1];
+  // A value already in the permutation is considered and then skipped, which a learner may
+  // not count as considering it; after the last value the search backtracks further. Neither is asked.
+  if (candidate === undefined || partial.includes(candidate) ||
+      step.type !== "try" || next?.active_index !== removedIndex + 1 || next.depth !== partial.length) return null;
+  const slot = partial.length + 1;
+  // The value just removed, and the first value, are what a restart or a retry would pick.
+  const options = [...new Set([removedIndex + 1, removedIndex, 0, removedIndex + 2, ...values.keys()])]
+    .filter((i) => i < values.length).slice(0, 4).sort((a, b) => a - b);
+  return question("permutations", index, "next-candidate", `${removed} was removed from position ${slot}. Which value is considered next for position ${slot}?`,
+    options.map((i) => values[i]), options.indexOf(removedIndex + 1),
+    `The loop over input values for position ${slot} continues where it left off instead of starting over, so it moves on to the value after ${removed}: ${candidate}.`);
+}
+
+function completePermutationQuestion(index: number, step: BacktrackingStep, state: ListBacktrackingState, next: ListBacktrackingState | null): LearningQuestion | null {
+  const { values, partial } = state;
+  const item = state.active_item;
+  if (item === null || partial.at(-1) !== item) return null;
+  const complete = partial.length === values.length;
+  const revealed = complete ? step.type === "solution_found" && sameItems(next?.generated_item, partial)
+    : step.type === "try" && next?.active_index === 0 && next.depth === partial.length;
+  if (!revealed) return null;
+  const label = partial.join(", ");
+  return question("permutations", index, "complete-or-extend", `${item} was chosen for position ${partial.length}. What happens next?`,
+    [`Record ${label} as a complete permutation`, "Move on to fill the next position"], complete ? 0 : 1,
+    complete ? `All ${values.length} input values are now in the permutation, so ${label} is complete and is recorded.`
+      : `The permutation holds ${partial.length} of ${values.length} values, so it is not complete yet. The search moves on to position ${partial.length + 1}.`);
+}
+
 export const backtrackingStrategies: Record<string, LearningStrategy> = {
   maze_solver: mazeSolverQuestion,
+  permutations: permutationsQuestion,
 };

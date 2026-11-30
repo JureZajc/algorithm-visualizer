@@ -64,6 +64,8 @@ const pinned: Record<string, string> = {
   maze_solver_dead_end: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 24 neighbor-status, 28 neighbor-status",
   maze_solver_no_route: "2 neighbor-status, 8 dead-end, 15 backtrack, 21 dead-end, 28 neighbor-status, 34 dead-end, 39 dead-end, 46 dead-end",
   maze_solver_winding: "2 neighbor-status, 8 dead-end, 12 dead-end, 20 neighbor-status, 24 dead-end",
+  permutations_default: "2 choose-or-skip, 10 complete-or-extend, 23 next-candidate, 27 complete-or-extend, 35 choose-or-skip, 45 next-candidate, 52 complete-or-extend, 63 choose-or-skip",
+  permutations_duplicates: "3 complete-or-extend, 14 choose-or-skip, 18 complete-or-extend, 30 choose-or-skip, 36 choose-or-skip, 47 complete-or-extend, 52 complete-or-extend, 64 choose-or-skip",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");

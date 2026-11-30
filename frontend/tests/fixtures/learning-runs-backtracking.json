@@ -7503,5 +7503,3815 @@
       }
     ],
     "context": {}
+  },
+  "permutations_default": {
+    "algorithm": "permutations",
+    "steps": [
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Start with an empty permutation.",
+        "pseudocode_line": 1,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 0,
+          "used": [],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'C' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, B, C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 1,
+          "generated_item": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'C' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'C' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, C, B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C",
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 2,
+          "generated_item": [
+            "A",
+            "C",
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'C' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'C' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: B, A, C.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "C"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 3,
+          "generated_item": [
+            "B",
+            "A",
+            "C"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'C' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'C' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: B, C, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 4,
+          "generated_item": [
+            "B",
+            "C",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B",
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'C' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'C' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: C, A, B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A",
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 5,
+          "generated_item": [
+            "C",
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "A"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: C, B, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 6,
+          "generated_item": [
+            "C",
+            "B",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C",
+            "B"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "B",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'C' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [
+            "C"
+          ],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'C' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "partial": [],
+          "active_item": "C",
+          "active_index": 2,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "done",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Generated 6 permutations.",
+        "pseudocode_line": 8,
+        "result": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "permutations": [
+            [
+              "A",
+              "B",
+              "C"
+            ],
+            [
+              "A",
+              "C",
+              "B"
+            ],
+            [
+              "B",
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "C",
+              "A"
+            ],
+            [
+              "C",
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "count": 6
+        }
+      }
+    ],
+    "context": {}
+  },
+  "permutations_duplicates": {
+    "algorithm": "permutations",
+    "steps": [
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Start with an empty permutation.",
+        "pseudocode_line": 1,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": null,
+          "active_index": null,
+          "depth": 0,
+          "used": [],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 0
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, A, B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A",
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 1,
+          "generated_item": [
+            "A",
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 1
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, B, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 2,
+          "generated_item": [
+            "A",
+            "B",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 2
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, A, B.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A",
+            "B"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 3,
+          "generated_item": [
+            "A",
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 3
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: A, B, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 4,
+          "generated_item": [
+            "A",
+            "B",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A",
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 1.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'B' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 4
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: B, A, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 5,
+          "generated_item": [
+            "B",
+            "A",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            true,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "choose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Choose 'A' for the current permutation.",
+        "pseudocode_line": 5,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 3,
+          "used": [
+            true,
+            true,
+            true
+          ],
+          "generated_count": 5
+        }
+      },
+      {
+        "type": "solution_found",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Completed permutation: B, A, A.",
+        "pseudocode_line": 2,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A",
+            "A"
+          ],
+          "active_item": null,
+          "active_index": null,
+          "depth": 3,
+          "used": [],
+          "generated_count": 6,
+          "generated_item": [
+            "B",
+            "A",
+            "A"
+          ]
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 0,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'A' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 3.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B",
+            "A"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 2,
+          "used": [
+            false,
+            true,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'A' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "A",
+          "active_index": 1,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "try",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Consider 'B' for position 2.",
+        "pseudocode_line": 4,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [
+            "B"
+          ],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 1,
+          "used": [
+            false,
+            false,
+            true
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "unchoose",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Unchoose 'B' and try another option.",
+        "pseudocode_line": 7,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "partial": [],
+          "active_item": "B",
+          "active_index": 2,
+          "depth": 0,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "generated_count": 6
+        }
+      },
+      {
+        "type": "done",
+        "grid": [],
+        "active_cell": null,
+        "related_cells": [],
+        "description": "Generated 6 permutations.",
+        "pseudocode_line": 8,
+        "result": {
+          "values": [
+            "A",
+            "A",
+            "B"
+          ],
+          "permutations": [
+            [
+              "A",
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "B",
+              "A"
+            ],
+            [
+              "A",
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "B",
+              "A"
+            ],
+            [
+              "B",
+              "A",
+              "A"
+            ],
+            [
+              "B",
+              "A",
+              "A"
+            ]
+          ],
+          "count": 6
+        }
+      }
+    ],
+    "context": {}
   }
 }

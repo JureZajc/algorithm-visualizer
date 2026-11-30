@@ -20,12 +20,12 @@ function at(questions: readonly LearningQuestion[], stepIndex: number): Learning
 }
 
 describe("backtracking learning questions", () => {
-  it.each(["maze_solver_default"])("asks at least one checkpoint for the default input in %s", (name) => {
+  it.each(["maze_solver_default", "permutations_default"])("asks at least one checkpoint for the default input in %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["maze_solver_dead_end", "maze_solver_no_route"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["maze_solver_dead_end", "maze_solver_no_route", "permutations_default", "permutations_duplicates"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -102,5 +102,54 @@ describe("Maze Solver learning questions", () => {
     const questions = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(at(questions, 15)).toBeUndefined();
     expect(at(questions, 2)).toBeUndefined();
+  });
+});
+
+describe("Permutations learning questions", () => {
+  it("asks whether a considered value is chosen or skipped because the permutation already holds it", () => {
+    const questions = questionsFor("permutations_default");
+    const decisions = questions.filter((item) => item.kind === "choose-or-skip");
+    expect(decisions.filter((item) => item.correctChoice === 0).map((item) => item.stepIndex)).toEqual([2, 5, 9, 14, 17, 24, 26, 30, 36, 38, 46, 48, 51, 57, 59]);
+    expect(decisions.filter((item) => item.correctChoice === 1).map((item) => item.stepIndex)).toEqual([4, 7, 8, 16, 21, 28, 29, 35, 42, 43, 50, 55, 63, 64, 66]);
+    expect(at(questions, 4)?.prompt).toBe("A is considered for position 2 of the permutation. What happens next?");
+    expect(at(questions, 4)?.choices).toEqual(["Choose A for position 2", "Skip A: it is already in the current permutation"]);
+    expect(at(questions, 4)?.explanation).toContain("already in the current permutation (A)");
+    expect(answers(questions, "choose-or-skip").slice(0, 3)).toEqual([[2, "Choose A for position 1"], [4, "Skip A: it is already in the current permutation"], [5, "Choose B for position 2"]]);
+  });
+
+  it("asks which value is considered after one is removed, continuing instead of starting over", () => {
+    const questions = questionsFor("permutations_default");
+    expect(answers(questions, "next-candidate")).toEqual([[13, "C"], [23, "B"], [45, "C"], [56, "B"]]);
+    expect(at(questions, 13)?.prompt).toBe("B was removed from position 2. Which value is considered next for position 2?");
+    expect(at(questions, 13)?.choices).toEqual(["A", "B", "C"]);
+    // The next value is already in the permutation, so it would be considered and skipped at once.
+    for (const step of [20, 34, 41, 54, 62, 65]) expect(at(questions, step)).toBeUndefined();
+    // The removed value was the last one, so the search backtracks further.
+    for (const step of [12, 22, 33, 44, 67]) expect(at(questions, step)).toBeUndefined();
+  });
+
+  it("asks whether a chosen value completes the permutation", () => {
+    const questions = questionsFor("permutations_default");
+    const completions = answers(questions, "complete-or-extend");
+    expect(completions.filter(([, answer]) => answer.startsWith("Record"))).toEqual([
+      [10, "Record A, B, C as a complete permutation"], [18, "Record A, C, B as a complete permutation"], [31, "Record B, A, C as a complete permutation"],
+      [39, "Record B, C, A as a complete permutation"], [52, "Record C, A, B as a complete permutation"], [60, "Record C, B, A as a complete permutation"]]);
+    expect(completions.filter(([, answer]) => answer === "Move on to fill the next position").map(([step]) => step)).toEqual([3, 6, 15, 25, 27, 37, 47, 49, 58]);
+    expect(at(questions, 6)?.choices).toEqual(["Record A, B as a complete permutation", "Move on to fill the next position"]);
+  });
+
+  it("asks nothing about a repeated value, since the view does not show which copy is used", () => {
+    const questions = questionsFor("permutations_duplicates");
+    const decisions = questions.filter((item) => item.kind === "choose-or-skip");
+    expect(decisions.length).toBeGreaterThan(0);
+    expect(decisions.every((item) => item.prompt.startsWith("B is considered"))).toBe(true);
+    expect(questions.some((item) => item.kind === "next-candidate")).toBe(false);
+    expect(answers(questions, "complete-or-extend").at(-1)).toEqual([60, "Record B, A, A as a complete permutation"]);
+  });
+
+  it("asks nothing when the next step does not show the expected choice", () => {
+    const sample = run("permutations_default");
+    (sample.steps[5] as BacktrackingStep).type = "try";
+    expect(at(generateQuestions(sample.algorithm, sample.steps, sample.context), 5)).toBeUndefined();
   });
 });
