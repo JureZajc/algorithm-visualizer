@@ -193,6 +193,13 @@ A* additionally accepts optional non-negative heuristic values keyed by node:
 
 Graph requests accept at most 30 nodes and 200 edges, with non-empty node names of up to 20 characters. Edge weights and heuristic values must be finite numbers. Missing A* heuristic values default to zero. Topological Sort requires a directed graph. Dijkstra and A* require non-negative weights. Kruskal and Prim operate on undirected graphs.
 
+`bellman_ford` accepts negative weights. It inspects the edges in request order, and in an undirected graph each edge in both directions, once per pass. It stops early after a pass that changes no distance; otherwise, after V - 1 passes, it checks every edge once more for a negative cycle. In an undirected graph, any negative edge is a negative cycle. Its steps add two fields:
+
+- `pass_number`: 0 before the first pass, 1 to V - 1 for the passes, and V for the negative-cycle check.
+- `cycle`: on the `cycle_detected` and `done` steps of a run that finds a negative cycle, the cycle's nodes from one node back to itself, for example `["D", "B", "C", "D"]`. The run then has no `path`.
+
+A Bellman-Ford run is limited to 2,500 steps, which keeps the response under 10 MB at the largest graph the API accepts. A run that would take more returns 422.
+
 ## Dynamic Programming
 
 Each algorithm has its own request schema, selected by `algorithm`. An omitted field takes its default, and fields that belong to another algorithm are ignored. The response's `input` repeats the fields the algorithm used.
@@ -293,7 +300,7 @@ The example is abbreviated with `"…"`; it shows the default puzzle's first try
 Invalid input is rejected with HTTP 422 in one of two forms:
 
 - A request that does not match its schema, including a value outside its `limits`, returns FastAPI's standard validation response: `detail` is a list of errors, each with a `loc` path, a `msg`, and a `type`. For dynamic programming and backtracking, the path names the algorithm, for example `["body", "fibonacci", "n"]`.
-- A check that needs the algorithm itself returns `detail` as a single message, for example an unsorted Binary Search input, a negative Dijkstra weight, or a Sudoku puzzle with duplicate givens or more than 10,000 steps.
+- A check that needs the algorithm itself returns `detail` as a single message, for example an unsorted Binary Search input, a negative Dijkstra weight, a Bellman-Ford run over 2,500 steps, or a Sudoku puzzle with duplicate givens or more than 10,000 steps.
 
 Checks that relate several fields use the first form, with a `msg` that starts with `Value error,`. They include unique tree values, graph references, matching Knapsack lists, and a custom maze grid that matches `rows` and `cols`.
 

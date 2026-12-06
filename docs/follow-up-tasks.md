@@ -140,7 +140,7 @@ The coordinator, not the agents, does the following after each wave:
 
 - **Deploying the demo and adding its link.** The owner still has to choose a host. `docs/deployment.md` covers the rest.
 - **TypeScript 7 and ESLint 10.** Blocked upstream, as F1 records in `dependabot.yml`. Lift the ignore rules when `openapi-typescript`, `typescript-eslint`, and the plugins in `eslint-config-next` accept them. Still blocked on 2026-12-06: `openapi-typescript` 7.13.0 needs `typescript ^5.x`, `typescript-eslint` 8.74.0 and `eslint-config-next` 16.5.0 need `typescript <6.1.0`, and `eslint-plugin-react`, `eslint-plugin-import`, and `eslint-plugin-jsx-a11y` still stop at ESLint 9.
-- **New algorithms.** Bellman–Ford, BST and AVL deletion, and tombstones for linear probing. `improvement.md` ranks these lowest.
+- **New algorithms.** BST and AVL deletion, and tombstones for linear probing. `improvement.md` ranks these lowest. Bellman-Ford, the third, has shipped; see below.
 
 ## Done outside the waves
 
@@ -154,6 +154,7 @@ The coordinator, not the agents, does the following after each wave:
 - **Graph node labels** (PR #81). The number under each node read "g =" for every algorithm. It now reads d for Dijkstra's distance, g for A*'s g-score, and in for topological sort's in-degree, and the node's title names the value.
 - **Quick Sort ties** (PR #81). The pseudocode said smaller values move left of the pivot, but equal values do too. It now says values no larger than the pivot, and Learning mode asks about ties, with the rule stated in the prompt. The "Few unique values" preset went from 2 checkpoints to 7.
 - **Mazes that backtrack** (PR #81). Every preset cleared the top row and the right column as a guaranteed route, and the solver tries right first, so it walked along the edge to the exit and never backtracked. The route now opens only where a divider would seal the entrance or the exit in, which only happens to room mazes with 3 or 4 rows or 2 or 3 columns. The classic maze's gap shifts from row to row, so the solver overshoots it, and the top-right room has no door down. On the default 7 by 7 maze the solver now backtracks 6 times, and Learning mode asks about walls, visited cells and backtracking instead of repeating one question. `tests/maze-presets.test.ts` checks the frontend preview against the backend's grids.
+- **Bellman-Ford** (PR #84). The graph category's eighth algorithm, and its only one that accepts negative weights. Each pass inspects every edge in input order, and in an undirected graph each edge both ways. The run stops early after a pass that changes no distance; otherwise, after V - 1 passes, it checks every edge once more and draws the negative cycle it finds in rose. Two new presets show both outcomes: "Negative weights" lists its edges so that it takes three passes, and "Negative cycle" has B → C → D → B weighing -1. Steps carry a `pass_number`, and a run that finds a cycle carries the `cycle`. A run is capped at 2,500 steps, which keeps the response under 10 MB at the largest graph the API accepts; `test_payload_size.py` runs a graph that stops just under the cap. Learning mode asks what an inspected edge does to a distance, what follows each pass, and what the negative-cycle check finds.
 
 ## Decisions built into the tasks
 
