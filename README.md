@@ -138,7 +138,7 @@ Compare sends the same input once for each selected algorithm and summarizes the
 
 ### Prerequisites
 
-- Python 3.12 or newer
+- Python 3.12 or newer. The commands below run it as `python`. If your system only has `python3`, as macOS and many Linux distributions do, use `python3` instead, for example `python3 scripts/dev.py setup`.
 - [uv](https://docs.astral.sh/uv/)
 - Node.js 24 with npm, the version in `.nvmrc`
 
@@ -151,7 +151,7 @@ python scripts/dev.py setup
 python scripts/dev.py dev
 ```
 
-`dev` prefers ports `3000` and `8000`. If either is taken, it picks the next free port, points the frontend at the backend it started, allows that frontend origin in the backend's CORS settings, and prints the frontend, backend, and API docs URLs. `Ctrl+C` stops both servers, and if one exits, the helper stops the other. If your system exposes Python as `python3`, use that instead.
+`dev` prefers ports `3000` and `8000`. If either is taken, it picks the next free port, points the frontend at the backend it started, allows that frontend origin in the backend's CORS settings, and prints the frontend, backend, and API docs URLs. `Ctrl+C` stops both servers, and if one exits, the helper stops the other.
 
 <details>
 <summary>Run the servers separately</summary>
@@ -250,7 +250,7 @@ algorithm-visualizer/
 - [Deployment](docs/deployment.md)
 - [Contributing](CONTRIBUTING.md)
 - [UX/UI audit](docs/ux-ui-audit.md)
-- [Next improvements](docs/improvement.md)
+- [Improvement review](docs/improvement.md) and [follow-up tasks](docs/follow-up-tasks.md)
 
 ## Contributing
 

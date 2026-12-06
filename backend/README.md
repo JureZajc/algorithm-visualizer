@@ -12,7 +12,9 @@ generation is deterministic: the same request always returns the same steps.
 
 ## Requirements
 
-- Python 3.12 or newer
+- Python 3.12 or newer. The commands below run it as `python`. If your system
+  only has `python3`, as macOS and many Linux distributions do, use `python3`
+  instead, for example `python3 scripts/dev.py setup`.
 - [uv](https://docs.astral.sh/uv/)
 
 ## Run

@@ -49,6 +49,9 @@ python scripts/dev.py setup
 python scripts/dev.py dev
 ```
 
+If your system only has `python3`, as macOS and many Linux distributions do, use
+`python3` in place of `python` in these commands.
+
 The helper prefers frontend port `3000` and backend port `8000`, selects the next
 available port when needed, and prints the actual URLs. It sets
 `NEXT_PUBLIC_API_URL` and backend CORS to match the selected ports. Press `Ctrl+C`

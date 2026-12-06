@@ -2,6 +2,8 @@
 
 **Written:** 2026-11-17, against commit `06a3a22`
 
+**Status:** All 13 tasks have shipped. [follow-up-tasks.md](follow-up-tasks.md) planned the next round.
+
 This file splits the items in [improvement.md](improvement.md) into 13 tasks that subagents can run. Each task is a self-contained brief: an agent needs this file, the section of `improvement.md` that the task names, and nothing else.
 
 ## Can everything run in parallel?
