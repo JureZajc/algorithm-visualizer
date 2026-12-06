@@ -16,7 +16,7 @@
     "generate:api": "uv run --directory ../backend python export_api.py && openapi-typescript types/generated/openapi.json --output types/generated/api.ts --default-non-nullable false"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -31,7 +31,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.0",
     "jsdom": "^31.0.1",
     "openapi-typescript": "^7.13.0",
     "tailwindcss": "^4",
