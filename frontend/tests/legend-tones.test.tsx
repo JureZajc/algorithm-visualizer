@@ -36,6 +36,7 @@ const GRAPH_STEP_TYPES: Record<GraphStepType, true> = {
   reject_edge: true,
   add_to_result: true,
   update_frontier: true,
+  end_pass: true,
   done: true,
 };
 const TREE_STEP_TYPES: Record<TreeStepType, true> = {
@@ -51,7 +52,7 @@ const TREE_STEP_TYPES: Record<TreeStepType, true> = {
   done: true,
 };
 
-const PATH_ALGORITHMS = new Set<GraphAlgorithm>(["bfs", "dfs", "dijkstra", "a_star"]);
+const PATH_ALGORITHMS = new Set<GraphAlgorithm>(["bfs", "dfs", "dijkstra", "a_star", "bellman_ford"]);
 
 /** The tones of everything drawn, read from the `data-tone` each element carries. */
 function drawnTones(container: HTMLElement) {
@@ -173,6 +174,25 @@ describe("graph legends", () => {
     const edges = container.querySelectorAll("g[data-tone]");
     expect(Array.from(edges, (edge) => edge.getAttribute("data-tone"))).toEqual(["amber"]);
     expect(edges[0].querySelector("line")!.getAttribute("class")).toContain("stroke-amber-500");
+  });
+
+  it("draws Bellman-Ford's negative cycle rose, and nothing outside it", () => {
+    const run = runs.graph.bellman_ford_cycle;
+    const step = run.response.steps.find((item) => item.type === "cycle_detected")!;
+    expect(step.cycle).toEqual(["D", "B", "C", "D"]);
+    const preset = GRAPH_PRESETS.find((item) => item.id === run.preset)!;
+    const { container } = render(
+      <GraphCanvas nodes={preset.nodes} edges={preset.edges} start="A" target="E" directed showStart showTarget step={step} />,
+    );
+
+    expect(["A", "B", "C", "D", "E"].map((id) => nodeCircle(container, id).getAttribute("data-tone"))).toEqual([null, "rose", "rose", "rose", null]);
+    // The preset lists A → B, B → C, C → D, D → B and D → E. The middle three are the cycle.
+    const edges = container.querySelectorAll("g[data-tone]");
+    expect(Array.from(edges, (edge) => edge.querySelector("text")!.textContent)).toEqual(["2", "1", "-4"]);
+    expect(Array.from(edges, (edge) => edge.getAttribute("data-tone"))).toEqual(["rose", "rose", "rose"]);
+    // Topological sort's cycle is still the whole graph.
+    const topological = runs.graph.topological_cycle.response.steps.find((item) => item.type === "cycle_detected")!;
+    expect(topological.cycle).toBeUndefined();
   });
 });
 

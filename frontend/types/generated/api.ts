@@ -455,7 +455,7 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "bfs" | "dfs" | "dijkstra" | "a_star" | "topological_sort" | "kruskal" | "prim";
+            algorithm: "bfs" | "dfs" | "dijkstra" | "a_star" | "bellman_ford" | "topological_sort" | "kruskal" | "prim";
             /**
              * Directed
              * @default false
@@ -480,7 +480,7 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "bfs" | "dfs" | "dijkstra" | "a_star" | "topological_sort" | "kruskal" | "prim";
+            algorithm: "bfs" | "dfs" | "dijkstra" | "a_star" | "bellman_ford" | "topological_sort" | "kruskal" | "prim";
             /** Directed */
             directed: boolean;
             /** Edges */
@@ -507,6 +507,8 @@ export interface components {
         GraphStep: {
             /** Current */
             current: string | null;
+            /** Cycle */
+            cycle?: string[];
             /** Description */
             description: string;
             /** Distances */
@@ -522,6 +524,8 @@ export interface components {
             mst_edges: components["schemas"]["GraphEdge"][];
             /** Neighbor */
             neighbor: string | null;
+            /** Pass Number */
+            pass_number?: number;
             /** Path */
             path: string[];
             /** Previous */
@@ -538,7 +542,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "visit" | "inspect_edge" | "enqueue" | "dequeue" | "push" | "pop" | "relax" | "path_found" | "not_found" | "cycle_detected" | "accept_edge" | "reject_edge" | "add_to_result" | "update_frontier" | "done";
+            type: "visit" | "inspect_edge" | "enqueue" | "dequeue" | "push" | "pop" | "relax" | "path_found" | "not_found" | "cycle_detected" | "accept_edge" | "reject_edge" | "add_to_result" | "update_frontier" | "end_pass" | "done";
             /** Visited */
             visited: string[];
         };

@@ -70,16 +70,22 @@ function listText(items: readonly string[]) {
   return items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
 }
 
-type ShortestPathAlgorithm = "dijkstra" | "a_star";
+type ShortestPathAlgorithm = "dijkstra" | "a_star" | "bellman_ford";
 
 const SHORTEST_PATH_TERMS: Record<ShortestPathAlgorithm, { name: string; cost: string }> = {
   dijkstra: { name: "Dijkstra", cost: "distance" },
   a_star: { name: "A*", cost: "g-score" },
+  bellman_ford: { name: "Bellman-Ford", cost: "distance" },
 };
 
 // f = g + h can land a hair off the sum the learner works out, so it is rounded for display.
 function formatNumber(value: number) {
   return String(Math.round(value * 1e6) / 1e6);
+}
+
+// "4 - 3 = 1" rather than "4 + -3 = 1".
+function sumText(base: number, weight: number, total: number) {
+  return `${base} ${weight < 0 ? "-" : "+"} ${Math.abs(weight)} = ${formatNumber(total)}`;
 }
 
 function shortestPathQuestion(algorithm: ShortestPathAlgorithm, steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
@@ -115,7 +121,7 @@ function relaxQuestion(algorithm: ShortestPathAlgorithm, previous: GraphStep, st
   const values = [...new Map([answer, known, through, edge.weight].filter((value): value is number => value !== undefined)
     .map((value) => [String(value), value])).values()].sort((a, b) => a - b);
   const { name, cost } = SHORTEST_PATH_TERMS[algorithm];
-  const sum = `${base} + ${edge.weight} = ${through}`;
+  const sum = sumText(base, edge.weight, through);
   return question(algorithm, index, "relax-edge",
     `${name} inspects ${current} → ${neighbor}, an edge of weight ${edge.weight}. What is ${neighbor}'s ${cost} after this step?`,
     values.map(String), values.indexOf(answer),
@@ -317,9 +323,72 @@ function primNextEdgeQuestion(previous: GraphStep, step: GraphStep, next: Learni
       (lure ? ` ${edgeLabel(lure)} is ${lure.weight < answer.weight ? "lighter" : "as light"}, but it does not reach a new node from the tree.` : ""));
 }
 
+// Bellman-Ford's passes. The canvas draws each reached node's distance and each edge's weight, and
+// the stats show the pass and its limit of V - 1. Steps carry their pass number.
+export function bellmanFordQuestion(steps: readonly LearningStep[], index: number, context: LearningRunContext): LearningQuestion | null {
+  const pair = graphPair(steps, index);
+  if (!pair) return null;
+  const [previous, step] = pair;
+  const passes = nodeOrder(context, previous).length - 1;
+  // A pass's last edge and the pass's end share this step, and the end is the decision to ask about.
+  if (step.type === "end_pass") return passEndQuestion(steps, step, index, passes);
+  if (previous.type !== "inspect_edge" || previous.pass_number === undefined || isEdgeBack(previous)) return null;
+  return previous.pass_number > passes ? cycleCheckQuestion(previous, step, index) : relaxQuestion("bellman_ford", previous, step, index);
+}
+
+// An edge straight back to the node whose distance led here, such as B → A after A → B set B's
+// distance. In an undirected graph every node has one, and with a non-negative weight it can never
+// lower a distance, so asking about them would crowd out the edges that matter.
+function isEdgeBack(previous: GraphStep) {
+  const { current, neighbor, edge, distances } = previous;
+  if (current === null || neighbor === null || !edge || !distances || previous.previous?.[current] !== neighbor) return false;
+  const base = distances[current];
+  const known = distances[neighbor];
+  return base !== undefined && known !== undefined && base + edge.weight >= known;
+}
+
+function passEndQuestion(steps: readonly LearningStep[], step: GraphStep, index: number, passes: number): LearningQuestion | null {
+  const pass = step.pass_number;
+  if (pass === undefined || pass < 1 || pass > passes) return null;
+  let updates = 0;
+  for (let i = index - 1; i >= 0; i--) {
+    const earlier = steps[i];
+    if (!("frontier" in earlier) || earlier.pass_number !== pass) break;
+    if (earlier.type === "relax") updates++;
+  }
+  const answer = updates === 0 ? 1 : pass < passes ? 0 : 2;
+  const made = `Pass ${pass} made ${updates === 1 ? "1 update" : `${updates} updates`}`;
+  return question("bellman_ford", index, "pass-end", `Pass ${pass} of ${passes} is over. What does Bellman-Ford do next?`,
+    [`Start pass ${pass + 1}`, `Stop: pass ${pass} made no update`, "Check every edge once more for a negative cycle"], answer,
+    answer === 1 ? `Pass ${pass} made no update, so another pass would find the same distances. Every distance is final.`
+      : answer === 0 ? `${made}, and Bellman-Ford takes up to ${passes} passes, so it starts pass ${pass + 1} to carry the changes further.`
+        : `${made}, and ${passes} passes are enough to settle every shortest path. A distance that can still drop now means a negative cycle, so Bellman-Ford checks every edge once more.`);
+}
+
+function cycleCheckQuestion(previous: GraphStep, step: GraphStep, index: number): LearningQuestion | null {
+  const { current, neighbor, edge, distances } = previous;
+  if (current === null || neighbor === null || !edge || !distances) return null;
+  const base = distances[current];
+  const known = distances[neighbor];
+  // An edge from an unreached node, or to one, says nothing about a cycle.
+  if (base === undefined || known === undefined) return null;
+  const through = base + edge.weight;
+  // A difference this small would turn on rounding the learner cannot see.
+  if (through !== known && Math.abs(through - known) < EPSILON) return null;
+  const drops = through < known;
+  if (drops !== (step.type === "cycle_detected")) return null;
+  const sum = sumText(base, edge.weight, through);
+  return question("bellman_ford", index, "cycle-check",
+    `In the negative-cycle check, Bellman-Ford inspects ${current} → ${neighbor}, an edge of weight ${edge.weight}. What does it find?`,
+    [`${neighbor}'s distance ${known} is final`, `${neighbor}'s distance can still drop: the graph has a negative cycle`], drops ? 1 : 0,
+    drops ? `${sum}, less than ${neighbor}'s ${known}. After every pass, only a negative cycle can still lower a distance.`
+      : `${sum}, which is not less than ${neighbor}'s ${known}, so this edge cannot lower it.`);
+}
+
 export const graphStrategies: Record<string, LearningStrategy> = {
   dijkstra: (steps, index, context) => shortestPathQuestion("dijkstra", steps, index, context),
   a_star: (steps, index, context) => shortestPathQuestion("a_star", steps, index, context),
+  bellman_ford: bellmanFordQuestion,
   topological_sort: topologicalSortQuestion,
   kruskal: kruskalQuestion,
   prim: primQuestion,

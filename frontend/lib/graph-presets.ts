@@ -129,6 +129,37 @@ export const GRAPH_PRESETS: GraphPreset[] = [
     ],
     defaultStart: "A", defaultTarget: "G",
   },
+  {
+    id: "negative-weights",
+    label: "Negative weights",
+    description: "Edge B → C weighs -3, so the longer route through B is the shortest. The edges are listed in an order that takes Bellman-Ford three passes.",
+    nodes: [
+      { id: "A", x: 80, y: 205 }, { id: "B", x: 245, y: 85 }, { id: "C", x: 245, y: 325 },
+      { id: "D", x: 420, y: 325 }, { id: "E", x: 570, y: 205 },
+    ],
+    // Bellman-Ford inspects edges in this order, so C → D and D → E come first, before C has a distance.
+    edges: [
+      { source: "C", target: "D", weight: 2 }, { source: "D", target: "E", weight: 1 },
+      { source: "A", target: "B", weight: 4 }, { source: "A", target: "C", weight: 2 },
+      { source: "B", target: "C", weight: -3 },
+    ],
+    defaultStart: "A", defaultTarget: "E", defaultDirected: true,
+  },
+  {
+    id: "negative-cycle",
+    label: "Negative cycle",
+    description: "B → C → D → B weighs -1 in total, so every lap around it lowers the distances again and no shortest path exists.",
+    nodes: [
+      { id: "A", x: 80, y: 205 }, { id: "B", x: 230, y: 90 }, { id: "C", x: 430, y: 90 },
+      { id: "D", x: 330, y: 300 }, { id: "E", x: 560, y: 300 },
+    ],
+    edges: [
+      { source: "A", target: "B", weight: 1 }, { source: "B", target: "C", weight: 2 },
+      { source: "C", target: "D", weight: 1 }, { source: "D", target: "B", weight: -4 },
+      { source: "D", target: "E", weight: 2 },
+    ],
+    defaultStart: "A", defaultTarget: "E", defaultDirected: true,
+  },
 ];
 
 export function createAdmissibleHeuristics(

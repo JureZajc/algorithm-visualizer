@@ -427,7 +427,7 @@ describe("graph node values", () => {
     const storing = new Set(graphRuns
       .filter((run) => run.steps.some((item) => Object.keys((item as GraphStep).distances ?? {}).length > 0))
       .map((run) => run.algorithm));
-    expect([...storing].sort()).toEqual(["a_star", "dijkstra", "topological_sort"]);
+    expect([...storing].sort()).toEqual(["a_star", "bellman_ford", "dijkstra", "topological_sort"]);
     for (const algorithm of storing) expect(NODE_VALUE_LABELS[algorithm as GraphAlgorithm]).toBeDefined();
     expect(Object.keys(NODE_VALUE_LABELS).sort()).toEqual([...storing].sort());
   });

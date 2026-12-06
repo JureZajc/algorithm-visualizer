@@ -684,6 +684,7 @@
               "dfs",
               "dijkstra",
               "a_star",
+              "bellman_ford",
               "topological_sort",
               "kruskal",
               "prim"
@@ -762,6 +763,7 @@
               "dfs",
               "dijkstra",
               "a_star",
+              "bellman_ford",
               "topological_sort",
               "kruskal",
               "prim"
@@ -856,6 +858,13 @@
             ],
             "title": "Current"
           },
+          "cycle": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cycle",
+            "type": "array"
+          },
           "description": {
             "title": "Description",
             "type": "string"
@@ -922,6 +931,10 @@
               }
             ],
             "title": "Neighbor"
+          },
+          "pass_number": {
+            "title": "Pass Number",
+            "type": "integer"
           },
           "path": {
             "items": {
@@ -992,6 +1005,7 @@
               "reject_edge",
               "add_to_result",
               "update_frontier",
+              "end_pass",
               "done"
             ],
             "title": "Type",

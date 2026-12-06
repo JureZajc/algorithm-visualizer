@@ -59,7 +59,7 @@ export function nextFreeNodePosition(nodes: GraphNodePosition[]) {
 // `data-tone`, so a test can check the drawing against GraphVisualizer's legends. Amber is the
 // current action: the halo around each node the step acts on, the edge it acts on, and an acted-on
 // node that has no state yet. The other tones are states that outlast the step.
-type NodeTone = Extract<LegendTone, "amber" | "sky" | "violet" | "emerald" | "teal" | "rose-soft">;
+type NodeTone = Extract<LegendTone, "amber" | "sky" | "violet" | "emerald" | "teal" | "rose" | "rose-soft">;
 type EdgeTone = Extract<LegendTone, "amber" | "emerald" | "cyan" | "rose">;
 
 const NODE_CLASSES: Record<NodeTone | "default", { node: string; text: string }> = {
@@ -68,6 +68,7 @@ const NODE_CLASSES: Record<NodeTone | "default", { node: string; text: string }>
   violet: { node: "fill-violet-500 stroke-violet-700", text: "fill-white" },
   emerald: { node: "fill-emerald-500 stroke-emerald-700", text: "fill-white" },
   teal: { node: "fill-teal-500 stroke-teal-700", text: "fill-white" },
+  rose: { node: "fill-rose-500 stroke-rose-700", text: "fill-white" },
   "rose-soft": { node: "fill-rose-100 stroke-rose-500", text: "fill-slate-800" },
   default: { node: "fill-white stroke-slate-500", text: "fill-slate-800" },
 };
@@ -85,6 +86,8 @@ const START_RING_TONE: LegendTone = "emerald-soft";
 const TARGET_RING_TONE: LegendTone = "rose-soft";
 
 interface NodeStates {
+  /** The negative cycle Bellman-Ford found. */
+  cycle: Set<string>;
   path: string[];
   result: Set<string>;
   frontier: Set<string>;
@@ -97,7 +100,13 @@ interface NodeStates {
  * what the step did to it, such as joining the frontier.
  */
 function nodeTone(step: GraphStep | null, nodeId: string, states: NodeStates): NodeTone | null {
-  if (step?.type === "cycle_detected") return "rose-soft";
+  // Bellman-Ford names the nodes on its negative cycle. Topological sort names none: its cycle
+  // leaves the whole graph without an order.
+  if (states.cycle.size > 0) {
+    if (states.cycle.has(nodeId)) return "rose";
+  } else if (step?.type === "cycle_detected") {
+    return "rose-soft";
+  }
   if (states.path.includes(nodeId)) return "emerald";
   if (states.result.has(nodeId)) return "teal";
   if (states.frontier.has(nodeId)) return "violet";
@@ -106,8 +115,12 @@ function nodeTone(step: GraphStep | null, nodeId: string, states: NodeStates): N
   return null;
 }
 
-/** The edge the step acts on is amber, unless the step accepted it into the tree or rejected it. */
-function edgeTone(stepType: GraphStepType | null, isActive: boolean, isTreeOrPath: boolean, isCandidate: boolean): EdgeTone | null {
+/**
+ * The edge the step acts on is amber, unless the step accepted it into the tree or rejected it.
+ * An edge of a negative cycle is rose.
+ */
+function edgeTone(stepType: GraphStepType | null, isActive: boolean, isTreeOrPath: boolean, isCandidate: boolean, isCycle: boolean): EdgeTone | null {
+  if (isCycle) return "rose";
   if (isActive) return stepType === "reject_edge" ? "rose" : isTreeOrPath ? "emerald" : "amber";
   if (isTreeOrPath) return "emerald";
   if (isCandidate) return "cyan";
@@ -160,13 +173,16 @@ export function GraphCanvas({
 
   const positions = new Map(nodes.map((node) => [node.id, node]));
   const path = step?.path ?? [];
+  const cycle = step?.cycle ?? [];
   const states: NodeStates = {
+    cycle: new Set(cycle),
     path,
     result: new Set(step?.result ?? []),
     frontier: new Set(step?.frontier ?? []),
     visited: new Set(step?.visited ?? []),
   };
   const pathEdges = new Set(path.slice(1).map((node, index) => edgeKey(path[index], node, directed)));
+  const cycleEdges = new Set(cycle.slice(1).map((node, index) => edgeKey(cycle[index], node, directed)));
   const candidateEdges = edgeKeys(step?.frontier_edges ?? [], false);
   const mstEdges = edgeKeys(step?.mst_edges ?? [], false);
   const activeEdgeKey = step?.edge ? edgeKey(step.edge.source, step.edge.target, directed) : null;
@@ -219,7 +235,7 @@ export function GraphCanvas({
     <OverflowFrame
       className="rounded-2xl border border-slate-200 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.10),transparent_64%)] shadow-inner"
       focusable={!canPlaceNode}
-      footer={step ? <StateSummary parts={graphSummary(step)} /> : null}
+      footer={step ? <StateSummary parts={graphSummary(step, nodes.length)} /> : null}
       label="Graph"
     >
       {/* A readable minimum width; narrow screens scroll the graph instead of shrinking it. */}
@@ -262,7 +278,7 @@ export function GraphCanvas({
             const isTreeOrPath = pathEdges.has(key) || mstEdges.has(undirectedKey);
             const isCandidate = candidateEdges.has(undirectedKey);
             const isActive = activeEdgeKey === key;
-            const tone = edgeTone(step?.type ?? null, isActive, isTreeOrPath, isCandidate);
+            const tone = edgeTone(step?.type ?? null, isActive, isTreeOrPath, isCandidate, cycleEdges.has(key));
             const classes = EDGE_CLASSES[tone ?? "default"];
             const midX = (source.x + targetNode.x) / 2;
             const midY = (source.y + targetNode.y) / 2;

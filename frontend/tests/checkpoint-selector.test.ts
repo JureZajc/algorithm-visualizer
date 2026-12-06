@@ -115,6 +115,10 @@ const pinned: Record<string, string> = {
   prim_mst: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 15 next-edge, 19 edge-decision, 23 edge-decision",
   prim_disconnected: "1 next-edge, 5 edge-decision, 8 edge-decision, 11 edge-decision, 14 edge-decision, 17 edge-decision",
   prim_tie: "4 next-edge, 8 edge-decision, 11 edge-decision",
+  bellman_ford_default: "5 relax-edge, 8 relax-edge, 13 pass-end, 17 relax-edge, 21 relax-edge",
+  bellman_ford_negative: "8 relax-edge, 11 relax-edge, 16 relax-edge, 19 relax-edge, 23 pass-end",
+  bellman_ford_cycle: "4 relax-edge, 11 pass-end, 14 relax-edge, 21 pass-end, 24 relax-edge, 31 pass-end, 36 relax-edge, 43 cycle-check",
+  bellman_ford_weighted: "8 relax-edge, 14 relax-edge, 18 relax-edge, 25 pass-end, 32 relax-edge, 35 relax-edge, 42 pass-end",
 
   // Dynamic programming
   unique_paths_default: "10 dependencies, 15 computed-value, 18 dependencies, 23 computed-value, 27 computed-value, 32 dependencies",
