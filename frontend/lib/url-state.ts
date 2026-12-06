@@ -24,7 +24,7 @@ import {
 } from "@/lib/dynamic-programming-input";
 import { parseGraphJson, type ActiveGraph } from "@/lib/graph-input";
 import { GRAPH_PRESETS } from "@/lib/graph-presets";
-import { validateHashValues, validateTableSize, validateTarget as validateHashTarget } from "@/lib/hash-tables-input";
+import { validateDeletions, validateHashValues, validateTableSize, validateTarget as validateHashTarget } from "@/lib/hash-tables-input";
 import { parseInteger } from "@/lib/number-input";
 import { validateCountDraft as validateSearchingCount, validateTarget as validateSearchingTarget } from "@/lib/searching-input";
 import { validateCountDraft as validateSortingCount } from "@/lib/sorting-input";
@@ -533,6 +533,8 @@ export interface HashTablesQueryState {
   tableSize: string;
   /** The key to search for, for operations that take one. */
   target?: string;
+  /** The keys to delete as the control holds them, for the delete operation. */
+  deletions?: string;
 }
 
 export function parseHashTablesQuery(query?: string): Partial<HashTablesQueryState> {
@@ -543,11 +545,14 @@ export function parseHashTablesQuery(query?: string): Partial<HashTablesQuerySta
   const parsedTableSize = tableSize === undefined ? null : validateTableSize(tableSize);
   const target = readFilled(params, "target");
   const parsedTarget = target === undefined ? null : validateHashTarget(target, true);
+  const deletions = readValue(params, "deletions");
+  const parsedDeletions = deletions === undefined ? null : validateDeletions(deletions, true);
   return {
     algorithm: readOption(params, "algorithm", HASH_TABLE_ALGORITHM_LABELS),
     values: parsedValues?.ok ? parsedValues.values.join(", ") : undefined,
     tableSize: parsedTableSize?.ok ? String(parsedTableSize.tableSize) : undefined,
     target: parsedTarget?.ok ? String(parsedTarget.target) : undefined,
+    deletions: parsedDeletions?.ok ? parsedDeletions.deletions?.join(", ") : undefined,
   };
 }
 
@@ -557,6 +562,7 @@ export function hashTablesQuery(state: HashTablesQueryState) {
     ["values", compactList(state.values)],
     ["table_size", state.tableSize.trim()],
     ["target", state.target?.trim()],
+    ["deletions", state.deletions === undefined ? undefined : compactList(state.deletions)],
   ]);
 }
 

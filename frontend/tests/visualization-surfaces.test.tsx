@@ -10,9 +10,9 @@ import { TreeCanvas } from "@/components/tree-canvas";
 import { VisualizationPanel } from "@/components/visualizer-panel";
 import type { BacktrackingCell, SudokuBoard } from "@/types/backtracking";
 import type { GraphAlgorithm, GraphStep } from "@/types/graph";
-import type { HashTableSnapshot } from "@/types/hash-tables";
+import type { HashTableSnapshot, HashTableStep } from "@/types/hash-tables";
 import type { TreeNode, TreeStep } from "@/types/trees";
-import { runs } from "./learning-fixtures";
+import { run, runs } from "./learning-fixtures";
 
 vi.mock("@/lib/api", () => ({ fetchGraphSteps: vi.fn() }));
 
@@ -310,6 +310,7 @@ describe("hash table view", () => {
       { index: 1, items: [] },
       { index: 2, items: [5] },
     ],
+    tombstones: [],
   };
 
   it("lists buckets and their chains and states the counts", () => {
@@ -325,12 +326,29 @@ describe("hash table view", () => {
   it("lists probing slots", () => {
     render(
       <HashTableView
-        table={{ strategy: "linear_probing", size: 2, buckets: [{ index: 0, items: [4] }, { index: 1, items: [] }] }}
+        table={{ strategy: "linear_probing", size: 2, buckets: [{ index: 0, items: [4] }, { index: 1, items: [] }], tombstones: [] }}
         step={null}
       />,
     );
     expect(screen.getByText("2 slots · 1 key stored")).toBeTruthy();
     expect(screen.getByRole("list", { name: "Slots" }).children).toHaveLength(2);
+  });
+
+  it("marks tombstones apart from empty slots, and names the key a delete just removed", () => {
+    const sample = run("hash_probing_delete");
+    // Step 6 replaces 22 in slot 3 with a tombstone.
+    const deleteStep = sample.steps[5] as HashTableStep;
+    const { rerender } = render(<HashTableView table={deleteStep.table} step={deleteStep} />);
+    expect(screen.getByText("10 slots · 3 keys stored · 1 tombstone")).toBeTruthy();
+    const slots = screen.getByRole("list", { name: "Slots" }).children;
+    expect(slots[3].textContent).toBe("slot 3activedeleted key 22tombstone");
+    expect(slots[6].textContent).toBe("slot 6empty");
+
+    // Later steps keep the tombstone but no longer name the removed key.
+    const done = sample.steps.at(-1) as HashTableStep;
+    rerender(<HashTableView table={done.table} step={done} />);
+    expect(screen.getByText("10 slots · 2 keys stored · 2 tombstones")).toBeTruthy();
+    expect(screen.getByRole("list", { name: "Slots" }).children[3].textContent).toBe("slot 3tombstone");
   });
 });
 

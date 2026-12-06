@@ -559,6 +559,16 @@ export interface components {
             detail?: components["schemas"]["ValidationError"][];
         };
         /**
+         * HashDeleteResult
+         * @description Result of a delete run: which keys it removed and which it did not find.
+         */
+        HashDeleteResult: {
+            /** Deleted */
+            deleted: (number | string)[];
+            /** Missing */
+            missing: (number | string)[];
+        };
+        /**
          * HashInsertResult
          * @description Result of an insert run: the table's size and final load factor.
          */
@@ -600,6 +610,8 @@ export interface components {
         };
         /** HashTableInput */
         HashTableInput: {
+            /** Deletions */
+            deletions?: (number | string)[];
             /** Table Size */
             table_size: number;
             /** Target */
@@ -613,7 +625,9 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "hash_insert_chaining" | "hash_search_chaining" | "hash_insert_linear_probing" | "hash_search_linear_probing";
+            algorithm: "hash_insert_chaining" | "hash_search_chaining" | "hash_insert_linear_probing" | "hash_search_linear_probing" | "hash_delete_linear_probing";
+            /** Deletions */
+            deletions?: (number | string)[] | null;
             /**
              * Table Size
              * @default 10
@@ -630,7 +644,7 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "hash_insert_chaining" | "hash_search_chaining" | "hash_insert_linear_probing" | "hash_search_linear_probing";
+            algorithm: "hash_insert_chaining" | "hash_search_chaining" | "hash_insert_linear_probing" | "hash_search_linear_probing" | "hash_delete_linear_probing";
             input: components["schemas"]["HashTableInput"];
             /** Step Count */
             step_count: number;
@@ -648,6 +662,8 @@ export interface components {
              * @enum {string}
              */
             strategy: "separate_chaining" | "linear_probing";
+            /** Tombstones */
+            tombstones: number[];
         };
         /**
          * HashTableStep
@@ -667,13 +683,13 @@ export interface components {
             /** Pseudocode Line */
             pseudocode_line: number | null;
             /** Result */
-            result: components["schemas"]["HashInsertResult"] | components["schemas"]["HashSearchResult"] | null;
+            result: components["schemas"]["HashInsertResult"] | components["schemas"]["HashSearchResult"] | components["schemas"]["HashDeleteResult"] | null;
             table: components["schemas"]["HashTableSnapshot"];
             /**
              * Type
              * @enum {string}
              */
-            type: "hash" | "inspect_bucket" | "compare" | "insert" | "collision" | "probe" | "found" | "not_found" | "done";
+            type: "hash" | "inspect_bucket" | "compare" | "insert" | "collision" | "probe" | "found" | "not_found" | "skip_tombstone" | "delete" | "done";
             /** Visited Buckets */
             visited_buckets: number[];
         };

@@ -188,6 +188,16 @@ const RESTORES: { name: string; component: Category; query: string; check: () =>
       expect(field(/^Target/).value).toBe("apple");
     },
   },
+  {
+    name: "Hash Tables (delete)",
+    component: HashTablesVisualizer,
+    query: "algorithm=hash_delete_linear_probing&values=12,22,32,5&table_size=10&deletions=22,7,22",
+    check: () => {
+      expect(select("Hash table operation").value).toBe("hash_delete_linear_probing");
+      expect(field(/^Keys to delete/).value).toBe("22, 7, 22");
+      expect(screen.queryByLabelText(/^Target/)).toBeNull();
+    },
+  },
 ];
 
 const CATEGORIES: { name: string; component: Category }[] = [
@@ -224,7 +234,7 @@ describe("restoring a category from a query", () => {
   it.each(CATEGORIES)("$name falls back to its defaults for invalid values", ({ component: Component }) => {
     const expected = defaultQuery(Component);
     const onQueryChange = vi.fn();
-    const invalid = "algorithm=bogus&algorithms=bubble_sort&numbers=1,x&values=,,&target=&graph=nowhere&table_size=0&board=12";
+    const invalid = "algorithm=bogus&algorithms=bubble_sort&numbers=1,x&values=,,&target=&deletions=,,&graph=nowhere&table_size=0&board=12";
     render(<Component {...props} initialQuery={invalid} onQueryChange={onQueryChange} />);
     expect(onQueryChange).toHaveBeenLastCalledWith(expected);
     expectNoRequests();
@@ -233,7 +243,7 @@ describe("restoring a category from a query", () => {
   it.each(CATEGORIES)("$name ignores values over the length cap", ({ component: Component }) => {
     const expected = defaultQuery(Component);
     const long = "1,".repeat(MAX_QUERY_VALUE_LENGTH);
-    const oversized = ["algorithm", "algorithms", "numbers", "values", "target", "graph", "table_size", "board"]
+    const oversized = ["algorithm", "algorithms", "numbers", "values", "target", "deletions", "graph", "table_size", "board"]
       .map((key) => `${key}=${long}`)
       .join("&");
     const onQueryChange = vi.fn();

@@ -21,6 +21,8 @@ const BUCKET_STATE_CLASSES: Record<HashTableStepType | "visited" | "hash" | "idl
   probe: "border-cyan-400 bg-cyan-50 shadow-cyan-100",
   found: "border-emerald-400 bg-emerald-50 shadow-emerald-100",
   not_found: "border-slate-400 bg-slate-100 shadow-slate-100",
+  skip_tombstone: "border-fuchsia-400 bg-fuchsia-50 shadow-fuchsia-100",
+  delete: "border-fuchsia-500 bg-fuchsia-50 shadow-fuchsia-100",
   done: "border-emerald-400 bg-emerald-50 shadow-emerald-100",
   visited: "border-indigo-200 bg-indigo-50/60 shadow-none",
   idle: "border-slate-200 bg-white shadow-none",
@@ -35,6 +37,8 @@ const ITEM_STATE_CLASSES: Record<HashTableStepType | "idle", string> = {
   probe: "border-cyan-300 bg-cyan-100 text-cyan-900",
   found: "border-emerald-500 bg-emerald-500 text-white",
   not_found: "border-slate-400 bg-slate-500 text-white",
+  skip_tombstone: "border-slate-200 bg-white text-slate-800",
+  delete: "border-fuchsia-700 bg-fuchsia-700 text-white",
   done: "border-emerald-500 bg-emerald-500 text-white",
   idle: "border-slate-200 bg-white text-slate-800",
 };
@@ -44,7 +48,12 @@ export function HashTableView({ table, step }: HashTableViewProps) {
   const containerName = isProbing ? "slot" : "bucket";
   const containerCount = table.buckets.length;
   const keyCount = table.buckets.reduce((total, bucket) => total + bucket.items.length, 0);
-  const caption = `${plural(containerCount, containerName)} · ${plural(keyCount, "key")} stored`;
+  const tombstoneCount = table.tombstones.length;
+  const caption = [
+    plural(containerCount, containerName),
+    `${plural(keyCount, "key")} stored`,
+    ...(tombstoneCount > 0 ? [plural(tombstoneCount, "tombstone")] : []),
+  ].join(" · ");
 
   return (
     <OverflowFrame
@@ -121,7 +130,7 @@ function LinearProbingTable({ table, step }: HashTableViewProps) {
             key={bucket.index}
           >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-black text-slate-500">
+              <span className="font-mono text-xs font-black text-slate-600">
                 slot {bucket.index}
               </span>
               <BucketBadge index={bucket.index} step={step} />
@@ -132,6 +141,8 @@ function LinearProbingTable({ table, step }: HashTableViewProps) {
                 isActive={isActiveItem(bucket.index, item, step)}
                 stepType={step?.type ?? null}
               />
+            ) : table.tombstones.includes(bucket.index) ? (
+              <Tombstone deleted={step?.type === "delete" && step.active_bucket === bucket.index ? step.active_item : null} />
             ) : (
               <div className="flex min-h-11 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white/70 px-2 text-xs font-bold text-slate-500">
                 empty
@@ -161,6 +172,24 @@ function HashItem({
     >
       <span className="truncate">{formatKey(item)}</span>
     </span>
+  );
+}
+
+/** A slot whose key was deleted. It holds no key, but probes continue past it. */
+function Tombstone({ deleted }: { deleted: HashKey | null }) {
+  return (
+    <div
+      className="flex min-h-11 flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg border border-fuchsia-300 bg-fuchsia-50 px-2 py-1 text-xs font-bold text-fuchsia-800"
+      title="Tombstone: a deleted key's slot, which probes continue past"
+    >
+      {deleted !== null ? (
+        <span className={`inline-flex min-h-8 min-w-8 max-w-full items-center justify-center rounded-md border px-2 font-mono text-sm font-black line-through ${ITEM_STATE_CLASSES.delete}`}>
+          <span className="sr-only">deleted key </span>
+          <span className="truncate">{formatKey(deleted)}</span>
+        </span>
+      ) : null}
+      tombstone
+    </div>
   );
 }
 

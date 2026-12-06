@@ -23,6 +23,7 @@ const strategies: Record<string, LearningStrategy> = {
   hash_search_chaining: (steps, index) => hashTableQuestion("hash_search_chaining", steps, index),
   hash_insert_linear_probing: (steps, index) => hashTableQuestion("hash_insert_linear_probing", steps, index),
   hash_search_linear_probing: (steps, index) => hashTableQuestion("hash_search_linear_probing", steps, index),
+  hash_delete_linear_probing: (steps, index) => hashTableQuestion("hash_delete_linear_probing", steps, index),
   ...sortingStrategies,
   ...treeStrategies,
   ...graphStrategies,

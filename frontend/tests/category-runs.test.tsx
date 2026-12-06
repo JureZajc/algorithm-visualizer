@@ -13,6 +13,8 @@ import { TreesVisualizer } from "@/components/trees-visualizer";
 import { RUN_TIMEOUT_MS, runTimeoutMessage } from "@/hooks/use-visualization-run";
 import * as api from "@/lib/api";
 import type { MetadataSourceProps } from "@/types/algorithm";
+import type { HashTableResponse } from "@/types/hash-tables";
+import { run } from "./learning-fixtures";
 
 vi.mock("@/lib/api", () => ({
   fetchBacktrackingSteps: vi.fn(),
@@ -214,5 +216,35 @@ describe("category controls", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
     expect(pressed()).toEqual(["Start"]);
     expect(screen.getByRole("button", { name: "End", pressed: false })).toBeTruthy();
+  });
+});
+
+describe("hash table delete", () => {
+  it("sends the keys to delete in order and reports what the delete removed", async () => {
+    const steps = run("hash_probing_delete").steps;
+    vi.mocked(api.fetchHashTableSteps).mockResolvedValue({ steps } as unknown as HashTableResponse);
+    render(<HashTablesVisualizer {...props} />);
+
+    fireEvent.change(screen.getByLabelText("Hash table operation"), { target: { value: "hash_delete_linear_probing" } });
+    expect(screen.queryByLabelText(/^Target/)).toBeNull();
+    expect((screen.getByLabelText(/^Keys to delete/) as HTMLInputElement).value).toBe("22, 32, 42");
+    fireEvent.click(startButton());
+
+    expect(api.fetchHashTableSteps).toHaveBeenCalledWith(
+      { algorithm: "hash_delete_linear_probing", values: [12, 22, 32, 5], table_size: 10, deletions: [22, 32, 42] },
+      expect.any(AbortSignal),
+    );
+    await waitFor(() => expect(screen.getByText(`Step 1 / ${steps.length}`)).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Jump to last step" }));
+    expect(screen.getAllByText("2 keys deleted, 42 not found").length).toBeGreaterThan(0);
+  });
+
+  it("checks the keys to delete before it starts", () => {
+    render(<HashTablesVisualizer {...props} />);
+    fireEvent.change(screen.getByLabelText("Hash table operation"), { target: { value: "hash_delete_linear_probing" } });
+    fireEvent.change(screen.getByLabelText(/^Keys to delete/), { target: { value: "22,,32" } });
+
+    expect(screen.getByText("Use commas between keys without empty entries.")).toBeTruthy();
+    expect(startButton().disabled).toBe(true);
   });
 });

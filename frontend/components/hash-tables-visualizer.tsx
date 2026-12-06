@@ -13,6 +13,7 @@ import { useLearningPlayback } from "@/hooks/use-learning-playback";
 import { useVisualizationRun } from "@/hooks/use-visualization-run";
 import { fetchHashTableSteps } from "@/lib/api";
 import {
+  validateDeletions,
   validateHashValues,
   validateLinearCapacity,
   validateTableSize,
@@ -32,9 +33,12 @@ import {
 const DEFAULT_VALUES = "12, 22, 32, 5";
 const DEFAULT_TARGET = "32";
 const DEFAULT_TABLE_SIZE = "10";
+// Deleting 22 leaves a tombstone that the probe for 32 must pass, and 42 passes both
+// tombstones before an empty slot shows that it is missing.
+const DEFAULT_DELETIONS = "22, 32, 42";
 
-// The colors HashTableView draws: tinted buckets for hashing, checking, and probing, and
-// filled keys for what happens to the active key.
+// The colors HashTableView draws: tinted buckets for hashing, checking, probing, and
+// tombstones, and filled keys for what happens to the active key.
 const HASH: LegendItem = { label: "Hash", tone: "sky-soft" };
 const CHECKED: LegendItem = { label: "Checked", tone: "indigo-soft" };
 const COMPARE: LegendItem = { label: "Compare", tone: "amber" };
@@ -43,11 +47,14 @@ const INSERTED: LegendItem = { label: "Inserted", tone: "violet" };
 const FOUND: LegendItem = { label: "Found", tone: "emerald" };
 const NOT_FOUND: LegendItem = { label: "Not found", tone: "slate" };
 const PROBE: LegendItem = { label: "Probe", tone: "cyan-soft" };
+const TOMBSTONE: LegendItem = { label: "Tombstone", tone: "fuchsia-soft" };
+const DELETED: LegendItem = { label: "Deleted", tone: "fuchsia" };
 const LEGENDS: Record<HashTableAlgorithm, LegendItem[]> = {
   hash_insert_chaining: [HASH, CHECKED, COLLISION, INSERTED],
   hash_search_chaining: [HASH, CHECKED, COMPARE, FOUND, NOT_FOUND],
   hash_insert_linear_probing: [HASH, CHECKED, PROBE, COLLISION, INSERTED],
   hash_search_linear_probing: [HASH, CHECKED, PROBE, COMPARE, FOUND, NOT_FOUND],
+  hash_delete_linear_probing: [HASH, CHECKED, PROBE, COMPARE, TOMBSTONE, DELETED, NOT_FOUND],
 };
 
 export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: MetadataSourceProps & QueryStateProps) {
@@ -56,13 +63,21 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
   const [valuesInput, setValuesInput] = useState(restored.values ?? DEFAULT_VALUES);
   const [tableSizeInput, setTableSizeInput] = useState(restored.tableSize ?? DEFAULT_TABLE_SIZE);
   const [targetInput, setTargetInput] = useState(restored.target ?? DEFAULT_TARGET);
+  const [deletionsInput, setDeletionsInput] = useState(restored.deletions ?? DEFAULT_DELETIONS);
   const [speed, setSpeed] = useState(520);
   const run = useVisualizationRun();
   const playback = useLearningPlayback<HashTableStep>(speed, algorithm);
   const isLoading = run.isLoading;
   const currentStep = playback.currentStep;
   const isSearch = isSearchAlgorithm(algorithm);
-  const query = hashTablesQuery({ algorithm, values: valuesInput, tableSize: tableSizeInput, target: isSearch ? targetInput : undefined });
+  const isDelete = algorithm === "hash_delete_linear_probing";
+  const query = hashTablesQuery({
+    algorithm,
+    values: valuesInput,
+    tableSize: tableSizeInput,
+    target: isSearch ? targetInput : undefined,
+    deletions: isDelete ? deletionsInput : undefined,
+  });
   useEffect(() => {
     onQueryChange?.(query);
   }, [onQueryChange, query]);
@@ -70,6 +85,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
   const valuesValidation = validateHashValues(valuesInput);
   const tableSizeValidation = validateTableSize(tableSizeInput);
   const targetValidation = validateTarget(targetInput, isSearch);
+  const deletionsValidation = validateDeletions(deletionsInput, isDelete);
   const capacityError = validateLinearCapacity(
     strategy,
     valuesValidation,
@@ -79,6 +95,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
     !valuesValidation.ok ||
     !tableSizeValidation.ok ||
     !targetValidation.ok ||
+    !deletionsValidation.ok ||
     capacityError !== null;
   const editingDisabled = playback.isPlaying || isLoading;
   const displayedTable =
@@ -88,6 +105,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
       strategy,
     );
   const result = formatResult(algorithm, playback.isComplete, currentStep);
+  const resultLabel = isSearch ? "Search result" : isDelete ? "Delete result" : "Insert result";
 
   function resetForInputChange() {
     run.clearError();
@@ -104,6 +122,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
       !valuesValidation.ok ||
       !tableSizeValidation.ok ||
       !targetValidation.ok ||
+      !deletionsValidation.ok ||
       capacityError !== null
     ) {
       return;
@@ -114,6 +133,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
       values: valuesValidation.values,
       table_size: tableSizeValidation.tableSize,
       ...(isSearch ? { target: targetValidation.target } : {}),
+      ...(isDelete ? { deletions: deletionsValidation.deletions } : {}),
     };
     return run.start({
       onStart: playback.reset,
@@ -178,6 +198,20 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
         />
       ) : null}
 
+      {isDelete ? (
+        <InputField
+          error={deletionsValidation.ok ? undefined : deletionsValidation.error}
+          helperText="Use 1 to 31 keys, deleted in order."
+          label="Keys to delete"
+          value={deletionsInput}
+          disabled={editingDisabled}
+          onChange={(event) => {
+            setDeletionsInput(event.target.value);
+            resetForInputChange();
+          }}
+        />
+      ) : null}
+
       <SpeedField min={100} max={1200} step={20} value={speed} onChange={setSpeed} />
 
       <ActionRow className="md:col-span-2 xl:col-span-6">
@@ -235,7 +269,7 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
           })}
           description={currentStep?.description ?? "Enter keys and start the hash table visualization."}
           legend={LEGENDS[algorithm]}
-          resultSummary={playback.isComplete ? <span>{isSearch ? "Search result" : "Insert result"}: <span className="font-mono text-xs">{result}</span></span> : null}
+          resultSummary={playback.isComplete ? <span>{resultLabel}: <span className="font-mono text-xs">{result}</span></span> : null}
         >
           <HashTableView table={displayedTable} step={currentStep} />
         </VisualizationPanel>
@@ -247,13 +281,16 @@ export function HashTablesVisualizer({ initialQuery, onQueryChange, ...props }: 
           currentStep={playback.currentStepIndex + 1}
           totalSteps={playback.steps.length}
           elapsedMs={playback.elapsedMs}
-          resultLabel={isSearch ? "Search result" : "Insert result"}
+          resultLabel={resultLabel}
           result={<span className="font-mono text-xs font-medium">{result}</span>}
         >
           <Stat label="Input values"><span className="font-mono text-xs">{valuesValidation.ok ? formatKeyList(valuesValidation.values) : "Invalid input"}</span></Stat>
           <Stat label="Table size"><span className="font-mono text-xs">{tableSizeValidation.ok ? tableSizeValidation.tableSize : "Invalid"}</span></Stat>
           <Stat label="Hash index"><span className="font-mono text-xs">{currentStep?.hash_index ?? "None"}</span></Stat>
           <Stat label="Visited buckets"><span className="font-mono text-xs">{currentStep?.visited_buckets.length ? currentStep.visited_buckets.join(" -> ") : "None"}</span></Stat>
+          {isDelete ? (
+            <Stat label="Tombstones"><span className="font-mono text-xs">{displayedTable.tombstones.length ? displayedTable.tombstones.join(", ") : "None"}</span></Stat>
+          ) : null}
         </VisualizerStats>
       }
     />
@@ -281,6 +318,7 @@ function createPreviewTable(
       index,
       items: [],
     })),
+    tombstones: [],
   };
 }
 
@@ -297,6 +335,12 @@ function formatResult(
     return currentStep.result.found === true
       ? `Found ${target} at bucket ${bucket}`
       : `${target} was not found`;
+  }
+
+  const { deleted, missing } = currentStep.result;
+  if (Array.isArray(deleted) && Array.isArray(missing)) {
+    const removed = `${deleted.length} ${deleted.length === 1 ? "key" : "keys"} deleted`;
+    return missing.length > 0 ? `${removed}, ${formatKeyList(missing as HashKey[])} not found` : removed;
   }
 
   const values = currentStep.result.values;

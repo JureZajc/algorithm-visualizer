@@ -16,18 +16,39 @@ export type ParsedTarget =
   | { ok: true; target: HashKey | null }
   | { ok: false; error: string };
 
+export type ParsedDeletions =
+  | { ok: true; deletions: HashKey[] | null }
+  | { ok: false; error: string };
+
 export function validateHashValues(raw: string): ParsedValues {
+  return validateKeyList(raw, LIMITS.values, "keys");
+}
+
+/** The keys a delete removes, in order. Other operations take none. */
+export function validateDeletions(raw: string, isDelete: boolean): ParsedDeletions {
+  if (!isDelete) {
+    return { ok: true, deletions: null };
+  }
+  const parsed = validateKeyList(raw, LIMITS.deletions, "keys to delete");
+  return parsed.ok ? { ok: true, deletions: parsed.values } : parsed;
+}
+
+function validateKeyList(
+  raw: string,
+  limits: { min_items: number; max_items: number },
+  noun: string,
+): ParsedValues {
   const trimmed = raw.trim();
   if (trimmed.length === 0) {
-    return { ok: false, error: `Enter ${LIMITS.values.min_items} to ${LIMITS.values.max_items} comma-separated keys.` };
+    return { ok: false, error: `Enter ${limits.min_items} to ${limits.max_items} comma-separated ${noun}.` };
   }
 
   const parts = raw.split(",").map((part) => part.trim());
   if (parts.some((part) => part.length === 0)) {
     return { ok: false, error: "Use commas between keys without empty entries." };
   }
-  if (parts.length < LIMITS.values.min_items || parts.length > LIMITS.values.max_items) {
-    return { ok: false, error: `Enter ${LIMITS.values.min_items} to ${LIMITS.values.max_items} keys.` };
+  if (parts.length < limits.min_items || parts.length > limits.max_items) {
+    return { ok: false, error: `Enter ${limits.min_items} to ${limits.max_items} ${noun}.` };
   }
 
   try {

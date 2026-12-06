@@ -59,7 +59,8 @@ export const CATALOG_LABELS = {
     "hash_insert_chaining": "Insert - Separate Chaining",
     "hash_search_chaining": "Search - Separate Chaining",
     "hash_insert_linear_probing": "Insert - Linear Probing",
-    "hash_search_linear_probing": "Search - Linear Probing"
+    "hash_search_linear_probing": "Search - Linear Probing",
+    "hash_delete_linear_probing": "Delete - Linear Probing"
   }
 } as const;
 
@@ -470,6 +471,14 @@ export const CATALOG_LIMITS = {
       "target": {
         "min_length": 1,
         "max_length": 32
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
       }
     },
     "hash_search_chaining": {
@@ -488,6 +497,14 @@ export const CATALOG_LIMITS = {
       "target": {
         "min_length": 1,
         "max_length": 32
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
       }
     },
     "hash_insert_linear_probing": {
@@ -506,6 +523,14 @@ export const CATALOG_LIMITS = {
       "target": {
         "min_length": 1,
         "max_length": 32
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
       }
     },
     "hash_search_linear_probing": {
@@ -524,6 +549,40 @@ export const CATALOG_LIMITS = {
       "target": {
         "min_length": 1,
         "max_length": 32
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
+      }
+    },
+    "hash_delete_linear_probing": {
+      "values": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
+      },
+      "table_size": {
+        "minimum": 2,
+        "maximum": 31
+      },
+      "target": {
+        "min_length": 1,
+        "max_length": 32
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31,
+        "items": {
+          "min_length": 1,
+          "max_length": 32
+        }
       }
     }
   }

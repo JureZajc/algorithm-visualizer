@@ -23,7 +23,7 @@ describe("question generation", () => {
   });
 
   it.each(["bubble", "selection", "insertion", "linear_found", "binary_right", "bst_insert", "bst_search", "bfs", "dfs", "fibonacci_8", "n_queens",
-    "hash_chaining_insert", "hash_chaining_found", "hash_probing_insert_wrap", "hash_probing_absent"])("provides checkpoints for supported algorithm %s", (name) => {
+    "hash_chaining_insert", "hash_chaining_found", "hash_probing_insert_wrap", "hash_probing_absent", "hash_probing_delete"])("provides checkpoints for supported algorithm %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
@@ -40,7 +40,7 @@ describe("question generation", () => {
     expect(generateQuestions(sorted.algorithm, sorted.steps).at(-1)?.correctChoice).toBe(2);
   });
 
-  it.each(["selection", "insertion", "linear_found", "linear_absent", "dfs", "hash_chaining_insert", "hash_probing_absent"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["selection", "insertion", "linear_found", "linear_absent", "dfs", "hash_chaining_insert", "hash_probing_absent", "hash_probing_delete"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     for (const step of sample.steps) {
@@ -176,6 +176,7 @@ describe("question generation", () => {
     ["hash_probing_insert_wrap", ["hash-bucket", "next-probe"]],
     ["hash_chaining_found", ["search-outcome"]],
     ["hash_probing_absent", ["next-probe", "search-outcome"]],
+    ["hash_probing_delete", ["hash-bucket", "next-probe", "search-outcome", "tombstone"]],
   ] as const)("asks only the hash table questions that fit %s", (name, kinds) => {
     const sample = run(name);
     expect([...new Set(generateQuestions(sample.algorithm, sample.steps).map((item) => item.kind))].sort()).toEqual(kinds);
@@ -233,10 +234,39 @@ describe("question generation", () => {
     ["hash_probing_absent", [[2, "It checks the next slot"], [4, "It checks the next slot"], [6, "It checks the next slot"], [8, "It stops: 19 is not in the table"]]],
     // Slot 1 is the full table's last unprobed slot: the search ends there without an empty slot, so it is not asked.
     ["hash_probing_full", [[2, "It checks the next slot"]]],
+    ["hash_probing_delete", [
+      [2, "It checks the next slot"], [4, "It deletes 22 from slot 3"],
+      [8, "It checks the next slot"], [10, "It checks the next slot"], [12, "It deletes 32 from slot 4"],
+      [16, "It checks the next slot"], [18, "It checks the next slot"], [20, "It checks the next slot"], [22, "It checks the next slot"], [24, "It stops: 42 is not in the table"]]],
+    // As in hash_probing_full, slot 0 is the last unprobed slot, so the miss there is not asked.
+    ["hash_probing_delete_full", [[2, "It deletes 2 from slot 2"], [6, "It checks the next slot"], [8, "It checks the next slot"]]],
   ] as const)("predicts the search outcome at each inspected slot for %s", (name, answers) => {
     const sample = run(name);
     const outcomes = generateQuestions(sample.algorithm, sample.steps).filter((item) => item.kind === "search-outcome");
     expect(outcomes.map((item) => [item.stepIndex, item.choices[item.correctChoice]])).toEqual(answers);
+  });
+
+  it("asks a delete to probe past a tombstone, and says why", () => {
+    const sample = run("hash_probing_delete");
+    const questions = generateQuestions(sample.algorithm, sample.steps);
+    const pastTombstone = questions.find((item) => item.stepIndex === 10)!;
+    expect(pastTombstone.kind).toBe("search-outcome");
+    expect(pastTombstone.prompt).toBe("Slot 3 has been inspected for 32. What does the delete do?");
+    expect(pastTombstone.explanation).toBe("Slot 3 holds a tombstone, left where a key was deleted. 32 may have been placed past that key, so the delete probes the next slot.");
+    const nextProbe = questions.find((item) => item.stepIndex === 11)!;
+    expect(nextProbe.prompt).toBe("Slot 3 holds a tombstone, so the probe for 32 continues. Which slot does linear probing check next?");
+    expect(nextProbe.choices[nextProbe.correctChoice]).toBe("Slot 4");
+    // The search for a key that is not in the table only stops at an empty slot.
+    expect(questions.find((item) => item.stepIndex === 24)!.explanation).toContain("Were 42 in the table, it would sit in this slot or one probed before it");
+  });
+
+  it("asks what a delete leaves behind", () => {
+    const sample = run("hash_probing_delete");
+    const tombstones = generateQuestions(sample.algorithm, sample.steps).filter((item) => item.kind === "tombstone");
+    expect(tombstones.map((item) => [item.stepIndex, item.choices[item.correctChoice]])).toEqual([[5, "A tombstone"], [13, "A tombstone"]]);
+    expect(tombstones[0].prompt).toBe("Slot 3 holds 22, the key to delete. What does the delete leave in slot 3?");
+    expect(tombstones[0].choices).toEqual(["An empty slot", "A tombstone"]);
+    expect(tombstones[0].explanation).toContain("a key that a collision pushed past slot 3 could no longer be found");
   });
 
   it("handles unsupported, empty, and insufficient-context runs", () => {

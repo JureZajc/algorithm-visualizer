@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   parseHashKey,
+  validateDeletions,
   validateHashValues,
   validateLinearCapacity,
   validateTableSize,
@@ -53,6 +54,14 @@ describe("hash table size and target", () => {
     expect(validateTarget("apple", true)).toEqual({ ok: true, target: "apple" });
     expect(validateTarget("  ", true)).toEqual({ ok: false, error: "Enter a target key." });
     expect(validateTarget("99999999999999999", true)).toEqual({ ok: false, error: "Integer keys must fit safely in JavaScript." });
+  });
+
+  it("parses the keys to delete like the values and ignores them for other operations", () => {
+    expect(validateDeletions("", false)).toEqual({ ok: true, deletions: null });
+    expect(validateDeletions("22, apple, 22", true)).toEqual({ ok: true, deletions: [22, "apple", 22] });
+    expect(validateDeletions(" ", true)).toEqual({ ok: false, error: "Enter 1 to 31 comma-separated keys to delete." });
+    expect(validateDeletions("22,,32", true)).toEqual({ ok: false, error: "Use commas between keys without empty entries." });
+    expect(validateDeletions(Array.from({ length: 32 }, (_, index) => index).join(","), true)).toEqual({ ok: false, error: "Enter 1 to 31 keys to delete." });
   });
 
   it("needs one linear probing slot per key", () => {

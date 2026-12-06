@@ -147,6 +147,11 @@ const pinned: Record<string, string> = {
   sudoku_solver_backtrack: "1 digit-validity, 7 digit-validity, 11 digit-validity, 17 digit-validity, 21 no-digit-fits, 26 digit-validity, 32 digit-validity, 36 digit-validity",
   sudoku_solver_no_solution: "3 digit-validity, 7 digit-validity, 11 digit-validity, 15 digit-validity, 19 no-digit-fits",
   sudoku_solver_cascade: "1 digit-validity, 11 digit-validity, 21 digit-validity, 31 digit-validity, 41 digit-validity, 51 no-digit-fits, 61 digit-validity, 71 digit-validity",
+
+  // Hash tables
+  hash_probing_delete: "2 search-outcome, 5 tombstone, 8 search-outcome, 11 next-probe, 14 hash-bucket, 17 next-probe, 20 search-outcome, 23 next-probe",
+  hash_probing_delete_full: "3 tombstone, 6 search-outcome, 9 next-probe",
+  hash_probing_delete_repeat: "3 tombstone, 6 search-outcome, 10 hash-bucket, 13 next-probe, 16 search-outcome",
 };
 
 const label = (selection: readonly LearningQuestion[]) => selection.map((item) => `${item.stepIndex} ${item.kind}`).join(", ");

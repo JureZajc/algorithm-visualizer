@@ -1070,6 +1070,46 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "HashDeleteResult": {
+        "additionalProperties": false,
+        "description": "Result of a delete run: which keys it removed and which it did not find.",
+        "properties": {
+          "deleted": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Deleted",
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Missing",
+            "type": "array"
+          }
+        },
+        "required": [
+          "deleted",
+          "missing"
+        ],
+        "title": "HashDeleteResult",
+        "type": "object"
+      },
       "HashInsertResult": {
         "additionalProperties": false,
         "description": "Result of an insert run: the table's size and final load factor.",
@@ -1196,6 +1236,20 @@
       "HashTableInput": {
         "additionalProperties": false,
         "properties": {
+          "deletions": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Deletions",
+            "type": "array"
+          },
           "table_size": {
             "title": "Table Size",
             "type": "integer"
@@ -1240,10 +1294,36 @@
               "hash_insert_chaining",
               "hash_search_chaining",
               "hash_insert_linear_probing",
-              "hash_search_linear_probing"
+              "hash_search_linear_probing",
+              "hash_delete_linear_probing"
             ],
             "title": "Algorithm",
             "type": "string"
+          },
+          "deletions": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "maxLength": 32,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                "maxItems": 31,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deletions"
           },
           "table_size": {
             "default": 10,
@@ -1301,7 +1381,8 @@
               "hash_insert_chaining",
               "hash_search_chaining",
               "hash_insert_linear_probing",
-              "hash_search_linear_probing"
+              "hash_search_linear_probing",
+              "hash_delete_linear_probing"
             ],
             "title": "Algorithm",
             "type": "string"
@@ -1350,12 +1431,20 @@
             ],
             "title": "Strategy",
             "type": "string"
+          },
+          "tombstones": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Tombstones",
+            "type": "array"
           }
         },
         "required": [
           "strategy",
           "size",
-          "buckets"
+          "buckets",
+          "tombstones"
         ],
         "title": "HashTableSnapshot",
         "type": "object"
@@ -1434,6 +1523,9 @@
                 "$ref": "#/components/schemas/HashSearchResult"
               },
               {
+                "$ref": "#/components/schemas/HashDeleteResult"
+              },
+              {
                 "type": "null"
               }
             ],
@@ -1452,6 +1544,8 @@
               "probe",
               "found",
               "not_found",
+              "skip_tombstone",
+              "delete",
               "done"
             ],
             "title": "Type",

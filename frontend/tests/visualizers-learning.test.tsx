@@ -15,6 +15,7 @@ const hashRuns: Record<string, string> = {
   hash_search_chaining: "hash_chaining_found",
   hash_insert_linear_probing: "hash_probing_insert_wrap",
   hash_search_linear_probing: "hash_probing_absent",
+  hash_delete_linear_probing: "hash_probing_delete",
 };
 
 // Every algorithm in the catalog may support Learning mode, so Quick Sort is
@@ -56,6 +57,7 @@ describe("visualizer learning integration", () => {
     { name: "chaining search", component: HashTablesVisualizer, select: "Hash table operation", algorithm: "hash_search_chaining" },
     { name: "linear probing insert", component: HashTablesVisualizer, select: "Hash table operation", algorithm: "hash_insert_linear_probing" },
     { name: "linear probing search", component: HashTablesVisualizer, select: "Hash table operation", algorithm: "hash_search_linear_probing" },
+    { name: "linear probing delete", component: HashTablesVisualizer, select: "Hash table operation", algorithm: "hash_delete_linear_probing" },
   ])("wires learning checkpoints and reset in $name", async ({ component: Component, select, algorithm }) => {
     render(<Component {...props} />);
     if (select) fireEvent.change(screen.getByLabelText(select), { target: { value: algorithm } });
