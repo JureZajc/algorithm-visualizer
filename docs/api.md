@@ -6,6 +6,9 @@ The FastAPI backend validates visualization inputs and returns ordered execution
 python scripts/dev.py backend
 ```
 
+If your system only has `python3`, as macOS and many Linux distributions do, use
+`python3 scripts/dev.py backend` instead.
+
 The helper prefers `http://127.0.0.1:8000`, selecting the next available port if
 `8000` is occupied. Use the backend and API docs URLs it prints. To start both
 the frontend and backend with matching URL and CORS configuration, run

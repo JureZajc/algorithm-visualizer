@@ -7,7 +7,10 @@ approach can be agreed first.
 ## Setup
 
 You need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), and Node.js 24
-with npm, the version CI uses. From the repository root:
+with npm, the version CI uses. The commands here run Python as `python`. If your
+system only has `python3`, as macOS and many Linux distributions do, use
+`python3` instead, for example `python3 scripts/dev.py setup`. From the
+repository root:
 
 ```bash
 python scripts/dev.py setup
@@ -15,8 +18,7 @@ python scripts/dev.py dev
 ```
 
 `setup` installs the locked backend and frontend dependencies. `dev` starts both
-servers and prints their URLs. If your system exposes Python as `python3`, use
-that instead. [backend/README.md](backend/README.md) and
+servers and prints their URLs. [backend/README.md](backend/README.md) and
 [frontend/README.md](frontend/README.md) describe each project.
 
 ## Check your change
