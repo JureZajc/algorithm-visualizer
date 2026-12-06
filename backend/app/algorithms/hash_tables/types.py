@@ -8,6 +8,7 @@ HashTableAlgorithm = Literal[
     "hash_search_chaining",
     "hash_insert_linear_probing",
     "hash_search_linear_probing",
+    "hash_delete_linear_probing",
 ]
 
 HashTableStrategy = Literal["separate_chaining", "linear_probing"]
@@ -21,6 +22,8 @@ HashTableStepType = Literal[
     "probe",
     "found",
     "not_found",
+    "skip_tombstone",
+    "delete",
     "done",
 ]
 
@@ -57,7 +60,15 @@ class HashSearchResult(TypedDict):
     visited_buckets: list[int]
 
 
-HashTableStepResult: TypeAlias = HashInsertResult | HashSearchResult
+@with_config(_EXACT_KEYS)
+class HashDeleteResult(TypedDict):
+    """Result of a delete run: which keys it removed and which it did not find."""
+
+    deleted: list[HashKey]
+    missing: list[HashKey]
+
+
+HashTableStepResult: TypeAlias = HashInsertResult | HashSearchResult | HashDeleteResult
 
 
 class HashTableBucket(TypedDict):
@@ -69,6 +80,9 @@ class HashTableSnapshot(TypedDict):
     strategy: HashTableStrategy
     size: int
     buckets: list[HashTableBucket]
+    # Linear probing only: the slots, in ascending order, whose key was deleted.
+    # A tombstone slot holds no key, but probes continue past it.
+    tombstones: list[int]
 
 
 class HashTableStep(TypedDict):
@@ -96,6 +110,7 @@ def clone_hash_table(table: HashTableSnapshot) -> HashTableSnapshot:
             {"index": bucket["index"], "items": bucket["items"].copy()}
             for bucket in table["buckets"]
         ],
+        "tombstones": table["tombstones"].copy(),
     }
 
 
@@ -109,6 +124,7 @@ def create_hash_table(
         "strategy": strategy,
         "size": size,
         "buckets": [{"index": index, "items": []} for index in range(size)],
+        "tombstones": [],
     }
 
 

@@ -156,6 +156,16 @@ describe("hash table summary", () => {
     expect(summary("Key")).toBe("Key: 19 · Slot 2: empty · Probed: 4 → 0 → 1 → 2");
   });
 
+  it("names a tombstone that a delete probes past", () => {
+    expect(renderHashStep("hash_probing_delete", 11).type).toBe("skip_tombstone");
+    expect(summary("Key")).toBe("Key: 32 · Slot 3: tombstone · Probed: 2 → 3");
+  });
+
+  it("names the tombstones once a delete is done", () => {
+    expect(renderHashStep("hash_probing_delete", 26).type).toBe("done");
+    expect(summary("Tombstones")).toBe("Tombstones: slots 3, 4");
+  });
+
   it("names the load factor once an insert is done", () => {
     expect(renderHashStep("hash_chaining_insert", 15).type).toBe("done");
     expect(summary("Load factor")).toBe("Load factor: 0.4");

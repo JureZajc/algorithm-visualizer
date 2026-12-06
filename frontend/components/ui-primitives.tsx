@@ -611,6 +611,7 @@ export type LegendTone =
   | "amber-soft"
   | "cyan-soft"
   | "emerald-soft"
+  | "fuchsia-soft"
   | "indigo-soft"
   | "rose-soft"
   | "sky-soft"
@@ -638,6 +639,7 @@ const legendTones: Record<LegendTone, string> = {
   "amber-soft": "border-amber-400 bg-amber-100",
   "cyan-soft": "border-cyan-400 bg-cyan-100",
   "emerald-soft": "border-emerald-400 bg-emerald-50",
+  "fuchsia-soft": "border-fuchsia-400 bg-fuchsia-50",
   "indigo-soft": "border-indigo-400 bg-indigo-50",
   "rose-soft": "border-rose-400 bg-rose-100",
   "sky-soft": "border-sky-400 bg-sky-100",

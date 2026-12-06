@@ -125,14 +125,21 @@ export function hashTableSummary(table: HashTableSnapshot, step: HashTableStep):
   const focus = step.active_bucket ?? step.visited_buckets.at(-1) ?? step.hash_index;
   if (focus === null) {
     const loadFactor = step.result?.load_factor;
-    return typeof loadFactor === "number" ? [{ label: "Load factor", value: String(loadFactor) }] : [];
+    if (typeof loadFactor === "number") return [{ label: "Load factor", value: String(loadFactor) }];
+    // A finished delete has no slot in focus, so it names the tombstones it left.
+    if (step.result && "deleted" in step.result) {
+      const { tombstones } = table;
+      return [{ label: "Tombstones", value: tombstones.length > 0 ? `${tombstones.length === 1 ? "slot" : "slots"} ${tombstones.join(", ")}` : "none" }];
+    }
+    return [];
   }
 
   const items = table.buckets.find((bucket) => bucket.index === focus)?.items ?? [];
   if (table.strategy === "linear_probing") {
+    const contents = items.length > 0 ? formatKeys(items) : table.tombstones.includes(focus) ? "tombstone" : "empty";
     const parts: SummaryPart[] = [
       { label: "Key", value: String(step.key) },
-      { label: `Slot ${focus}`, value: items.length > 0 ? formatKeys(items) : "empty" },
+      { label: `Slot ${focus}`, value: contents },
     ];
     if (step.visited_buckets.length > 0) parts.push({ label: "Probed", value: step.visited_buckets.join(" → ") });
     return parts;

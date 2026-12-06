@@ -290,6 +290,7 @@ CONTRACT_CASES = [
                 "values": [12, "pear", 32, 5],
                 "table_size": 10,
                 "target": 32,
+                "deletions": ["pear", 32, 7],
             },
             _hash_table_steps,
         )
@@ -303,6 +304,17 @@ CONTRACT_CASES = [
             "values": [1, 2, 3],
             "table_size": 3,
             "target": 4,
+        },
+        _hash_table_steps,
+    ),
+    # Tombstones leave no empty slot, so the missing key wraps around.
+    (
+        "/hash-tables/steps",
+        {
+            "algorithm": "hash_delete_linear_probing",
+            "values": [1, 2, 3],
+            "table_size": 3,
+            "deletions": [2, 4],
         },
         _hash_table_steps,
     ),

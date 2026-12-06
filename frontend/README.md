@@ -12,8 +12,9 @@ algorithms on the same input.
 - Compare: two to four sorting algorithms on one array, with step, comparison,
   swap, and overwrite counts
 - Searching: Linear and Binary Search with found and not-found states
-- Hash tables: insert and search for separate chaining and linear probing, with
-  controls for the values, table size, and search target
+- Hash tables: insert and search for separate chaining and linear probing, and
+  delete for linear probing, which leaves tombstones, with controls for the
+  values, table size, search target, and keys to delete
 - Trees: BST insert and search, AVL insert with rotations, and inorder,
   preorder, and postorder traversals, with the search path or visit order
   beside the tree
@@ -70,8 +71,8 @@ set `NEXT_PUBLIC_API_URL` before starting or building the app.
 Open the frontend URL printed by the helper. The available controls change with
 the selected algorithm: graph algorithms adapt the start, target, directed, and
 MST controls; dynamic programming algorithms adapt numeric, list, string, item,
-and grid inputs; hash table operations show a target field for searches and a
-chaining or probing layout.
+and grid inputs; hash table operations show a target field for searches, a field for the keys
+to delete, and a chaining or probing layout.
 
 From the `frontend` directory, lint, test, and build with:
 

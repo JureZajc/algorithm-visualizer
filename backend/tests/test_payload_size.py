@@ -212,6 +212,9 @@ def _cases() -> list[object]:
                     "values": HASH_KEYS,
                     "table_size": 31,
                     "target": MISSING_HASH_KEY,
+                    # The table has no empty slot, so each deletion of the
+                    # missing key probes every slot.
+                    "deletions": [MISSING_HASH_KEY] * 31,
                 },
                 id=f"hash-tables-{algorithm}",
             )

@@ -126,6 +126,22 @@ test.describe("smoke", () => {
     await openCategory(page, "Hash Tables");
     await runToEnd(page, "Insert result", "4 keys inserted");
   });
+
+  test("Hash Tables deletes the sample keys, leaving tombstones", async ({ page }) => {
+    await openCategory(page, "Hash Tables");
+    await page.getByRole("combobox", { name: "Hash table operation" }).selectOption("hash_delete_linear_probing");
+    await runToEnd(page, "Delete result", "2 keys deleted, 42 not found");
+    const slots = page.getByRole("list", { name: "Slots" }).getByRole("listitem");
+    await expect(slots.nth(3)).toHaveText("slot 3tombstone");
+    await expect(slots.nth(4)).toHaveText("slot 4tombstone");
+
+    // Step 6 replaces 22 with a tombstone and still shows the key it removed.
+    await page.getByRole("button", { name: "Jump to first step" }).click();
+    for (let step = 1; step < 6; step++) await page.getByRole("button", { name: "Next step" }).click();
+    await expect(page.getByText("Step 6 / 26")).toBeVisible();
+    await expect(slots.nth(3)).toHaveText("slot 3activedeleted key 22tombstone");
+    await expectNoSeriousViolations(page, "while a delete leaves a tombstone");
+  });
 });
 
 test("the speed slider is a 44px target that moves with the arrow keys", async ({ page }) => {

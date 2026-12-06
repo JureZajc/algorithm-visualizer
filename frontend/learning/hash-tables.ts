@@ -7,7 +7,8 @@ export function hashTableQuestion(algorithm: HashTableAlgorithm, steps: readonly
   if (!step || !previous || !("hash_index" in step) || !("hash_index" in previous)) return null;
   switch (step.type) {
     case "hash":
-      return isInsert(algorithm) ? hashBucketQuestion(algorithm, step, index) : null;
+      // A search hashes its target at step 0, where no checkpoint can open.
+      return hashBucketQuestion(algorithm, step, index);
     case "collision":
     case "insert":
       return algorithm === "hash_insert_chaining" ? chainQuestion(algorithm, previous, step, index) : null;
@@ -15,7 +16,10 @@ export function hashTableQuestion(algorithm: HashTableAlgorithm, steps: readonly
       return nextProbeQuestion(algorithm, previous, step, index);
     case "compare":
     case "not_found":
+    case "skip_tombstone":
       return isInsert(algorithm) ? null : searchOutcomeQuestion(algorithm, previous, step, index);
+    case "delete":
+      return tombstoneQuestion(algorithm, previous, step, index);
     default:
       return null;
   }
@@ -31,6 +35,14 @@ function slotName(step: HashTableStep) {
 
 function bucketItems(step: HashTableStep, bucket: number): HashKey[] | null {
   return step.table.buckets[bucket]?.items ?? null;
+}
+
+function isTombstone(step: HashTableStep, slot: number) {
+  return step.table.tombstones.includes(slot);
+}
+
+function operationName(algorithm: HashTableAlgorithm) {
+  return algorithm === "hash_delete_linear_probing" ? "delete" : "search";
 }
 
 // Indices in 0..size-1 other than the answer, in the order given, deduplicated.
@@ -72,40 +84,65 @@ function chainQuestion(algorithm: HashTableAlgorithm, previous: HashTableStep, s
 function nextProbeQuestion(algorithm: HashTableAlgorithm, previous: HashTableStep, step: HashTableStep, index: number) {
   const slot = previous.active_bucket;
   const size = step.table.size;
-  const occupant = slot === null ? undefined : bucketItems(previous, slot)?.[0];
-  const searching = previous.type === "compare";
-  if ((previous.type !== "collision" && !searching) || slot === null || occupant === undefined || step.key !== previous.key) return null;
+  if (slot === null || step.key !== previous.key) return null;
   const answer = (slot + 1) % size;
   if (step.active_bucket !== answer) return null;
-  const key = step.key;
+  const situation = probeSituation(previous, slot, step.key);
+  if (!situation) return null;
   const choices = slotChoices(answer, size, [(answer + 1) % size, (slot + size - 1) % size, slot, (answer + 2) % size]);
   return question(algorithm, index, "next-probe",
-    searching ? `Slot ${slot} holds ${occupant}, not ${key}. Which slot does linear probing check next?`
-      : `Slot ${slot} already holds ${occupant}, so ${key} cannot go there. Which slot does linear probing check next?`,
+    `${situation} Which slot does linear probing check next?`,
     choices.map((choice) => `Slot ${choice}`), choices.indexOf(answer),
     answer === 0 ? `Slot ${slot} is the last slot, so linear probing wraps around to slot 0.`
       : `Linear probing checks the following slot: ${slot} + 1 = ${answer}.`);
+}
+
+/** Why the probe for `key` cannot stop at `slot`, or null when the previous step does not show it. */
+function probeSituation(previous: HashTableStep, slot: number, key: HashKey) {
+  if (previous.type === "skip_tombstone") {
+    return isTombstone(previous, slot) ? `Slot ${slot} holds a tombstone, so the probe for ${key} continues.` : null;
+  }
+  const occupant = bucketItems(previous, slot)?.[0];
+  if (occupant === undefined) return null;
+  if (previous.type === "compare") return `Slot ${slot} holds ${occupant}, not ${key}.`;
+  if (previous.type === "collision") return `Slot ${slot} already holds ${occupant}, so ${key} cannot go there.`;
+  return null;
 }
 
 function searchOutcomeQuestion(algorithm: HashTableAlgorithm, previous: HashTableStep, step: HashTableStep, index: number) {
   const slot = previous.active_bucket;
   if ((previous.type !== "inspect_bucket" && previous.type !== "probe") || slot === null || step.key !== previous.key) return null;
   const items = bucketItems(previous, slot);
-  if (!items || (step.type === "not_found") !== (items.length === 0)) return null;
+  if (!items) return null;
+  const tombstone = isTombstone(previous, slot);
+  const empty = items.length === 0 && !tombstone;
+  if ((step.type === "not_found") !== empty || (step.type === "skip_tombstone") !== tombstone) return null;
   const key = step.key;
   const name = slotName(previous);
+  const operation = operationName(algorithm);
   const chaining = previous.table.strategy === "separate_chaining";
   const found = chaining ? items.includes(key) : items[0] === key;
   // Probing a full table past its last slot ends without an empty slot, so
   // neither "probe the next slot" nor "stop here" would describe it.
-  if (!chaining && !found && items.length > 0 && previous.visited_buckets.length >= previous.table.size) return null;
+  if (!chaining && !found && !empty && previous.visited_buckets.length >= previous.table.size) return null;
   // Separate chaining never moves on to another bucket, so choice 1 is only
   // ever right for probing.
-  const answer = found ? 0 : chaining || items.length === 0 ? 2 : 1;
+  const answer = found ? 0 : chaining || empty ? 2 : 1;
   return question(algorithm, index, "search-outcome",
-    `${capitalize(name)} ${slot} has been inspected for ${key}. What does the search do?`,
-    [`It finds ${key} in ${name} ${slot}`, `It checks the next ${name}`, `It stops: ${key} is not in the table`], answer,
-    chaining ? chainingOutcome(key, slot, items, found) : probingOutcome(key, slot, items[0]));
+    `${capitalize(name)} ${slot} has been inspected for ${key}. What does the ${operation} do?`,
+    [operation === "delete" ? `It deletes ${key} from ${name} ${slot}` : `It finds ${key} in ${name} ${slot}`, `It checks the next ${name}`, `It stops: ${key} is not in the table`], answer,
+    chaining ? chainingOutcome(key, slot, items, found) : probingOutcome(key, slot, items[0], tombstone, operation));
+}
+
+// Every delete leaves a tombstone, so the question is why an empty slot would be wrong.
+function tombstoneQuestion(algorithm: HashTableAlgorithm, previous: HashTableStep, step: HashTableStep, index: number) {
+  const slot = step.active_bucket;
+  if (previous.type !== "compare" || slot === null || previous.active_bucket !== slot || previous.active_item !== step.key || !isTombstone(step, slot)) return null;
+  const key = step.key;
+  return question(algorithm, index, "tombstone",
+    `Slot ${slot} holds ${key}, the key to delete. What does the delete leave in slot ${slot}?`,
+    ["An empty slot", "A tombstone"], 1,
+    `An empty slot ends every probe that reaches it, so a key that a collision pushed past slot ${slot} could no longer be found. A tombstone marks slot ${slot} as deleted, and probes continue past it.`);
 }
 
 function chainingOutcome(key: HashKey, bucket: number, items: readonly HashKey[], found: boolean) {
@@ -114,10 +151,13 @@ function chainingOutcome(key: HashKey, bucket: number, items: readonly HashKey[]
   return `${key} can only be in bucket ${bucket}, where it hashes, and ${contents}. ${key} is not in the table.`;
 }
 
-function probingOutcome(key: HashKey, slot: number, occupant: HashKey | undefined) {
-  if (occupant === undefined) return `Slot ${slot} is empty. Had ${key} been inserted, it would sit in this slot or one probed before it, so the search stops: ${key} is not in the table.`;
-  if (occupant === key) return `Slot ${slot} holds ${key}, so the search has found it.`;
-  return `Slot ${slot} holds ${occupant}, not ${key}. A collision may have pushed ${key} further along, so the search probes the next slot.`;
+function probingOutcome(key: HashKey, slot: number, occupant: HashKey | undefined, tombstone: boolean, operation: "search" | "delete") {
+  if (tombstone) return `Slot ${slot} holds a tombstone, left where a key was deleted. ${key} may have been placed past that key, so the ${operation} probes the next slot.`;
+  // A delete may look for a key that an earlier delete removed, so it cannot say the key was never inserted.
+  const condition = operation === "delete" ? `Were ${key} in the table` : `Had ${key} been inserted`;
+  if (occupant === undefined) return `Slot ${slot} is empty. ${condition}, it would sit in this slot or one probed before it, so the ${operation} stops: ${key} is not in the table.`;
+  if (occupant === key) return `Slot ${slot} holds ${key}, so the ${operation} has found it.`;
+  return `Slot ${slot} holds ${occupant}, not ${key}. A collision may have pushed ${key} further along, so the ${operation} probes the next slot.`;
 }
 
 function capitalize(text: string) {

@@ -173,6 +173,13 @@ describe("query round trips", () => {
     expect(parseHashTablesQuery(query)).toEqual(state);
   });
 
+  it("round-trips the keys a hash table delete removes", () => {
+    const state = { algorithm: "hash_delete_linear_probing" as const, values: "12, 22, 32, 5", tableSize: "10", deletions: "22, 32, 42" };
+    const query = hashTablesQuery(state);
+    expect(query).toBe("algorithm=hash_delete_linear_probing&values=12,22,32,5&table_size=10&deletions=22,32,42");
+    expect(parseHashTablesQuery(query)).toEqual(state);
+  });
+
   it("puts the category first", () => {
     expect(categoryQuery("trees", "algorithm=bst_insert")).toBe("category=trees&algorithm=bst_insert");
     expect(categoryQuery("trees", "")).toBe("category=trees");
@@ -295,6 +302,8 @@ describe("invalid values fall back to the defaults", () => {
     expect(parseTreesQuery("values=5,,3").values).toBeUndefined();
     expect(parseHashTablesQuery("table_size=1").tableSize).toBeUndefined();
     expect(parseHashTablesQuery(`values=${Array.from({ length: 32 }, (_, index) => index).join(",")}`).values).toBeUndefined();
+    expect(parseHashTablesQuery("deletions=22,,32").deletions).toBeUndefined();
+    expect(parseHashTablesQuery("deletions=").deletions).toBeUndefined();
   });
 });
 
