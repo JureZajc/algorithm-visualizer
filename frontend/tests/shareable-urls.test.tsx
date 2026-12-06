@@ -178,6 +178,16 @@ const RESTORES: { name: string; component: Category; query: string; check: () =>
     },
   },
   {
+    name: "Trees (delete)",
+    component: TreesVisualizer,
+    query: "algorithm=bst_delete&values=5,3,8,1&deletions=3,7,3",
+    check: () => {
+      expect(select("Tree algorithm").value).toBe("bst_delete");
+      expect(field(/^Values to delete/).value).toBe("3, 7, 3");
+      expect(screen.queryByLabelText(/^Target/)).toBeNull();
+    },
+  },
+  {
     name: "Hash Tables",
     component: HashTablesVisualizer,
     query: "algorithm=hash_search_linear_probing&values=12,apple,-7&table_size=11&target=apple",

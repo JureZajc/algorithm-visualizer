@@ -122,6 +122,21 @@ test.describe("smoke", () => {
     await runToEnd(page, "Final inorder", "[1, 3, 4, 6, 7, 8, 10, 13, 14]");
   });
 
+  test("Trees deletes the sample values from an AVL tree, rotating once", async ({ page }) => {
+    await openCategory(page, "Trees");
+    await page.getByRole("combobox", { name: "Tree algorithm" }).selectOption("avl_delete");
+    await runToEnd(page, "Delete result", "3 values deleted, 9 not found");
+
+    // Step 17 finds 3, which has two children, and marks it for deletion.
+    await page.getByRole("button", { name: "Jump to first step" }).click();
+    for (let step = 1; step < 17; step++) await page.getByRole("button", { name: "Next step" }).click();
+    await expect(page.getByText("Step 17 / 26")).toBeVisible();
+    const tree = page.getByRole("img", { name: "Binary search tree visualization" });
+    await expect(tree.locator('circle[data-tone="pink"]')).toHaveCount(1);
+    await expect(page.getByText("Path: 6 → 3 · Deleting: 3")).toBeVisible();
+    await expectNoSeriousViolations(page, "while a delete marks the node it removes");
+  });
+
   test("Hash Tables inserts the sample keys", async ({ page }) => {
     await openCategory(page, "Hash Tables");
     await runToEnd(page, "Insert result", "4 keys inserted");

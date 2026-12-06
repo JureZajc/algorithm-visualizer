@@ -53,7 +53,9 @@ export const CATALOG_LABELS = {
     "bst_search": "BST Search",
     "inorder_traversal": "Inorder Traversal",
     "preorder_traversal": "Preorder Traversal",
-    "postorder_traversal": "Postorder Traversal"
+    "postorder_traversal": "Postorder Traversal",
+    "bst_delete": "BST Delete",
+    "avl_delete": "AVL Tree Delete"
   },
   "hash_tables": {
     "hash_insert_chaining": "Insert - Separate Chaining",
@@ -421,10 +423,18 @@ export const CATALOG_LIMITS = {
       "values": {
         "min_items": 1,
         "max_items": 31
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31
       }
     },
     "avl_insert": {
       "values": {
+        "min_items": 1,
+        "max_items": 31
+      },
+      "deletions": {
         "min_items": 1,
         "max_items": 31
       }
@@ -433,10 +443,18 @@ export const CATALOG_LIMITS = {
       "values": {
         "min_items": 1,
         "max_items": 31
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31
       }
     },
     "inorder_traversal": {
       "values": {
+        "min_items": 1,
+        "max_items": 31
+      },
+      "deletions": {
         "min_items": 1,
         "max_items": 31
       }
@@ -445,10 +463,38 @@ export const CATALOG_LIMITS = {
       "values": {
         "min_items": 1,
         "max_items": 31
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31
       }
     },
     "postorder_traversal": {
       "values": {
+        "min_items": 1,
+        "max_items": 31
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31
+      }
+    },
+    "bst_delete": {
+      "values": {
+        "min_items": 1,
+        "max_items": 31
+      },
+      "deletions": {
+        "min_items": 1,
+        "max_items": 31
+      }
+    },
+    "avl_delete": {
+      "values": {
+        "min_items": 1,
+        "max_items": 31
+      },
+      "deletions": {
         "min_items": 1,
         "max_items": 31
       }

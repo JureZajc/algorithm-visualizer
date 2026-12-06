@@ -12043,5 +12043,4255 @@
       }
     ],
     "context": {}
+  },
+  "bst_delete_default": {
+    "algorithm": "bst_delete",
+    "steps": [
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": {
+                "value": 13,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            }
+          }
+        },
+        "current_node": 8,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 13 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": {
+                "value": 13,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            }
+          }
+        },
+        "current_node": 10,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          10
+        ],
+        "result": null,
+        "description": "Compare 13 with 10 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": {
+                "value": 13,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            }
+          }
+        },
+        "current_node": 14,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          10,
+          14
+        ],
+        "result": null,
+        "description": "Compare 13 with 14 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": {
+                "value": 13,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            }
+          }
+        },
+        "current_node": 13,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          10,
+          14,
+          13
+        ],
+        "result": null,
+        "description": "Found 13. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 13
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        "current_node": null,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          10,
+          14
+        ],
+        "result": null,
+        "description": "Remove 13, the left child of 14.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        "current_node": 8,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 10 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 10,
+            "left": null,
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        "current_node": 10,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          10
+        ],
+        "result": null,
+        "description": "Found 10. It has one child, 14, which moves up into its place.",
+        "pseudocode_line": 5,
+        "deleting_node": 10
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 14,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Replace 10 with its child 14.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 8,
+        "target": 3,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 3 with 8 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 3,
+        "target": 3,
+        "visited": [],
+        "path": [
+          8,
+          3
+        ],
+        "result": null,
+        "description": "Found 3. It has two children, so its successor, the smallest value in its right subtree, takes its place.",
+        "pseudocode_line": 6,
+        "deleting_node": 3
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 6,
+        "target": 3,
+        "visited": [],
+        "path": [
+          8,
+          3,
+          6
+        ],
+        "result": null,
+        "description": "Move to 6, the right child of 3.",
+        "pseudocode_line": 6,
+        "deleting_node": 3
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 4,
+        "target": 3,
+        "visited": [],
+        "path": [
+          8,
+          3,
+          6,
+          4
+        ],
+        "result": null,
+        "description": "Move left to 4. It has no left child, so 4 is the successor of 3.",
+        "pseudocode_line": 6,
+        "deleting_node": 3
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": null,
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 4,
+        "target": 3,
+        "visited": [],
+        "path": [
+          8,
+          4
+        ],
+        "result": null,
+        "description": "Replace 3 with its successor 4, and remove 4 from its old place.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": null,
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 8,
+        "target": 9,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 9 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": null,
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 14,
+        "target": 9,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Compare 9 with 14 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "not_found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": null,
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": null,
+        "target": 9,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "14 has no left child, so 9 is not in the tree.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 6,
+              "left": null,
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": null,
+        "target": null,
+        "visited": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          14
+        ],
+        "path": [],
+        "result": {
+          "root": {
+            "value": 8,
+            "left": {
+              "value": 4,
+              "left": {
+                "value": 1,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "value": 6,
+                "left": null,
+                "right": {
+                  "value": 7,
+                  "left": null,
+                  "right": null
+                }
+              }
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null
+            }
+          },
+          "inorder": [
+            1,
+            4,
+            6,
+            7,
+            8,
+            14
+          ],
+          "deleted": [
+            13,
+            10,
+            3
+          ],
+          "missing": [
+            9
+          ]
+        },
+        "description": "BST deletion is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {}
+  },
+  "bst_delete_deep_successor": {
+    "algorithm": "bst_delete",
+    "steps": [
+      {
+        "type": "compare",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 20,
+        "target": 5,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Compare 5 with 20 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 10,
+        "target": 5,
+        "visited": [],
+        "path": [
+          20,
+          10
+        ],
+        "result": null,
+        "description": "Compare 5 with 10 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 5,
+        "target": 5,
+        "visited": [],
+        "path": [
+          20,
+          10,
+          5
+        ],
+        "result": null,
+        "description": "Found 5. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 5
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": null,
+        "target": 5,
+        "visited": [],
+        "path": [
+          20,
+          10
+        ],
+        "result": null,
+        "description": "Remove 5, the left child of 10.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 20,
+        "target": 20,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Found 20. It has two children, so its successor, the smallest value in its right subtree, takes its place.",
+        "pseudocode_line": 6,
+        "deleting_node": 20
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 30,
+        "target": 20,
+        "visited": [],
+        "path": [
+          20,
+          30
+        ],
+        "result": null,
+        "description": "Move to 30, the right child of 20.",
+        "pseudocode_line": 6,
+        "deleting_node": 20
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 25,
+        "target": 20,
+        "visited": [],
+        "path": [
+          20,
+          30,
+          25
+        ],
+        "result": null,
+        "description": "Move left to 25.",
+        "pseudocode_line": 6,
+        "deleting_node": 20
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 22,
+                "left": null,
+                "right": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                }
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 22,
+        "target": 20,
+        "visited": [],
+        "path": [
+          20,
+          30,
+          25,
+          22
+        ],
+        "result": null,
+        "description": "Move left to 22. It has no left child, so 22 is the successor of 20.",
+        "pseudocode_line": 6,
+        "deleting_node": 20
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 22,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 24,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": 22,
+        "target": 20,
+        "visited": [],
+        "path": [
+          22
+        ],
+        "result": null,
+        "description": "Replace 20 with its successor 22, and remove 22 from its old place. Its right child, 24, takes that place.",
+        "pseudocode_line": 7
+      },
+      {
+        "type": "done",
+        "tree": {
+          "value": 22,
+          "left": {
+            "value": 10,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "value": 30,
+            "left": {
+              "value": 25,
+              "left": {
+                "value": 24,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            },
+            "right": null
+          }
+        },
+        "current_node": null,
+        "target": null,
+        "visited": [
+          10,
+          22,
+          24,
+          25,
+          30
+        ],
+        "path": [],
+        "result": {
+          "root": {
+            "value": 22,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "value": 30,
+              "left": {
+                "value": 25,
+                "left": {
+                  "value": 24,
+                  "left": null,
+                  "right": null
+                },
+                "right": null
+              },
+              "right": null
+            }
+          },
+          "inorder": [
+            10,
+            22,
+            24,
+            25,
+            30
+          ],
+          "deleted": [
+            5,
+            20
+          ],
+          "missing": []
+        },
+        "description": "BST deletion is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {}
+  },
+  "bst_delete_until_empty": {
+    "algorithm": "bst_delete",
+    "steps": [
+      {
+        "type": "found",
+        "tree": {
+          "value": 5,
+          "left": null,
+          "right": {
+            "value": 9,
+            "left": null,
+            "right": null
+          }
+        },
+        "current_node": 5,
+        "target": 5,
+        "visited": [],
+        "path": [
+          5
+        ],
+        "result": null,
+        "description": "Found 5. It has one child, 9, which moves up into its place.",
+        "pseudocode_line": 5,
+        "deleting_node": 5
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 9,
+          "left": null,
+          "right": null
+        },
+        "current_node": 9,
+        "target": 5,
+        "visited": [],
+        "path": [
+          9
+        ],
+        "result": null,
+        "description": "Replace 5 with its child 9, which becomes the root.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 9,
+          "left": null,
+          "right": null
+        },
+        "current_node": 9,
+        "target": 9,
+        "visited": [],
+        "path": [
+          9
+        ],
+        "result": null,
+        "description": "Found 9. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 9
+      },
+      {
+        "type": "delete",
+        "tree": null,
+        "current_node": null,
+        "target": 9,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "Remove 9, the only node, which leaves the tree empty.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "not_found",
+        "tree": null,
+        "current_node": null,
+        "target": 5,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "The tree is empty, so 5 is not in it.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "tree": null,
+        "current_node": null,
+        "target": null,
+        "visited": [],
+        "path": [],
+        "result": {
+          "root": null,
+          "inorder": [],
+          "deleted": [
+            5,
+            9
+          ],
+          "missing": [
+            5
+          ]
+        },
+        "description": "BST deletion is complete.",
+        "pseudocode_line": 8
+      }
+    ],
+    "context": {}
+  },
+  "avl_delete_default": {
+    "algorithm": "avl_delete",
+    "steps": [
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 13,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 8,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 13 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 13,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 13,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          13
+        ],
+        "result": null,
+        "description": "Found 13. It has two children, so its successor, the smallest value in its right subtree, takes its place.",
+        "pseudocode_line": 4,
+        "deleting_node": 13
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 13,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 14,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          13,
+          14
+        ],
+        "result": null,
+        "description": "Move to 14, the right child of 13. It has no left child, so 14 is the successor of 13.",
+        "pseudocode_line": 4,
+        "deleting_node": 13
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 14,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Replace 13 with its successor 14, and remove 14 from its old place.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 14,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Update node 14 to height 2 with balance factor 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 8,
+        "target": 13,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Update node 8 to height 4 with balance factor 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 8,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Compare 10 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 14,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Compare 10 with 14 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": {
+              "value": 10,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 10,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          14,
+          10
+        ],
+        "result": null,
+        "description": "Found 10. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 10
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": null,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Remove 10, the left child of 14.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 1
+        },
+        "current_node": 14,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Update node 14 to height 1 with balance factor 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 2
+        },
+        "current_node": 8,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Update node 8 to height 4 with balance factor 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "imbalance",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 6,
+              "left": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 2
+        },
+        "current_node": 8,
+        "target": 10,
+        "visited": [],
+        "path": [
+          8
+        ],
+        "result": null,
+        "description": "Node 8 is imbalanced with balance factor 2; prepare a left-right rotation.",
+        "pseudocode_line": 6,
+        "imbalanced_node": 8,
+        "rotation_type": "left_right",
+        "rotation_nodes": [
+          8,
+          3,
+          6
+        ]
+      },
+      {
+        "type": "rotate",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 6,
+            "left": {
+              "value": 3,
+              "left": {
+                "value": 1,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 14,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 4,
+          "balance_factor": 2
+        },
+        "current_node": 6,
+        "target": 10,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "First rotate left on the left child for the left-right case.",
+        "pseudocode_line": 9,
+        "rotation_type": "left_right",
+        "rotation_nodes": [
+          8,
+          3,
+          6
+        ]
+      },
+      {
+        "type": "rotate",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 6,
+        "target": 10,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "Then rotate right on the imbalanced node to finish the left-right rotation.",
+        "pseudocode_line": 9,
+        "rotation_type": "left_right",
+        "rotation_nodes": [
+          8,
+          3,
+          6
+        ]
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 6,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6
+        ],
+        "result": null,
+        "description": "Compare 3 with 6 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 3,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6,
+          3
+        ],
+        "result": null,
+        "description": "Found 3. It has two children, so its successor, the smallest value in its right subtree, takes its place.",
+        "pseudocode_line": 4,
+        "deleting_node": 3
+      },
+      {
+        "type": "successor",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 4,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6,
+          3,
+          4
+        ],
+        "result": null,
+        "description": "Move to 4, the right child of 3. It has no left child, so 4 is the successor of 3.",
+        "pseudocode_line": 4,
+        "deleting_node": 3
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 4,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6,
+          4
+        ],
+        "result": null,
+        "description": "Replace 3 with its successor 4, and remove 4 from its old place.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 4,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6,
+          4
+        ],
+        "result": null,
+        "description": "Update node 4 to height 2 with balance factor 1.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 6,
+        "target": 3,
+        "visited": [],
+        "path": [
+          6
+        ],
+        "result": null,
+        "description": "Update node 6 to height 3 with balance factor 0.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 6,
+        "target": 9,
+        "visited": [],
+        "path": [
+          6
+        ],
+        "result": null,
+        "description": "Compare 9 with 6 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 8,
+        "target": 9,
+        "visited": [],
+        "path": [
+          6,
+          8
+        ],
+        "result": null,
+        "description": "Compare 9 with 8 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": 14,
+        "target": 9,
+        "visited": [],
+        "path": [
+          6,
+          8,
+          14
+        ],
+        "result": null,
+        "description": "Compare 9 with 14 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "not_found",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": null,
+        "target": 9,
+        "visited": [],
+        "path": [
+          6,
+          8,
+          14
+        ],
+        "result": null,
+        "description": "14 has no left child, so 9 is not in the tree.",
+        "pseudocode_line": 3
+      },
+      {
+        "type": "done",
+        "tree": {
+          "value": 6,
+          "left": {
+            "value": 4,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 14,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 0
+        },
+        "current_node": null,
+        "target": null,
+        "visited": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          14
+        ],
+        "path": [],
+        "result": {
+          "root": {
+            "value": 6,
+            "left": {
+              "value": 4,
+              "left": {
+                "value": 1,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 8,
+              "left": {
+                "value": 7,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 14,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "height": 3,
+            "balance_factor": 0
+          },
+          "inorder": [
+            1,
+            4,
+            6,
+            7,
+            8,
+            14
+          ],
+          "deleted": [
+            13,
+            10,
+            3
+          ],
+          "missing": [
+            9
+          ],
+          "height": 3,
+          "balanced": true
+        },
+        "description": "AVL deletion is complete.",
+        "pseudocode_line": 11
+      }
+    ],
+    "context": {}
+  },
+  "avl_delete_balanced_child": {
+    "algorithm": "avl_delete",
+    "steps": [
+      {
+        "type": "compare",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 30,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 1
+        },
+        "current_node": 20,
+        "target": 30,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Compare 30 with 20 and move right.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 30,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "height": 3,
+          "balance_factor": 1
+        },
+        "current_node": 30,
+        "target": 30,
+        "visited": [],
+        "path": [
+          20,
+          30
+        ],
+        "result": null,
+        "description": "Found 30. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 30
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": null,
+          "height": 3,
+          "balance_factor": 1
+        },
+        "current_node": null,
+        "target": 30,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Remove 30, the right child of 20.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": null,
+          "height": 3,
+          "balance_factor": 2
+        },
+        "current_node": 20,
+        "target": 30,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Update node 20 to height 3 with balance factor 2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "imbalance",
+        "tree": {
+          "value": 20,
+          "left": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": null,
+          "height": 3,
+          "balance_factor": 2
+        },
+        "current_node": 20,
+        "target": 30,
+        "visited": [],
+        "path": [
+          20
+        ],
+        "result": null,
+        "description": "Node 20 is imbalanced with balance factor 2; prepare a right rotation.",
+        "pseudocode_line": 6,
+        "imbalanced_node": 20,
+        "rotation_type": "right",
+        "rotation_nodes": [
+          20,
+          10,
+          5
+        ]
+      },
+      {
+        "type": "rotate",
+        "tree": {
+          "value": 10,
+          "left": {
+            "value": 5,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 20,
+            "left": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 3,
+          "balance_factor": -1
+        },
+        "current_node": 10,
+        "target": 30,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "Apply a right rotation to restore AVL balance.",
+        "pseudocode_line": 8,
+        "rotation_type": "right",
+        "rotation_nodes": [
+          20,
+          10,
+          5
+        ]
+      },
+      {
+        "type": "done",
+        "tree": {
+          "value": 10,
+          "left": {
+            "value": 5,
+            "left": null,
+            "right": null,
+            "height": 1,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 20,
+            "left": {
+              "value": 15,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": null,
+            "height": 2,
+            "balance_factor": 1
+          },
+          "height": 3,
+          "balance_factor": -1
+        },
+        "current_node": null,
+        "target": null,
+        "visited": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "path": [],
+        "result": {
+          "root": {
+            "value": 10,
+            "left": {
+              "value": 5,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 20,
+              "left": {
+                "value": 15,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "inorder": [
+            5,
+            10,
+            15,
+            20
+          ],
+          "deleted": [
+            30
+          ],
+          "missing": [],
+          "height": 3,
+          "balanced": true
+        },
+        "description": "AVL deletion is complete.",
+        "pseudocode_line": 11
+      }
+    ],
+    "context": {}
+  },
+  "avl_delete_two_rotations": {
+    "algorithm": "avl_delete",
+    "steps": [
+      {
+        "type": "compare",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 5,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5
+        ],
+        "result": null,
+        "description": "Compare 1 with 5 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "compare",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 2,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5,
+          2
+        ],
+        "result": null,
+        "description": "Compare 1 with 2 and move left.",
+        "pseudocode_line": 2
+      },
+      {
+        "type": "found",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": {
+              "value": 1,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 1,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5,
+          2,
+          1
+        ],
+        "result": null,
+        "description": "Found 1. It has no children, so it can be removed.",
+        "pseudocode_line": 4,
+        "deleting_node": 1
+      },
+      {
+        "type": "delete",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": null,
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": null,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5,
+          2
+        ],
+        "result": null,
+        "description": "Remove 1, the left child of 2.",
+        "pseudocode_line": 4
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": null,
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -2
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 2,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5,
+          2
+        ],
+        "result": null,
+        "description": "Update node 2 to height 3 with balance factor -2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "imbalance",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 2,
+            "left": null,
+            "right": {
+              "value": 3,
+              "left": null,
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -2
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 2,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5,
+          2
+        ],
+        "result": null,
+        "description": "Node 2 is imbalanced with balance factor -2; prepare a left rotation.",
+        "pseudocode_line": 6,
+        "imbalanced_node": 2,
+        "rotation_type": "left",
+        "rotation_nodes": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "type": "rotate",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 2,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -1
+        },
+        "current_node": 3,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5
+        ],
+        "result": null,
+        "description": "Apply a left rotation to restore AVL balance.",
+        "pseudocode_line": 7,
+        "rotation_type": "left",
+        "rotation_nodes": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "type": "balance_check",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 2,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -2
+        },
+        "current_node": 5,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5
+        ],
+        "result": null,
+        "description": "Update node 5 to height 5 with balance factor -2.",
+        "pseudocode_line": 5
+      },
+      {
+        "type": "imbalance",
+        "tree": {
+          "value": 5,
+          "left": {
+            "value": 3,
+            "left": {
+              "value": 2,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 4,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "height": 2,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 8,
+            "left": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": -1
+          },
+          "height": 5,
+          "balance_factor": -2
+        },
+        "current_node": 5,
+        "target": 1,
+        "visited": [],
+        "path": [
+          5
+        ],
+        "result": null,
+        "description": "Node 5 is imbalanced with balance factor -2; prepare a left rotation.",
+        "pseudocode_line": 6,
+        "imbalanced_node": 5,
+        "rotation_type": "left",
+        "rotation_nodes": [
+          5,
+          8,
+          10
+        ]
+      },
+      {
+        "type": "rotate",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 5,
+            "left": {
+              "value": 3,
+              "left": {
+                "value": 2,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "height": 3,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 10,
+            "left": {
+              "value": 9,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 11,
+              "left": null,
+              "right": {
+                "value": 12,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "height": 4,
+          "balance_factor": 0
+        },
+        "current_node": 8,
+        "target": 1,
+        "visited": [],
+        "path": [],
+        "result": null,
+        "description": "Apply a left rotation to restore AVL balance.",
+        "pseudocode_line": 7,
+        "rotation_type": "left",
+        "rotation_nodes": [
+          5,
+          8,
+          10
+        ]
+      },
+      {
+        "type": "done",
+        "tree": {
+          "value": 8,
+          "left": {
+            "value": 5,
+            "left": {
+              "value": 3,
+              "left": {
+                "value": 2,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 4,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 7,
+              "left": {
+                "value": 6,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": null,
+              "height": 2,
+              "balance_factor": 1
+            },
+            "height": 3,
+            "balance_factor": 0
+          },
+          "right": {
+            "value": 10,
+            "left": {
+              "value": 9,
+              "left": null,
+              "right": null,
+              "height": 1,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 11,
+              "left": null,
+              "right": {
+                "value": 12,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "height": 2,
+              "balance_factor": -1
+            },
+            "height": 3,
+            "balance_factor": -1
+          },
+          "height": 4,
+          "balance_factor": 0
+        },
+        "current_node": null,
+        "target": null,
+        "visited": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "path": [],
+        "result": {
+          "root": {
+            "value": 8,
+            "left": {
+              "value": 5,
+              "left": {
+                "value": 3,
+                "left": {
+                  "value": 2,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "right": {
+                  "value": 4,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 7,
+                "left": {
+                  "value": 6,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "right": null,
+                "height": 2,
+                "balance_factor": 1
+              },
+              "height": 3,
+              "balance_factor": 0
+            },
+            "right": {
+              "value": 10,
+              "left": {
+                "value": 9,
+                "left": null,
+                "right": null,
+                "height": 1,
+                "balance_factor": 0
+              },
+              "right": {
+                "value": 11,
+                "left": null,
+                "right": {
+                  "value": 12,
+                  "left": null,
+                  "right": null,
+                  "height": 1,
+                  "balance_factor": 0
+                },
+                "height": 2,
+                "balance_factor": -1
+              },
+              "height": 3,
+              "balance_factor": -1
+            },
+            "height": 4,
+            "balance_factor": 0
+          },
+          "inorder": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "deleted": [
+            1
+          ],
+          "missing": [],
+          "height": 4,
+          "balanced": true
+        },
+        "description": "AVL deletion is complete.",
+        "pseudocode_line": 11
+      }
+    ],
+    "context": {}
   }
 }

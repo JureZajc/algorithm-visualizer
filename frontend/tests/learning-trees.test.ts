@@ -218,9 +218,103 @@ describe("AVL insert questions", () => {
   });
 });
 
+// The default delete runs delete 13, 10, 3 and 9 from the default tree.
+describe("tree delete questions", () => {
+  const RULE = "A node with two children is replaced by its successor, the smallest value in its right subtree.";
+
+  it("asks which way the search goes from each node it passes", () => {
+    const questions = questionsFor("bst_delete_default");
+    expect(answers(questions, "delete-direction")).toEqual([
+      [1, "Follow the right child"], [2, "Follow the left child"], [5, "Follow the right child"], [8, "Follow the left child"],
+      [13, "Follow the right child"], [14, "Follow the left child"]]);
+    const miss = find(questions, 14);
+    expect(miss.prompt).toBe("Delete 9: which way does the search go from node 14?");
+    expect(miss.choices).toEqual(["Follow the left child", "Follow the right child"]);
+    expect(miss.explanation).toBe("9 is smaller than 14, so it can only be in the left subtree of 14. 14 has no left child, so 9 is not in the tree.");
+  });
+
+  it("asks which node takes a deleted node's place, before the step that names the case", () => {
+    const questions = questionsFor("bst_delete_default");
+    expect(answers(questions, "delete-replacement")).toEqual([[3, "No node takes its place"], [6, "Node 14"], [9, "Node 4"]]);
+    // A leaf: its parent is offered, since nothing moves.
+    const leaf = find(questions, 3);
+    expect(leaf.prompt).toBe(`Delete 13: which node takes its place? ${RULE}`);
+    expect(leaf.choices).toEqual(["No node takes its place", "Node 14"]);
+    expect(leaf.explanation).toBe("13 has no children, so it is simply removed. No node needs to take its place.");
+    // One child: the child moves up with its subtree.
+    expect(find(questions, 6).choices).toEqual(["No node takes its place", "Node 8", "Node 14"]);
+    expect(find(questions, 6).explanation).toBe("10 has only one child, 14, so 14 moves up into its place, bringing its subtree with it.");
+    // Two children: both children are offered alongside the successor below them.
+    const twoChildren = find(questions, 9);
+    expect(twoChildren.choices).toEqual(["No node takes its place", "Node 1", "Node 6", "Node 4"]);
+    expect(twoChildren.explanation).toBe(
+      "3 has two children, so it is replaced by its successor 4, the smallest value in its right subtree. From 6, the right child of 3, follow left children down to 4, which has no left child.");
+  });
+
+  it("finds a successor several levels down, and one that is the right child", () => {
+    const deep = find(questionsFor("bst_delete_deep_successor"), 4);
+    expect(deep.prompt).toBe(`Delete 20: which node takes its place? ${RULE}`);
+    expect(deep.choices).toEqual(["No node takes its place", "Node 10", "Node 30", "Node 22"]);
+    expect(deep.choices[deep.correctChoice]).toBe("Node 22");
+    const near = find(questionsFor("avl_delete_default"), 1);
+    expect(near.choices).toEqual(["No node takes its place", "Node 10", "Node 14"]);
+    expect(near.explanation).toContain("14, the right child of 13, has no left child, so it is that smallest value.");
+  });
+
+  it("asks nothing when a delete leaves no choice", () => {
+    // 5 is the root, and 9 is the only node left when it is deleted.
+    expect(questionsFor("bst_delete_until_empty")).toEqual([]);
+  });
+
+  it("skips a replacement the next delete step does not confirm", () => {
+    const sample = run("bst_delete_default");
+    (sample.steps[12] as TreeStep).current_node = 6;
+    const questions = generateQuestions(sample.algorithm, sample.steps, sample.context);
+    expect(questions.some((item) => item.stepIndex === 9)).toBe(false);
+    expect(questions.some((item) => item.stepIndex === 6)).toBe(true);
+  });
+
+  it("asks AVL delete balance factors, including after a rotation", () => {
+    const questions = questionsFor("avl_delete_default");
+    expect(answers(questions, "balance-factor")).toEqual([[4, "1"], [5, "1"], [10, "0"], [11, "2"], [19, "1"], [20, "0"]]);
+    expect(find(questions, 11).prompt).toBe(
+      "After deleting 10, node 8 is updated next. What is its balance factor, the left subtree's height minus the right subtree's height? An empty subtree has height 0.");
+    // 5 is checked after the left rotation at 2 in the same delete.
+    const afterRotation = find(questionsFor("avl_delete_two_rotations"), 7);
+    expect(afterRotation.choices[afterRotation.correctChoice]).toBe("-2");
+    expect(afterRotation.explanation).toBe(
+      "The left subtree of 5 has height 2 (node 3) and the right subtree has height 4 (node 8), so the balance factor is 2 - 4 = -2. That is outside -1 to 1, so 5 is imbalanced.");
+  });
+
+  it("asks which rotation rebalances a node after a delete, and which node it lifts", () => {
+    const questions = questionsFor("avl_delete_default");
+    const rotation = find(questions, 12);
+    expect(rotation.prompt).toBe("Node 8 has balance factor 2 after deleting 10. Which rotation rebalances it?");
+    expect(rotation.choices[rotation.correctChoice]).toBe("Left-right rotation");
+    expect(answers(questions, "rotation-root")).toEqual([[13, "Node 6"], [14, "Node 6"]]);
+    expect(answers(questionsFor("avl_delete_two_rotations"), "rotation-type")).toEqual([[5, "Left rotation"], [8, "Left rotation"]]);
+  });
+
+  it("asks for a single rotation when the taller child is balanced, which only a delete leaves", () => {
+    const rotation = find(questionsFor("avl_delete_balanced_child"), 4);
+    expect(rotation.choices[rotation.correctChoice]).toBe("Right rotation");
+    expect(rotation.explanation).toBe(
+      "20 is left-heavy (balance factor 2), and its left child 10 is balanced (balance factor 0). As when the child leans left too, a single right rotation at 20 rebalances it.");
+  });
+
+  it("does not ask about a balanced taller child in an insert run", () => {
+    const sample = run("avl_insert_left_right");
+    const imbalance = sample.steps.findIndex((step) => step.type === "imbalance");
+    expect(generateQuestions(sample.algorithm, sample.steps, sample.context).some((item) => item.stepIndex === imbalance)).toBe(true);
+    (sample.steps[imbalance - 1] as TreeStep).tree!.left!.balance_factor = 0;
+    expect(generateQuestions(sample.algorithm, sample.steps, sample.context).some((item) => item.stepIndex === imbalance)).toBe(false);
+  });
+});
+
 describe("tree Learning coverage", () => {
   const defaults = [
     ["avl_insert_default", 8], ["inorder_traversal_default", 7], ["preorder_traversal_default", 7], ["postorder_traversal_default", 8],
+    ["bst_delete_default", 4], ["avl_delete_default", 7],
   ] as const;
 
   it.each(defaults)("supports Learning mode and checkpoints the default input for %s", (name, count) => {
@@ -229,7 +323,7 @@ describe("tree Learning coverage", () => {
     expect(selectCheckpoints(generateQuestions(sample.algorithm, sample.steps, sample.context), sample.steps.length)).toHaveLength(count);
   });
 
-  it.each([...defaults.map(([name]) => name), "avl_insert_left_right", "avl_insert_ascending"])(
+  it.each([...defaults.map(([name]) => name), "avl_insert_left_right", "avl_insert_ascending", "avl_delete_two_rotations"])(
     "derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
       const sample = run(name);
       const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);

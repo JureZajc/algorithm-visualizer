@@ -28,7 +28,7 @@ interface Edge {
 
 // Every color the tree draws is named by its legend tone, and each element carries that tone in
 // `data-tone`, so a test can check the drawing against TreesVisualizer's legends.
-type TreeTone = Extract<LegendTone, "amber" | "violet" | "sky" | "emerald" | "indigo" | "rose" | "fuchsia">;
+type TreeTone = Extract<LegendTone, "amber" | "violet" | "sky" | "emerald" | "indigo" | "rose" | "fuchsia" | "pink">;
 
 const NODE_CLASSES: Record<TreeTone | "default", { node: string; text: string }> = {
   amber: { node: "fill-amber-400 stroke-amber-600", text: "fill-black" },
@@ -38,6 +38,7 @@ const NODE_CLASSES: Record<TreeTone | "default", { node: string; text: string }>
   indigo: { node: "fill-indigo-500 stroke-indigo-700", text: "fill-white" },
   rose: { node: "fill-rose-500 stroke-rose-700", text: "fill-white" },
   fuchsia: { node: "fill-fuchsia-500 stroke-fuchsia-700", text: "fill-white" },
+  pink: { node: "fill-pink-500 stroke-pink-700", text: "fill-white" },
   default: { node: "fill-white stroke-slate-400", text: "fill-slate-800" },
 };
 
@@ -50,14 +51,18 @@ const EDGE_CLASSES: Record<Extract<TreeTone, "fuchsia" | "indigo" | "sky">, stri
 /**
  * The fill of the node a step acts on. Amber is the current action, the "Current" legend item.
  * A step that leaves the node in a state the legend names fills it with that state instead: an
- * inserted node, a visited node, a found target. Imbalance and rotation steps mark their nodes
- * through `imbalanced_node` and `rotation_nodes`, which take precedence over this fill.
+ * inserted node or the node that takes a deleted one's place, a visited node, a found target.
+ * Imbalance and rotation steps mark their nodes through `imbalanced_node` and `rotation_nodes`,
+ * and a delete marks the node it is removing through `deleting_node`. Those take precedence over
+ * this fill.
  */
 const ACTIVE_NODE_TONES: Record<TreeStepType, TreeTone> = {
   compare: "amber",
   traverse: "amber",
   balance_check: "amber",
+  successor: "amber",
   insert: "violet",
+  delete: "violet",
   visit: "sky",
   found: "emerald",
   imbalance: "rose",
@@ -75,6 +80,7 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
   const visited = new Set(step?.visited ?? []);
   const rotationValues = new Set(step?.rotation_nodes ?? []);
   const imbalancedValue = step?.imbalanced_node ?? null;
+  const deletingValue = step?.deleting_node ?? null;
   const activeValue = step?.current_node ?? null;
   const pathValues = step?.path ?? [];
   const activePathEdges = new Set(
@@ -91,6 +97,7 @@ export function TreeCanvas({ tree, step }: TreeCanvasProps) {
   function nodeTone(value: number): TreeTone | null {
     if (value === imbalancedValue) return "rose";
     if (rotationValues.has(value)) return "fuchsia";
+    if (value === deletingValue) return "pink";
     if (step && value === activeValue) return ACTIVE_NODE_TONES[step.type];
     if (visited.has(value)) return "sky";
     if (path.has(value)) return "indigo";

@@ -13,7 +13,8 @@ import fixtures from "./fixtures/visual-runs.json";
 
 // Responses captured from the real /graph/steps and /trees/steps endpoints, for every graph and
 // tree algorithm: each path search with and without a path, topological sort with and without a
-// cycle, both spanning trees on a graph that rejects edges, and all four AVL rotations.
+// cycle, both spanning trees on a graph that rejects edges, all four AVL rotations, and a BST and
+// an AVL delete of a leaf, a node with one child, a node with two children, and a missing key.
 interface GraphRun {
   preset: string;
   response: GraphResponse;
@@ -49,6 +50,8 @@ const TREE_STEP_TYPES: Record<TreeStepType, true> = {
   balance_check: true,
   imbalance: true,
   rotate: true,
+  successor: true,
+  delete: true,
   done: true,
 };
 
@@ -227,5 +230,27 @@ describe("tree legends", () => {
     expect(new Set(halos.map((halo) => halo.getAttribute("data-tone")))).toEqual(new Set(["amber"]));
     const fills = Array.from(container.querySelectorAll('circle[r="25"]'), (circle) => circle.getAttribute("data-tone"));
     expect(fills).toEqual(["fuchsia", "fuchsia", "fuchsia"]);
+  });
+
+  it("keeps the node being deleted pink while the successor search moves through amber", () => {
+    const steps = runs.trees.bst_delete.steps;
+    const successor = steps.find((step) => step.type === "successor" && step.current_node === 4)!;
+    expect(successor.deleting_node).toBe(3);
+    const { container } = render(<TreeCanvas tree={successor.tree} step={successor} />);
+
+    expect(nodeCircle(container, "3").getAttribute("data-tone")).toBe("pink");
+    expect(nodeCircle(container, "4").getAttribute("data-tone")).toBe("amber");
+    expect(nodeCircle(container, "6").getAttribute("data-tone")).toBe("indigo");
+    // Only the node the search has reached carries the halo.
+    expect(container.querySelectorAll("[data-action-halo]")).toHaveLength(1);
+  });
+
+  it("fills the node that takes a deleted node's place violet", () => {
+    const steps = runs.trees.bst_delete.steps;
+    const replaced = steps.find((step) => step.type === "delete" && step.current_node === 4)!;
+    const { container } = render(<TreeCanvas tree={replaced.tree} step={replaced} />);
+
+    expect(nodeCircle(container, "4").getAttribute("data-tone")).toBe("violet");
+    expect(Array.from(container.querySelectorAll("title"), (title) => title.textContent)).not.toContain("Node 3");
   });
 });

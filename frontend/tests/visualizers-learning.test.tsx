@@ -10,6 +10,7 @@ import { TreesVisualizer } from "@/components/trees-visualizer";
 import { run } from "./learning-fixtures";
 
 const sortingRuns: Record<string, string> = { selection_sort: "selection", insertion_sort: "insertion" };
+const treeRuns: Record<string, string> = { bst_insert: "bst_insert", bst_delete: "bst_delete_default", avl_delete: "avl_delete_default" };
 const hashRuns: Record<string, string> = {
   hash_insert_chaining: "hash_chaining_insert",
   hash_search_chaining: "hash_chaining_found",
@@ -28,7 +29,7 @@ vi.mock("@/learning/question-generator", async (importOriginal) => {
 vi.mock("@/lib/api", () => ({
   fetchSortingSteps: vi.fn(async (_numbers: number[], algorithm: string) => ({ steps: run(sortingRuns[algorithm] ?? "bubble").steps })),
   fetchSearchingSteps: vi.fn(async (_numbers: number[], algorithm: string) => ({ steps: run(algorithm === "linear_search" ? "linear_found" : "binary_right").steps })),
-  fetchTreeSteps: vi.fn(async (request: { algorithm: string }) => ({ steps: run(request.algorithm === "bst_insert" ? "bst_insert" : "bst_search").steps })),
+  fetchTreeSteps: vi.fn(async (request: { algorithm: string }) => ({ steps: run(treeRuns[request.algorithm] ?? "bst_search").steps })),
   fetchGraphSteps: vi.fn(async (request: { algorithm: string }) => {
     const sample = run(request.algorithm === "dfs" ? "dfs" : "bfs");
     return { steps: sample.steps, nodes: sample.context.nodes };
@@ -49,6 +50,8 @@ describe("visualizer learning integration", () => {
     { name: "searching", component: SearchingVisualizer, select: "Searching algorithm", algorithm: "binary_search" },
     { name: "BST insertion", component: TreesVisualizer },
     { name: "BST search", component: TreesVisualizer, select: "Tree algorithm", algorithm: "bst_search" },
+    { name: "BST delete", component: TreesVisualizer, select: "Tree algorithm", algorithm: "bst_delete" },
+    { name: "AVL delete", component: TreesVisualizer, select: "Tree algorithm", algorithm: "avl_delete" },
     { name: "graph", component: GraphVisualizer, select: "Algorithm", algorithm: "bfs" },
     { name: "DFS", component: GraphVisualizer, select: "Algorithm", algorithm: "dfs" },
     { name: "dynamic programming", component: DynamicProgrammingVisualizer },
