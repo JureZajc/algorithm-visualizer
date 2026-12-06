@@ -100,10 +100,11 @@ const ROTATION_NAMES: Record<TreeRotationType, string> = {
   right_left: "right-left",
 };
 
-/** The path from the root, the nodes visited so far, and an AVL imbalance or rotation. */
+/** The path from the root, the nodes visited so far, the node being deleted, and an AVL imbalance or rotation. */
 export function treeSummary(step: TreeStep): SummaryPart[] {
   const parts: SummaryPart[] = [];
   if (step.path?.length) parts.push({ label: "Path", value: step.path.join(" → ") });
+  if (typeof step.deleting_node === "number") parts.push({ label: "Deleting", value: String(step.deleting_node) });
   if (step.visited?.length) parts.push({ label: "Visited", value: step.visited.join(", ") });
   if (typeof step.imbalanced_node === "number") parts.push({ label: "Imbalanced", value: String(step.imbalanced_node) });
   if (step.rotation_type) {

@@ -14,6 +14,7 @@ import { RUN_TIMEOUT_MS, runTimeoutMessage } from "@/hooks/use-visualization-run
 import * as api from "@/lib/api";
 import type { MetadataSourceProps } from "@/types/algorithm";
 import type { HashTableResponse } from "@/types/hash-tables";
+import type { TreeResponse } from "@/types/trees";
 import { run } from "./learning-fixtures";
 
 vi.mock("@/lib/api", () => ({
@@ -246,5 +247,49 @@ describe("hash table delete", () => {
 
     expect(screen.getByText("Use commas between keys without empty entries.")).toBeTruthy();
     expect(startButton().disabled).toBe(true);
+  });
+});
+
+describe("tree delete", () => {
+  it.each(["bst_delete", "avl_delete"])("sends the values to delete in order for %s and reports what it removed", async (algorithm) => {
+    const steps = run(`${algorithm}_default`).steps;
+    vi.mocked(api.fetchTreeSteps).mockResolvedValue({ steps } as unknown as TreeResponse);
+    render(<TreesVisualizer {...props} />);
+
+    fireEvent.change(screen.getByLabelText("Tree algorithm"), { target: { value: algorithm } });
+    expect(screen.queryByLabelText(/^Target/)).toBeNull();
+    expect((screen.getByLabelText(/^Values to delete/) as HTMLInputElement).value).toBe("13, 10, 3, 9");
+    fireEvent.click(startButton());
+
+    expect(api.fetchTreeSteps).toHaveBeenCalledWith(
+      { algorithm, values: [8, 3, 10, 1, 6, 14, 4, 7, 13], deletions: [13, 10, 3, 9] },
+      expect.any(AbortSignal),
+    );
+    await waitFor(() => expect(screen.getByText(`Step 1 / ${steps.length}`)).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Jump to last step" }));
+    expect(screen.getAllByText("3 values deleted, 9 not found").length).toBeGreaterThan(0);
+  });
+
+  it("checks the values to delete before it starts", () => {
+    render(<TreesVisualizer {...props} />);
+    fireEvent.change(screen.getByLabelText("Tree algorithm"), { target: { value: "bst_delete" } });
+    fireEvent.change(screen.getByLabelText(/^Values to delete/), { target: { value: "3,,4" } });
+
+    expect(screen.getByText("Use commas between values without empty entries.")).toBeTruthy();
+    expect(startButton().disabled).toBe(true);
+  });
+
+  it("says when every value has been deleted", async () => {
+    const steps = run("bst_delete_until_empty").steps;
+    vi.mocked(api.fetchTreeSteps).mockResolvedValue({ steps } as unknown as TreeResponse);
+    render(<TreesVisualizer {...props} />);
+    fireEvent.change(screen.getByLabelText("Tree algorithm"), { target: { value: "bst_delete" } });
+    fireEvent.click(startButton());
+
+    await waitFor(() => expect(screen.getByText(`Step 1 / ${steps.length}`)).toBeTruthy());
+    expect(screen.queryByText("Empty tree")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Jump to last step" }));
+    expect(screen.getByText("Empty tree")).toBeTruthy();
+    expect(screen.getAllByText("2 values deleted, 5 not found").length).toBeGreaterThan(0);
   });
 });

@@ -22,7 +22,7 @@ import { VisualizerWorkspace } from "@/components/visualizer-workspace";
 import { useLearningPlayback } from "@/hooks/use-learning-playback";
 import { useVisualizationRun } from "@/hooks/use-visualization-run";
 import { fetchTreeSteps } from "@/lib/api";
-import { validateTarget, validateTreeValues } from "@/lib/trees-input";
+import { validateDeletions, validateTarget, validateTreeValues } from "@/lib/trees-input";
 import { parseTreesQuery, treesQuery, type QueryStateProps } from "@/lib/url-state";
 import type { MetadataSourceProps } from "@/types/algorithm";
 import {
@@ -34,6 +34,9 @@ import {
 
 const DEFAULT_VALUES = "8, 3, 10, 1, 6, 14, 4, 7, 13";
 const DEFAULT_TARGET = 7;
+// Deleting 13 removes a leaf, 10 a node with one child, and 3 a node with two children; 9 is
+// missing. In the AVL tree, deleting 10 leaves 8 imbalanced, so it also shows a rotation.
+const DEFAULT_DELETIONS = "13, 10, 3, 9";
 const ROTATION_LABELS: Record<TreeRotationType, string> = {
   left: "Left rotation",
   right: "Right rotation",
@@ -48,21 +51,20 @@ const CURRENT: LegendItem = { label: "Current", tone: "amber" };
 const INSERTED: LegendItem = { label: "Inserted", tone: "violet" };
 const PATH: LegendItem = { label: "Path", tone: "indigo" };
 const VISITED: LegendItem = { label: "Visited", tone: "sky" };
+const IMBALANCED: LegendItem = { label: "Imbalanced", tone: "rose" };
+const ROTATION: LegendItem = { label: "Rotation", tone: "fuchsia" };
+const DELETING: LegendItem = { label: "Deleting", tone: "pink" };
+const REPLACEMENT: LegendItem = { label: "Replacement", tone: "violet" };
 const TRAVERSAL_LEGEND = [CURRENT, PATH, VISITED];
 export const LEGENDS: Record<TreeAlgorithm, LegendItem[]> = {
   bst_insert: [CURRENT, INSERTED, PATH, VISITED],
-  avl_insert: [
-    CURRENT,
-    INSERTED,
-    PATH,
-    { label: "Imbalanced", tone: "rose" },
-    { label: "Rotation", tone: "fuchsia" },
-    VISITED,
-  ],
+  avl_insert: [CURRENT, INSERTED, PATH, IMBALANCED, ROTATION, VISITED],
   bst_search: [CURRENT, PATH, { label: "Found", tone: "emerald" }],
   inorder_traversal: TRAVERSAL_LEGEND,
   preorder_traversal: TRAVERSAL_LEGEND,
   postorder_traversal: TRAVERSAL_LEGEND,
+  bst_delete: [CURRENT, PATH, DELETING, REPLACEMENT, VISITED],
+  avl_delete: [CURRENT, PATH, DELETING, REPLACEMENT, IMBALANCED, ROTATION, VISITED],
 };
 
 export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: MetadataSourceProps & QueryStateProps) {
@@ -70,22 +72,31 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
   const [algorithm, setAlgorithm] = useState<TreeAlgorithm>(restored.algorithm ?? "bst_insert");
   const [valuesInput, setValuesInput] = useState(restored.values ?? DEFAULT_VALUES);
   const [targetInput, setTargetInput] = useState(restored.target ?? String(DEFAULT_TARGET));
+  const [deletionsInput, setDeletionsInput] = useState(restored.deletions ?? DEFAULT_DELETIONS);
   const [speed, setSpeed] = useState(520);
   const run = useVisualizationRun();
   const playback = useLearningPlayback<TreeStep>(speed, algorithm);
   const isLoading = run.isLoading;
   const currentStep = playback.currentStep;
   const isSearch = algorithm === "bst_search";
-  const query = treesQuery({ algorithm, values: valuesInput, target: isSearch ? targetInput : undefined });
+  const isDelete = algorithm === "bst_delete" || algorithm === "avl_delete";
+  const isAvl = algorithm === "avl_insert" || algorithm === "avl_delete";
+  const query = treesQuery({
+    algorithm,
+    values: valuesInput,
+    target: isSearch ? targetInput : undefined,
+    deletions: isDelete ? deletionsInput : undefined,
+  });
   useEffect(() => {
     onQueryChange?.(query);
   }, [onQueryChange, query]);
   const isInsert = algorithm === "bst_insert" || algorithm === "avl_insert";
   const valuesValidation = validateTreeValues(valuesInput);
   const targetValidation = validateTarget(targetInput, isSearch);
+  const deletionsValidation = validateDeletions(deletionsInput, isDelete);
   const displayedTree = currentStep?.tree ?? null;
   const editingDisabled = playback.isPlaying || isLoading;
-  const hasValidationError = !valuesValidation.ok || !targetValidation.ok;
+  const hasValidationError = !valuesValidation.ok || !targetValidation.ok || !deletionsValidation.ok;
 
   function resetForInputChange() {
     run.clearError();
@@ -98,7 +109,7 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
   }
 
   function startVisualization() {
-    if (!valuesValidation.ok || !targetValidation.ok) {
+    if (!valuesValidation.ok || !targetValidation.ok || !deletionsValidation.ok) {
       return;
     }
 
@@ -106,6 +117,7 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
       algorithm,
       values: valuesValidation.values,
       ...(isSearch ? { target: targetValidation.target } : {}),
+      ...(isDelete ? { deletions: deletionsValidation.deletions } : {}),
     };
     return run.start({
       onStart: playback.reset,
@@ -120,7 +132,9 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
     ? "Search result"
     : isInsert
       ? "Final inorder"
-      : "Traversal order";
+      : isDelete
+        ? "Delete result"
+        : "Traversal order";
   const rotationLabel = formatRotationType(currentStep?.rotation_type ?? null);
 
   const controls = (
@@ -148,6 +162,19 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
           disabled={editingDisabled}
           onChange={(event) => {
             setTargetInput(event.target.value);
+            resetForInputChange();
+          }}
+        />
+      ) : null}
+      {isDelete ? (
+        <InputField
+          error={deletionsValidation.ok ? undefined : deletionsValidation.error}
+          helperText="Use 1 to 31 integers, deleted in order."
+          label="Values to delete"
+          value={deletionsInput}
+          disabled={editingDisabled}
+          onChange={(event) => {
+            setDeletionsInput(event.target.value);
             resetForInputChange();
           }}
         />
@@ -201,6 +228,8 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
         >
           {displayedTree ? (
             <TreeCanvas tree={displayedTree} step={currentStep} />
+          ) : currentStep ? (
+            <VisualizationEmptyState title="Empty tree" description="Every value has been deleted, so the tree has no nodes left." />
           ) : (
             <VisualizationEmptyState
               title="No tree yet"
@@ -214,7 +243,7 @@ export function TreesVisualizer({ initialQuery, onQueryChange, ...props }: Metad
         <VisualizerStats algorithmName={TREE_ALGORITHM_LABELS[algorithm]} currentStep={playback.currentStepIndex + 1} totalSteps={playback.steps.length} elapsedMs={playback.elapsedMs} resultLabel={resultLabel} result={<span className="font-mono text-xs font-medium">{result}</span>}>
           <Stat label="Input values"><span className="font-mono text-xs">{valuesValidation.ok ? valuesValidation.values.join(", ") : "Invalid input"}</span></Stat>
           {isSearch ? <Stat label="Search path"><span className="font-mono text-xs">{currentStep?.path.join(", ") || "Empty"}</span></Stat> : null}
-          {algorithm === "avl_insert" ? <Stat label="Rotation"><span className="font-mono text-xs">{rotationLabel}</span></Stat> : null}
+          {isAvl ? <Stat label="Rotation"><span className="font-mono text-xs">{rotationLabel}</span></Stat> : null}
           {!isSearch ? <Stat label="Visited order"><span className="font-mono text-xs">{currentStep?.visited.join(", ") || "Empty"}</span></Stat> : null}
         </VisualizerStats>
       }
@@ -233,6 +262,12 @@ function formatResult(
     const found = currentStep.result.found === true;
     const target = currentStep.result.target;
     return found ? `Found ${target}` : `${target} was not found`;
+  }
+
+  const { deleted, missing } = currentStep.result;
+  if (Array.isArray(deleted) && Array.isArray(missing)) {
+    const removed = `${deleted.length} ${deleted.length === 1 ? "value" : "values"} deleted`;
+    return missing.length > 0 ? `${removed}, ${missing.join(", ")} not found` : removed;
   }
 
   if ((algorithm === "bst_insert" || algorithm === "avl_insert") && Array.isArray(currentStep.result.inorder)) {

@@ -1,6 +1,9 @@
+from collections.abc import Mapping
 from typing import Literal, cast
 
+from app.algorithms.trees.deletion import DeleteLines, delete_with_steps
 from app.algorithms.trees.types import (
+    AvlInsertResult,
     RotationType,
     TreeNode,
     TreeResult,
@@ -12,6 +15,27 @@ from app.algorithms.trees.types import (
 
 
 ChildKey = Literal["left", "right"]
+
+INSERT_ROTATION_LINES: Mapping[RotationType, int] = {
+    "left": 6,
+    "right": 7,
+    "left_right": 8,
+    "right_left": 9,
+}
+DELETE_ROTATION_LINES: Mapping[RotationType, int] = {
+    "left": 7,
+    "right": 8,
+    "left_right": 9,
+    "right_left": 10,
+}
+AVL_DELETE_LINES = DeleteLines(
+    compare=2,
+    not_found=3,
+    leaf=4,
+    one_child=4,
+    successor=4,
+    replace=4,
+)
 
 
 def avl_insert_steps(values: list[int]) -> list[TreeStep]:
@@ -127,6 +151,8 @@ def avl_insert_steps(values: list[int]) -> list[TreeStep]:
                 path_values,
                 value,
                 steps,
+                INSERT_ROTATION_LINES,
+                refresh_all=True,
             )
             break
 
@@ -151,6 +177,108 @@ def avl_insert_steps(values: list[int]) -> list[TreeStep]:
     return steps
 
 
+def avl_delete_steps(values: list[int], deletions: list[int]) -> list[TreeStep]:
+    """Build an AVL tree, then delete each key in order, rebalancing after each."""
+
+    root = build_avl(values)
+    steps: list[TreeStep] = []
+    deleted: list[TreeValue] = []
+    missing: list[TreeValue] = []
+
+    for key in deletions:
+        deletion = delete_with_steps(root, key, steps, AVL_DELETE_LINES)
+        root = deletion.root
+        if not deletion.deleted:
+            missing.append(key)
+            continue
+        deleted.append(key)
+        ancestors = deletion.ancestors
+
+        # A deletion can shorten a subtree again after a rotation, so the walk
+        # goes all the way to the root, unlike insertion's.
+        for index in range(len(ancestors) - 1, -1, -1):
+            node = ancestors[index]
+            _update_node(node)
+            path_values = [ancestor["value"] for ancestor in ancestors[: index + 1]]
+            balance_factor = node["balance_factor"]
+            steps.append(
+                create_tree_step(
+                    "balance_check",
+                    root,
+                    (
+                        f"Update node {node['value']} to height {node['height']} "
+                        f"with balance factor {balance_factor}."
+                    ),
+                    current_node=node["value"],
+                    target=key,
+                    path=path_values,
+                    pseudocode_line=5,
+                )
+            )
+            if abs(balance_factor) <= 1:
+                continue
+
+            rotation_type = _delete_rotation_type(node)
+            rotation_nodes = _rotation_nodes(node, rotation_type)
+            steps.append(
+                create_tree_step(
+                    "imbalance",
+                    root,
+                    (
+                        f"Node {node['value']} is imbalanced with balance factor "
+                        f"{balance_factor}; prepare a {_rotation_label(rotation_type)} rotation."
+                    ),
+                    current_node=node["value"],
+                    target=key,
+                    path=path_values,
+                    pseudocode_line=6,
+                    imbalanced_node=node["value"],
+                    rotation_type=rotation_type,
+                    rotation_nodes=rotation_nodes,
+                )
+            )
+            parent = ancestors[index - 1] if index > 0 else None
+            root = _rebalance(
+                root,
+                parent,
+                node,
+                rotation_type,
+                rotation_nodes,
+                path_values[:-1],
+                key,
+                steps,
+                DELETE_ROTATION_LINES,
+                refresh_all=False,
+            )
+
+    result: TreeResult = {
+        "root": clone_tree(root),
+        "inorder": _inorder_values(root),
+        "deleted": deleted,
+        "missing": missing,
+        "height": _height(root),
+        "balanced": _is_balanced(root),
+    }
+    steps.append(
+        create_tree_step(
+            "done",
+            root,
+            "AVL deletion is complete.",
+            visited=_inorder_values(root),
+            result=result,
+            pseudocode_line=11,
+        )
+    )
+    return steps
+
+
+def build_avl(values: list[int]) -> TreeNode | None:
+    """Build the AVL tree that avl_insert_steps draws, without its steps."""
+
+    result = cast(AvlInsertResult, avl_insert_steps(values)[-1]["result"])
+    return result["root"]
+
+
 def _rebalance(
     root: TreeNode | None,
     parent: TreeNode | None,
@@ -160,11 +288,18 @@ def _rebalance(
     path_values: list[TreeValue],
     target: TreeValue,
     steps: list[TreeStep],
+    lines: Mapping[RotationType, int],
+    *,
+    refresh_all: bool,
 ) -> TreeNode | None:
+    # Insert redraws every height after each rotation. Delete updates only the
+    # rotated nodes, so each ancestor keeps its old height until the walk back
+    # to the root reaches it.
     if rotation_type == "left":
         new_subtree = _rotate_left(node)
         root = _replace_subtree(root, parent, node, new_subtree)
-        _refresh_tree(root)
+        if refresh_all:
+            _refresh_tree(root)
         steps.append(
             _rotation_step(
                 root,
@@ -174,7 +309,7 @@ def _rebalance(
                 path_values,
                 rotation_type,
                 rotation_nodes,
-                6,
+                lines["left"],
             )
         )
         return root
@@ -182,7 +317,8 @@ def _rebalance(
     if rotation_type == "right":
         new_subtree = _rotate_right(node)
         root = _replace_subtree(root, parent, node, new_subtree)
-        _refresh_tree(root)
+        if refresh_all:
+            _refresh_tree(root)
         steps.append(
             _rotation_step(
                 root,
@@ -192,7 +328,7 @@ def _rebalance(
                 path_values,
                 rotation_type,
                 rotation_nodes,
-                7,
+                lines["right"],
             )
         )
         return root
@@ -202,7 +338,8 @@ def _rebalance(
         if left_child is None:
             return root
         node["left"] = _rotate_left(left_child)
-        _refresh_tree(root)
+        if refresh_all:
+            _refresh_tree(root)
         steps.append(
             _rotation_step(
                 root,
@@ -212,12 +349,13 @@ def _rebalance(
                 path_values,
                 rotation_type,
                 rotation_nodes,
-                8,
+                lines["left_right"],
             )
         )
         new_subtree = _rotate_right(node)
         root = _replace_subtree(root, parent, node, new_subtree)
-        _refresh_tree(root)
+        if refresh_all:
+            _refresh_tree(root)
         steps.append(
             _rotation_step(
                 root,
@@ -227,7 +365,7 @@ def _rebalance(
                 path_values,
                 rotation_type,
                 rotation_nodes,
-                8,
+                lines["left_right"],
             )
         )
         return root
@@ -236,7 +374,8 @@ def _rebalance(
     if right_child is None:
         return root
     node["right"] = _rotate_right(right_child)
-    _refresh_tree(root)
+    if refresh_all:
+        _refresh_tree(root)
     steps.append(
         _rotation_step(
             root,
@@ -246,12 +385,13 @@ def _rebalance(
             path_values,
             rotation_type,
             rotation_nodes,
-            9,
+            lines["right_left"],
         )
     )
     new_subtree = _rotate_left(node)
     root = _replace_subtree(root, parent, node, new_subtree)
-    _refresh_tree(root)
+    if refresh_all:
+        _refresh_tree(root)
     steps.append(
         _rotation_step(
             root,
@@ -261,7 +401,7 @@ def _rebalance(
             path_values,
             rotation_type,
             rotation_nodes,
-            9,
+            lines["right_left"],
         )
     )
     return root
@@ -360,6 +500,25 @@ def _replace_subtree(
     else:
         parent["right"] = new_child
     return root
+
+
+def _delete_rotation_type(node: TreeNode) -> RotationType:
+    """Pick the rotation from the taller child, whose height the delete left alone.
+
+    Unlike after an insert, the taller child can be balanced. A single rotation
+    then fixes the node, as when the child leans the same way.
+    """
+
+    if node["balance_factor"] > 1:
+        left_child = node["left"]
+        if left_child is not None and left_child["balance_factor"] < 0:
+            return "left_right"
+        return "right"
+
+    right_child = node["right"]
+    if right_child is not None and right_child["balance_factor"] > 0:
+        return "right_left"
+    return "left"
 
 
 def _rotation_type(node: TreeNode, inserted_value: TreeValue) -> RotationType:

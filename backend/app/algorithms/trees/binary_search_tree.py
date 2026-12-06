@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from typing import Literal
 
+from app.algorithms.trees.deletion import DeleteLines, delete_with_steps
 from app.algorithms.trees.types import (
     TreeNode,
     TreeResult,
@@ -149,6 +150,48 @@ def bst_search_steps(values: list[int], target: int) -> list[TreeStep]:
             "BST search is complete.",
             target=target,
             path=path,
+            result=result,
+            pseudocode_line=8,
+        )
+    )
+    return steps
+
+
+BST_DELETE_LINES = DeleteLines(
+    compare=2,
+    not_found=3,
+    leaf=4,
+    one_child=5,
+    successor=6,
+    replace=7,
+)
+
+
+def bst_delete_steps(values: list[int], deletions: list[int]) -> list[TreeStep]:
+    """Build a binary search tree, then delete each key in order."""
+
+    root = build_bst(values)
+    steps: list[TreeStep] = []
+    deleted: list[TreeValue] = []
+    missing: list[TreeValue] = []
+
+    for key in deletions:
+        deletion = delete_with_steps(root, key, steps, BST_DELETE_LINES)
+        root = deletion.root
+        (deleted if deletion.deleted else missing).append(key)
+
+    result: TreeResult = {
+        "root": clone_tree(root),
+        "inorder": _inorder_values(root),
+        "deleted": deleted,
+        "missing": missing,
+    }
+    steps.append(
+        create_tree_step(
+            "done",
+            root,
+            "BST deletion is complete.",
+            visited=_inorder_values(root),
             result=result,
             pseudocode_line=8,
         )

@@ -272,10 +272,22 @@ CONTRACT_CASES = [
     *(
         (
             "/trees/steps",
-            {"algorithm": algorithm, "values": TREE_VALUES, "target": 7},
+            {
+                "algorithm": algorithm,
+                "values": TREE_VALUES,
+                "target": 7,
+                # The root has two children, 5 is missing, and 3 repeats.
+                "deletions": [8, 5, 3, 3],
+            },
             _tree_steps,
         )
         for algorithm in TREES_ALGORITHMS
+    ),
+    # Deleting every value empties the tree, and a later key finds no root.
+    (
+        "/trees/steps",
+        {"algorithm": "avl_delete", "values": [2, 1], "deletions": [1, 2, 1]},
+        _tree_steps,
     ),
     (
         "/trees/steps",

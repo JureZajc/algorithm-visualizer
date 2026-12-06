@@ -148,6 +148,14 @@ const pinned: Record<string, string> = {
   sudoku_solver_no_solution: "3 digit-validity, 7 digit-validity, 11 digit-validity, 15 digit-validity, 19 no-digit-fits",
   sudoku_solver_cascade: "1 digit-validity, 11 digit-validity, 21 digit-validity, 31 digit-validity, 41 digit-validity, 51 no-digit-fits, 61 digit-validity, 71 digit-validity",
 
+  // Trees
+  bst_delete_default: "1 delete-direction, 6 delete-replacement, 9 delete-replacement, 13 delete-direction",
+  bst_delete_deep_successor: "1 delete-direction, 4 delete-replacement",
+  bst_delete_until_empty: "",
+  avl_delete_default: "1 delete-replacement, 5 balance-factor, 8 delete-replacement, 12 rotation-type, 15 delete-direction, 19 balance-factor, 22 delete-direction",
+  avl_delete_balanced_child: "1 delete-replacement, 4 rotation-type",
+  avl_delete_two_rotations: "1 delete-direction, 4 balance-factor, 8 rotation-type",
+
   // Hash tables
   hash_probing_delete: "2 search-outcome, 5 tombstone, 8 search-outcome, 11 next-probe, 14 hash-bucket, 17 next-probe, 20 search-outcome, 23 next-probe",
   hash_probing_delete_full: "3 tombstone, 6 search-outcome, 9 next-probe",

@@ -262,6 +262,23 @@ export interface components {
             trees: components["schemas"]["AlgorithmMetadata"][];
         };
         /**
+         * AvlDeleteResult
+         * @description Result of an AVL delete run, with the final height and balance check.
+         */
+        AvlDeleteResult: {
+            /** Balanced */
+            balanced: boolean;
+            /** Deleted */
+            deleted: number[];
+            /** Height */
+            height: number;
+            /** Inorder */
+            inorder: number[];
+            /** Missing */
+            missing: number[];
+            root: components["schemas"]["TreeNode"] | null;
+        };
+        /**
          * AvlInsertResult
          * @description Result of an AVL insert run, with the final height and balance check.
          */
@@ -275,6 +292,19 @@ export interface components {
             root: components["schemas"]["TreeNode"] | null;
             /** Values */
             values: number[];
+        };
+        /**
+         * BstDeleteResult
+         * @description Result of a BST delete run: the final tree and which keys it removed.
+         */
+        BstDeleteResult: {
+            /** Deleted */
+            deleted: number[];
+            /** Inorder */
+            inorder: number[];
+            /** Missing */
+            missing: number[];
+            root: components["schemas"]["TreeNode"] | null;
         };
         /**
          * BstInsertResult
@@ -1407,6 +1437,8 @@ export interface components {
         };
         /** TreeInput */
         TreeInput: {
+            /** Deletions */
+            deletions?: number[];
             /** Target */
             target?: number;
             /** Values */
@@ -1432,7 +1464,9 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "bst_insert" | "avl_insert" | "bst_search" | "inorder_traversal" | "preorder_traversal" | "postorder_traversal";
+            algorithm: "bst_insert" | "avl_insert" | "bst_search" | "inorder_traversal" | "preorder_traversal" | "postorder_traversal" | "bst_delete" | "avl_delete";
+            /** Deletions */
+            deletions?: number[] | null;
             /** Target */
             target?: number | null;
             /** Values */
@@ -1444,7 +1478,7 @@ export interface components {
              * Algorithm
              * @enum {string}
              */
-            algorithm: "bst_insert" | "avl_insert" | "bst_search" | "inorder_traversal" | "preorder_traversal" | "postorder_traversal";
+            algorithm: "bst_insert" | "avl_insert" | "bst_search" | "inorder_traversal" | "preorder_traversal" | "postorder_traversal" | "bst_delete" | "avl_delete";
             input: components["schemas"]["TreeInput"];
             /** Step Count */
             step_count: number;
@@ -1458,6 +1492,8 @@ export interface components {
         TreeStep: {
             /** Current Node */
             current_node: number | null;
+            /** Deleting Node */
+            deleting_node?: number;
             /** Description */
             description: string;
             /** Imbalanced Node */
@@ -1467,7 +1503,7 @@ export interface components {
             /** Pseudocode Line */
             pseudocode_line: number | null;
             /** Result */
-            result: components["schemas"]["BstInsertResult"] | components["schemas"]["AvlInsertResult"] | components["schemas"]["BstSearchResult"] | components["schemas"]["TraversalResult"] | null;
+            result: components["schemas"]["BstInsertResult"] | components["schemas"]["AvlInsertResult"] | components["schemas"]["BstSearchResult"] | components["schemas"]["TraversalResult"] | components["schemas"]["BstDeleteResult"] | components["schemas"]["AvlDeleteResult"] | null;
             /** Rotation Nodes */
             rotation_nodes?: number[];
             /** Rotation Type */
@@ -1479,7 +1515,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "compare" | "insert" | "visit" | "found" | "not_found" | "traverse" | "balance_check" | "imbalance" | "rotate" | "done";
+            type: "compare" | "insert" | "visit" | "found" | "not_found" | "traverse" | "balance_check" | "imbalance" | "rotate" | "successor" | "delete" | "done";
             /** Visited */
             visited: number[];
         };

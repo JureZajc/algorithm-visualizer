@@ -28,7 +28,7 @@ import { validateDeletions, validateHashValues, validateTableSize, validateTarge
 import { parseInteger } from "@/lib/number-input";
 import { validateCountDraft as validateSearchingCount, validateTarget as validateSearchingTarget } from "@/lib/searching-input";
 import { validateCountDraft as validateSortingCount } from "@/lib/sorting-input";
-import { validateTarget as validateTreeTarget, validateTreeValues } from "@/lib/trees-input";
+import { validateDeletions as validateTreeDeletions, validateTarget as validateTreeTarget, validateTreeValues } from "@/lib/trees-input";
 import type { VisualizerMode } from "@/types/algorithm";
 import {
   BACKTRACKING_ALGORITHM_LABELS,
@@ -501,6 +501,8 @@ export interface TreesQueryState {
   values: string;
   /** The search target, for algorithms that take one. */
   target?: string;
+  /** The values to delete as the control holds them, for the delete algorithms. */
+  deletions?: string;
 }
 
 export function parseTreesQuery(query?: string): Partial<TreesQueryState> {
@@ -509,10 +511,13 @@ export function parseTreesQuery(query?: string): Partial<TreesQueryState> {
   const parsedValues = values === undefined ? null : validateTreeValues(values);
   const target = readFilled(params, "target");
   const parsedTarget = target === undefined ? null : validateTreeTarget(target, true);
+  const deletions = readValue(params, "deletions");
+  const parsedDeletions = deletions === undefined ? null : validateTreeDeletions(deletions, true);
   return {
     algorithm: readOption(params, "algorithm", TREE_ALGORITHM_LABELS),
     values: parsedValues?.ok ? parsedValues.values.join(", ") : undefined,
     target: parsedTarget?.ok ? String(parsedTarget.target) : undefined,
+    deletions: parsedDeletions?.ok ? parsedDeletions.deletions?.join(", ") : undefined,
   };
 }
 
@@ -521,6 +526,7 @@ export function treesQuery(state: TreesQueryState) {
     ["algorithm", state.algorithm],
     ["values", compactList(state.values)],
     ["target", state.target?.trim()],
+    ["deletions", state.deletions === undefined ? undefined : compactList(state.deletions)],
   ]);
 }
 

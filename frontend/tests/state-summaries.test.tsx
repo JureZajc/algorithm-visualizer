@@ -123,6 +123,11 @@ describe("tree summary", () => {
     expect(summary("Path")).toBe("Path: 30 → 10 → 20 · Imbalanced: 30 · Rotation: left-right on 30, 10, 20");
   });
 
+  it("names the node a delete is removing while it looks for the successor", () => {
+    expect(renderTreeStep("bst_delete", 12).type).toBe("successor");
+    expect(summary("Path")).toBe("Path: 8 → 3 → 6 → 4 · Deleting: 3");
+  });
+
   it("names the nodes a traversal has visited", () => {
     expect(renderTreeStep("inorder_traversal", 6).description).toBe("Visit node 3.");
     expect(summary("Path")).toBe("Path: 8 → 3 · Visited: 1, 3");

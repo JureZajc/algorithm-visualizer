@@ -190,6 +190,61 @@
         "title": "AlgorithmsResponse",
         "type": "object"
       },
+      "AvlDeleteResult": {
+        "additionalProperties": false,
+        "description": "Result of an AVL delete run, with the final height and balance check.",
+        "properties": {
+          "balanced": {
+            "title": "Balanced",
+            "type": "boolean"
+          },
+          "deleted": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Deleted",
+            "type": "array"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "inorder": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Inorder",
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "root": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TreeNode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "root",
+          "inorder",
+          "deleted",
+          "missing",
+          "height",
+          "balanced"
+        ],
+        "title": "AvlDeleteResult",
+        "type": "object"
+      },
       "AvlInsertResult": {
         "additionalProperties": false,
         "description": "Result of an AVL insert run, with the final height and balance check.",
@@ -235,6 +290,51 @@
           "balanced"
         ],
         "title": "AvlInsertResult",
+        "type": "object"
+      },
+      "BstDeleteResult": {
+        "additionalProperties": false,
+        "description": "Result of a BST delete run: the final tree and which keys it removed.",
+        "properties": {
+          "deleted": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Deleted",
+            "type": "array"
+          },
+          "inorder": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Inorder",
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "root": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TreeNode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "root",
+          "inorder",
+          "deleted",
+          "missing"
+        ],
+        "title": "BstDeleteResult",
         "type": "object"
       },
       "BstInsertResult": {
@@ -3498,6 +3598,13 @@
       "TreeInput": {
         "additionalProperties": false,
         "properties": {
+          "deletions": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Deletions",
+            "type": "array"
+          },
           "target": {
             "title": "Target",
             "type": "integer"
@@ -3569,10 +3676,28 @@
               "bst_search",
               "inorder_traversal",
               "preorder_traversal",
-              "postorder_traversal"
+              "postorder_traversal",
+              "bst_delete",
+              "avl_delete"
             ],
             "title": "Algorithm",
             "type": "string"
+          },
+          "deletions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 31,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deletions"
           },
           "target": {
             "anyOf": [
@@ -3611,7 +3736,9 @@
               "bst_search",
               "inorder_traversal",
               "preorder_traversal",
-              "postorder_traversal"
+              "postorder_traversal",
+              "bst_delete",
+              "avl_delete"
             ],
             "title": "Algorithm",
             "type": "string"
@@ -3653,6 +3780,10 @@
               }
             ],
             "title": "Current Node"
+          },
+          "deleting_node": {
+            "title": "Deleting Node",
+            "type": "integer"
           },
           "description": {
             "title": "Description",
@@ -3700,6 +3831,12 @@
               },
               {
                 "$ref": "#/components/schemas/TraversalResult"
+              },
+              {
+                "$ref": "#/components/schemas/BstDeleteResult"
+              },
+              {
+                "$ref": "#/components/schemas/AvlDeleteResult"
               },
               {
                 "type": "null"
@@ -3763,6 +3900,8 @@
               "balance_check",
               "imbalance",
               "rotate",
+              "successor",
+              "delete",
               "done"
             ],
             "title": "Type",

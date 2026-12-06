@@ -10,6 +10,8 @@ TreeAlgorithm = Literal[
     "inorder_traversal",
     "preorder_traversal",
     "postorder_traversal",
+    "bst_delete",
+    "avl_delete",
 ]
 
 TreeStepType = Literal[
@@ -22,6 +24,8 @@ TreeStepType = Literal[
     "balance_check",
     "imbalance",
     "rotate",
+    "successor",
+    "delete",
     "done",
 ]
 RotationType = Literal["left", "right", "left_right", "right_left"]
@@ -81,8 +85,35 @@ class TraversalResult(TypedDict):
     order: list[TreeValue]
 
 
+@with_config(_EXACT_KEYS)
+class BstDeleteResult(TypedDict):
+    """Result of a BST delete run: the final tree and which keys it removed."""
+
+    root: TreeNode | None
+    inorder: list[TreeValue]
+    deleted: list[TreeValue]
+    missing: list[TreeValue]
+
+
+@with_config(_EXACT_KEYS)
+class AvlDeleteResult(TypedDict):
+    """Result of an AVL delete run, with the final height and balance check."""
+
+    root: TreeNode | None
+    inorder: list[TreeValue]
+    deleted: list[TreeValue]
+    missing: list[TreeValue]
+    height: int
+    balanced: bool
+
+
 TreeStepResult: TypeAlias = (
-    BstInsertResult | AvlInsertResult | BstSearchResult | TraversalResult
+    BstInsertResult
+    | AvlInsertResult
+    | BstSearchResult
+    | TraversalResult
+    | BstDeleteResult
+    | AvlDeleteResult
 )
 
 
@@ -101,6 +132,9 @@ class TreeStep(TypedDict):
     imbalanced_node: NotRequired[TreeValue | None]
     rotation_type: NotRequired[RotationType | None]
     rotation_nodes: NotRequired[list[TreeValue]]
+    # Deletes only: the node being deleted, from the step that finds it until
+    # the step that removes it.
+    deleting_node: NotRequired[TreeValue]
 
 
 def clone_tree(node: TreeNode | None) -> TreeNode | None:
@@ -134,6 +168,7 @@ def create_tree_step(
     imbalanced_node: TreeValue | None = None,
     rotation_type: RotationType | None = None,
     rotation_nodes: list[TreeValue] | None = None,
+    deleting_node: TreeValue | None = None,
 ) -> TreeStep:
     """Create a tree step with independent copies of mutable values."""
 
@@ -154,4 +189,6 @@ def create_tree_step(
         step["rotation_type"] = rotation_type
     if rotation_nodes is not None:
         step["rotation_nodes"] = rotation_nodes.copy()
+    if deleting_node is not None:
+        step["deleting_node"] = deleting_node
     return step

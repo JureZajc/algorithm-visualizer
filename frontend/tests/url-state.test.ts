@@ -166,6 +166,13 @@ describe("query round trips", () => {
     expect(parseTreesQuery(treesQuery(search))).toEqual(search);
   });
 
+  it("round-trips the values a tree delete removes", () => {
+    const state = { algorithm: "avl_delete" as const, values: "8, 3, 10", deletions: "3, 9, 3" };
+    const query = treesQuery(state);
+    expect(query).toBe("algorithm=avl_delete&values=8,3,10&deletions=3,9,3");
+    expect(parseTreesQuery(query)).toEqual(state);
+  });
+
   it("round-trips hash table keys, size, and target", () => {
     const state = { algorithm: "hash_search_linear_probing" as const, values: "12, apple, -7, banana split", tableSize: "11", target: "apple" };
     const query = hashTablesQuery(state);
@@ -300,6 +307,8 @@ describe("invalid values fall back to the defaults", () => {
   it("rejects invalid trees and hash table input", () => {
     expect(parseTreesQuery("values=5,3,5").values).toBeUndefined();
     expect(parseTreesQuery("values=5,,3").values).toBeUndefined();
+    expect(parseTreesQuery("deletions=5,x").deletions).toBeUndefined();
+    expect(parseTreesQuery("deletions=").deletions).toBeUndefined();
     expect(parseHashTablesQuery("table_size=1").tableSize).toBeUndefined();
     expect(parseHashTablesQuery(`values=${Array.from({ length: 32 }, (_, index) => index).join(",")}`).values).toBeUndefined();
     expect(parseHashTablesQuery("deletions=22,,32").deletions).toBeUndefined();
