@@ -250,7 +250,7 @@ algorithm-visualizer/
 - [Deployment](docs/deployment.md)
 - [Contributing](CONTRIBUTING.md)
 - [UX/UI audit](docs/ux-ui-audit.md)
-- [Next improvements](docs/improvement.md)
+- [Improvement review](docs/improvement.md) and [follow-up tasks](docs/follow-up-tasks.md)
 
 ## Contributing
 

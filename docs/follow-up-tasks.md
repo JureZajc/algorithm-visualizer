@@ -2,6 +2,8 @@
 
 **Written:** 2026-11-28, against commit `04ff324`
 
+**Status:** All five tasks have shipped: F1 in PR #68, F2 in #69, F3 in #74, F4 in #73, and F5 in #76. "Done outside the waves" lists the work that followed, and "Not scheduled" lists what is left.
+
 All 13 tasks in [improvement-tasks.md](improvement-tasks.md) and every Phase 1 item of the [UX audit](ux-ui-audit.md) have shipped. This file plans the next five tasks: the blocked frontend dependency update, Hash Tables in Learning mode, and Phase 2 items 2 to 4 of the UX audit. Each task is a self-contained brief: an agent needs this file, the files it names, and nothing else.
 
 ## Order
@@ -137,7 +139,7 @@ The coordinator, not the agents, does the following after each wave:
 ## Not scheduled
 
 - **Deploying the demo and adding its link.** The owner still has to choose a host. `docs/deployment.md` covers the rest.
-- **TypeScript 7 and ESLint 10.** Blocked upstream, as F1 records in `dependabot.yml`. Lift the ignore rules when `openapi-typescript`, `typescript-eslint`, and the plugins in `eslint-config-next` accept them.
+- **TypeScript 7 and ESLint 10.** Blocked upstream, as F1 records in `dependabot.yml`. Lift the ignore rules when `openapi-typescript`, `typescript-eslint`, and the plugins in `eslint-config-next` accept them. Still blocked on 2026-12-06: `openapi-typescript` 7.13.0 needs `typescript ^5.x`, `typescript-eslint` 8.74.0 and `eslint-config-next` 16.5.0 need `typescript <6.1.0`, and `eslint-plugin-react`, `eslint-plugin-import`, and `eslint-plugin-jsx-a11y` still stop at ESLint 9.
 - **New algorithms.** Bellman–Ford, BST and AVL deletion, and tombstones for linear probing. `improvement.md` ranks these lowest.
 
 ## Done outside the waves
