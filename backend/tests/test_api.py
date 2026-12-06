@@ -28,6 +28,7 @@ EXPECTED_ALGORITHM_IDS = {
         "dfs",
         "dijkstra",
         "a_star",
+        "bellman_ford",
         "topological_sort",
         "kruskal",
         "prim",
@@ -436,7 +437,7 @@ def test_binary_search_endpoint_rejects_unsorted_input() -> None:
     }
 
 
-@pytest.mark.parametrize("algorithm", ["bfs", "dfs", "dijkstra"])
+@pytest.mark.parametrize("algorithm", ["bfs", "dfs", "dijkstra", "bellman_ford"])
 def test_graph_steps_endpoint(algorithm: str) -> None:
     request = {**GRAPH_REQUEST, "algorithm": algorithm}
 
@@ -474,7 +475,7 @@ def test_graph_steps_endpoint_supports_default_edge_weight() -> None:
 def test_graph_steps_endpoint_rejects_unsupported_algorithm() -> None:
     response = client.post(
         "/graph/steps",
-        json={**GRAPH_REQUEST, "algorithm": "bellman_ford"},
+        json={**GRAPH_REQUEST, "algorithm": "floyd_warshall"},
     )
 
     assert response.status_code == 422
@@ -924,6 +925,54 @@ def test_dijkstra_endpoint_rejects_negative_weights() -> None:
     assert response.status_code == 422
     assert response.json() == {
         "detail": "Dijkstra's algorithm requires non-negative weights."
+    }
+
+
+def test_bellman_ford_endpoint_accepts_negative_weights() -> None:
+    response = client.post(
+        "/graph/steps",
+        json={
+            **GRAPH_REQUEST,
+            "algorithm": "bellman_ford",
+            "edges": [
+                {"source": "A", "target": "B", "weight": 4},
+                {"source": "B", "target": "D", "weight": -3},
+            ],
+            "directed": True,
+        },
+    )
+
+    assert response.status_code == 200
+    steps = response.json()["steps"]
+    assert steps[-1]["path"] == ["A", "B", "D"]
+    assert steps[-1]["distances"]["D"] == 1
+    assert all("pass_number" in step for step in steps)
+
+
+def test_bellman_ford_endpoint_reports_a_step_limit_as_a_validation_error() -> None:
+    nodes = [f"N{index}" for index in range(30)]
+    # A negative cycle through every node runs all 29 passes and the check.
+    edges = [
+        {"source": source, "target": target, "weight": -1}
+        for source, target in zip(nodes, nodes[1:] + nodes[:1], strict=True)
+    ] * 4
+
+    response = client.post(
+        "/graph/steps",
+        json={
+            "nodes": nodes,
+            "edges": edges,
+            "start": "N0",
+            "target": "N29",
+            "algorithm": "bellman_ford",
+            "directed": True,
+        },
+    )
+
+    assert response.status_code == 422
+    assert response.json() == {
+        "detail": "Bellman-Ford step limit of 2500 was exceeded. "
+        "Try a graph with fewer nodes or edges."
     }
 
 

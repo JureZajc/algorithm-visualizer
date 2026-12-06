@@ -16,12 +16,12 @@ const answers = (items: readonly LearningQuestion[]) => items.map((item) => [ite
 
 describe("graph learning questions", () => {
   // The first preset, Simple path, is what each algorithm runs on before the learner changes anything.
-  it.each(["dijkstra_default", "a_star_default", "topological_sort_default", "kruskal_default", "prim_default"])("asks at least one checkpoint in the default run %s", (name) => {
+  it.each(["dijkstra_default", "a_star_default", "bellman_ford_default", "topological_sort_default", "kruskal_default", "prim_default"])("asks at least one checkpoint in the default run %s", (name) => {
     const { algorithm, steps, context } = run(name);
     expect(selectCheckpoints(generateQuestions(algorithm, steps, context), steps.length).length).toBeGreaterThan(0);
   });
 
-  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "topological_sort_dag", "kruskal_mst", "prim_mst"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
+  it.each(["dijkstra_weighted", "dijkstra_tie", "a_star_friendly", "bellman_ford_negative", "bellman_ford_cycle", "topological_sort_dag", "kruskal_mst", "prim_mst"])("derives %s questions from step state, not descriptions or pseudocode lines", (name) => {
     const sample = run(name);
     const expected = generateQuestions(sample.algorithm, sample.steps, sample.context);
     expect(expected.length).toBeGreaterThan(0);
@@ -212,6 +212,66 @@ describe("graph learning questions", () => {
 
     it("asks nothing when the next step does not show the expected answer", () => {
       expect(questions("prim_mst", undefined, (steps) => { steps[2].type = "reject_edge"; }).some((item) => item.stepIndex === 1 || item.stepIndex === 2)).toBe(false);
+    });
+  });
+
+  // Runs on the Simple path, Negative weights, Negative cycle and Weighted graph presets.
+  describe("Bellman-Ford", () => {
+    it("asks the distance an inspected edge leaves, with a negative weight written as a subtraction", () => {
+      const negative = questions("bellman_ford_negative", "relax-edge");
+      expect(answers(negative)).toEqual([[8, "1"], [11, "3"], [13, "4"], [16, "1"], [19, "3"], [20, "4"], [22, "1"]]);
+      expect(negative[0].prompt).toBe("Bellman-Ford inspects B → C, an edge of weight -3. What is C's distance after this step?");
+      expect(negative[0].choices).toEqual(["-3", "1", "2"]);
+      expect(negative[0].explanation).toBe("The path through B gives C 4 - 3 = 1, less than its current 2, so Bellman-Ford lowers its distance to 1.");
+      expect(negative[3].explanation).toBe("The path through A would give C 0 + 2 = 2, which is not less than its current 1, so its distance stays 1.");
+    });
+
+    it("skips an edge from a node with no distance yet", () => {
+      // Pass 1 inspects C → D and D → E (steps 2 and 3) before C has a distance. A question about
+      // an inspected edge is asked at the step after it.
+      const { steps } = run("bellman_ford_negative");
+      expect([1, 2].map((index) => (steps[index] as GraphStep).edge)).toEqual([
+        { source: "C", target: "D", weight: 2 },
+        { source: "D", target: "E", weight: 1 },
+      ]);
+      const asked = questions("bellman_ford_negative").map((item) => item.stepIndex);
+      expect(asked).not.toContain(2);
+      expect(asked).not.toContain(3);
+    });
+
+    it("skips an edge straight back to the node a distance came from", () => {
+      // Step 4 inspects B → A, just after A → B gave B its distance.
+      const { steps } = run("bellman_ford_default");
+      expect([(steps[3] as GraphStep).current, (steps[3] as GraphStep).neighbor]).toEqual(["B", "A"]);
+      expect(answers(questions("bellman_ford_default", "relax-edge"))).toEqual([[5, "2"], [8, "3"], [11, "4"], [17, "2"], [19, "3"], [21, "4"]]);
+    });
+
+    it("asks what follows each pass: another pass, an early stop, or the negative-cycle check", () => {
+      expect(answers(questions("bellman_ford_default", "pass-end"))).toEqual([[13, "Start pass 2"], [22, "Stop: pass 2 made no update"]]);
+      expect(answers(questions("bellman_ford_negative", "pass-end"))).toEqual([[9, "Start pass 2"], [17, "Start pass 3"], [23, "Stop: pass 3 made no update"]]);
+      const cycle = questions("bellman_ford_cycle", "pass-end");
+      expect(answers(cycle)).toEqual([[11, "Start pass 2"], [21, "Start pass 3"], [31, "Start pass 4"], [41, "Check every edge once more for a negative cycle"]]);
+      expect(cycle[3].prompt).toBe("Pass 4 of 4 is over. What does Bellman-Ford do next?");
+      expect(cycle[3].choices).toEqual(["Start pass 5", "Stop: pass 4 made no update", "Check every edge once more for a negative cycle"]);
+      expect(cycle[3].explanation).toBe("Pass 4 made 4 updates, and 4 passes are enough to settle every shortest path. " +
+        "A distance that can still drop now means a negative cycle, so Bellman-Ford checks every edge once more.");
+      expect(questions("bellman_ford_default", "pass-end")[1].explanation).toBe("Pass 2 made no update, so another pass would find the same distances. Every distance is final.");
+    });
+
+    it("counts a pass's updates from its relax steps", () => {
+      // Without its relax steps, pass 4 of the negative-cycle run would have made no update.
+      const relaxed = questions("bellman_ford_cycle", "pass-end", (steps) => {
+        for (const step of steps) if (step.pass_number === 4 && step.type === "relax") step.type = "inspect_edge";
+      });
+      expect(answers(relaxed).at(-1)).toEqual([41, "Stop: pass 4 made no update"]);
+    });
+
+    it("asks whether an edge in the negative-cycle check can still lower a distance", () => {
+      const check = questions("bellman_ford_cycle", "cycle-check");
+      expect(answers(check)).toEqual([[43, "B's distance -3 is final"], [44, "C's distance can still drop: the graph has a negative cycle"]]);
+      expect(check[1].prompt).toBe("In the negative-cycle check, Bellman-Ford inspects B → C, an edge of weight 2. What does it find?");
+      expect(check[1].explanation).toBe("-3 + 2 = -1, less than C's 0. After every pass, only a negative cycle can still lower a distance.");
+      expect(check[0].explanation).toBe("0 + 1 = 1, which is not less than B's -3, so this edge cannot lower it.");
     });
   });
 });

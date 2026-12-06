@@ -43,10 +43,32 @@ function formatEdge(edge: GraphEdge) {
 }
 
 /**
- * The frontier and visited nodes of a search, the order and frontier of a topological sort, or the
- * spanning tree and its candidates, with the path once one is found.
+ * Where a Bellman-Ford step is: before the first pass, in one of the V - 1 passes, or in the
+ * check for a negative cycle that follows them.
  */
-export function graphSummary(step: GraphStep): SummaryPart[] {
+export function bellmanFordPassText(passNumber: number, nodeCount: number) {
+  const passes = nodeCount - 1;
+  if (passNumber === 0) return "none yet";
+  return passNumber <= passes ? `${passNumber} of ${passes}` : "negative-cycle check";
+}
+
+/**
+ * The frontier and visited nodes of a search, the order and frontier of a topological sort, the
+ * spanning tree and its candidates, or Bellman-Ford's pass and reached nodes, with the path once
+ * one is found. `nodeCount` sets how many passes Bellman-Ford can take.
+ */
+export function graphSummary(step: GraphStep, nodeCount: number): SummaryPart[] {
+  // Only Bellman-Ford numbers its passes. It keeps no frontier and marks no node as visited.
+  if (step.pass_number !== undefined) {
+    const parts: SummaryPart[] = [
+      { label: "Pass", value: bellmanFordPassText(step.pass_number, nodeCount) },
+      { label: "Reached", value: list(Object.keys(step.distances ?? {}), ", ", "none") },
+    ];
+    if (step.cycle?.length) parts.push({ label: "Negative cycle", value: step.cycle.join(" → ") });
+    else if (step.path?.length) parts.push({ label: "Path", value: step.path.join(" → ") });
+    return parts;
+  }
+
   // Kruskal and Prim keep a running weight; no other algorithm sets one.
   if (typeof step.total_weight === "number") {
     return [

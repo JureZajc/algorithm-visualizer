@@ -18,12 +18,13 @@ algorithms on the same input.
   preorder, and postorder traversals, with the search path or visit order
   beside the tree
 - Graph/pathfinding: SVG visualizations for BFS, DFS, Dijkstra, A*,
-  Topological Sort, Kruskal, and Prim on weighted, directed, or undirected
-  presets, including a directed acyclic graph
+  Bellman-Ford, Topological Sort, Kruskal, and Prim on weighted, directed, or
+  undirected presets, including a directed acyclic graph, negative weights, and
+  a negative cycle
 - Custom graph editor with editable weights and endpoints, and JSON import,
   copy, and export
-- Live path costs and A* heuristics, topological order and cycle status, plus
-  MST candidates, accepted edges, and total weight
+- Live path costs and A* heuristics, Bellman-Ford's pass, topological order and
+  cycle status, plus MST candidates, accepted edges, and total weight
 - Dynamic programming: tables for Fibonacci, Coin Change, 0/1 Knapsack, LCS,
   Edit Distance, and Grid Unique Paths, with the active cell and the cells it
   depends on highlighted

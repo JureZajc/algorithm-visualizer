@@ -77,6 +77,26 @@ describe("graph summary", () => {
     expect(summary("Spanning tree")).toBe("Spanning tree: D-E (1), B-C (2), A-C (3) · Weight: 6 · Candidates: 6 edges");
   });
 
+  it("names Bellman-Ford's pass and the nodes it has reached", () => {
+    expect(renderGraphStep("bellman_ford_negative", 1).type).toBe("visit");
+    expect(summary("Pass")).toBe("Pass: none yet · Reached: A");
+  });
+
+  it("counts Bellman-Ford's passes against the limit of V - 1", () => {
+    expect(renderGraphStep("bellman_ford_negative", 10).type).toBe("end_pass");
+    expect(summary("Pass")).toBe("Pass: 1 of 4 · Reached: A, B, C");
+  });
+
+  it("adds Bellman-Ford's path once it stops early", () => {
+    expect(renderGraphStep("bellman_ford_negative", 26).type).toBe("done");
+    expect(summary("Pass")).toBe("Pass: 3 of 4 · Reached: A, B, C, D, E · Path: A → B → C → D → E");
+  });
+
+  it("names the negative cycle Bellman-Ford finds in its check", () => {
+    expect(renderGraphStep("bellman_ford_cycle", 46).type).toBe("done");
+    expect(summary("Pass")).toBe("Pass: negative-cycle check · Reached: A, B, C, D, E · Negative cycle: D → B → C → D");
+  });
+
   it("shows no summary before a run", () => {
     const preset = GRAPH_PRESETS[0];
     const { container } = render(

@@ -27,6 +27,7 @@ export const CATALOG_LABELS = {
     "dfs": "Depth-First Search",
     "dijkstra": "Dijkstra's Algorithm",
     "a_star": "A* Search",
+    "bellman_ford": "Bellman-Ford Algorithm",
     "topological_sort": "Topological Sort",
     "kruskal": "Kruskal's Minimum Spanning Tree",
     "prim": "Prim's Minimum Spanning Tree"
@@ -231,6 +232,18 @@ export const CATALOG_LIMITS = {
       }
     },
     "a_star": {
+      "nodes": {
+        "max_items": 30,
+        "items": {
+          "min_length": 1,
+          "max_length": 20
+        }
+      },
+      "edges": {
+        "max_items": 200
+      }
+    },
+    "bellman_ford": {
       "nodes": {
         "max_items": 30,
         "items": {

@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-Step through 41 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
+Step through 42 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
 
 ![Insertion Sort paused on step 31 of 73: the bar chart highlights the value just inserted, and the pseudocode panel highlights "insert the value into the open position"](docs/images/algorithm-visualizer-overview.png)
 
@@ -74,7 +74,7 @@ The solver tries a digit, marks the cells it conflicts with, and removes the dig
 
 ## Supported Algorithms
 
-The metadata catalog and the API expose 41 algorithms in seven categories.
+The metadata catalog and the API expose 42 algorithms in seven categories.
 
 | Category | Algorithms |
 | --- | --- |
@@ -82,15 +82,15 @@ The metadata catalog and the API expose 41 algorithms in seven categories.
 | Searching | Linear Search, Binary Search |
 | Hash Tables | Insert - Separate Chaining, Search - Separate Chaining, Insert - Linear Probing, Search - Linear Probing |
 | Trees | BST Insert, AVL Tree Insert, BST Search, Inorder Traversal, Preorder Traversal, Postorder Traversal |
-| Graph / Pathfinding | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, A* Search, Topological Sort, Kruskal's Minimum Spanning Tree, Prim's Minimum Spanning Tree |
+| Graph / Pathfinding | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, A* Search, Bellman-Ford Algorithm, Topological Sort, Kruskal's Minimum Spanning Tree, Prim's Minimum Spanning Tree |
 | Dynamic Programming | Fibonacci DP, Coin Change, 0/1 Knapsack, Longest Common Subsequence, Edit Distance, Grid Unique Paths |
 | Backtracking | N-Queens, Maze Solver, Permutations, Subsets, Sudoku Solver |
 
-Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negative weights, Topological Sort runs on a directed graph, and the minimum spanning tree algorithms run on an undirected graph. The interface applies or explains these rules when you switch algorithms.
+Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negative weights, while Bellman-Ford accepts negative ones and reports a negative cycle instead of a path. Topological Sort runs on a directed graph, and the minimum spanning tree algorithms run on an undirected graph. The interface applies or explains these rules when you switch algorithms.
 
 ### Interactive learning
 
-Learning mode supports all 41 algorithms. Turn it on before you start a run:
+Learning mode supports all 42 algorithms. Turn it on before you start a run:
 
 ```text
 Start a run → playback stops before a checkpoint → answer or skip

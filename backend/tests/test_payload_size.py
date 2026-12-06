@@ -16,6 +16,7 @@ from starlette.testclient import TestClient
 from app import main
 from app.algorithms.backtracking import BACKTRACKING_ALGORITHMS
 from app.algorithms.dynamic_programming import DYNAMIC_PROGRAMMING_ALGORITHMS
+from app.algorithms.graph.bellman_ford import MAX_BELLMAN_FORD_STEPS
 from app.algorithms.graph.types import GraphAlgorithm
 from app.algorithms.hash_tables import HASH_TABLE_ALGORITHMS
 from app.algorithms.searching import SEARCHING_ALGORITHMS
@@ -45,6 +46,24 @@ GRAPH_EDGES = [
     for index, source in enumerate(GRAPH_NODES)
     for offset, target in enumerate(GRAPH_NODES[index + 1 :])
 ][:200]
+
+# Bellman-Ford's slowest case: a chain listed back to front, so each pass
+# reaches one more node and all 29 passes and the check run. Edges that never
+# shorten anything fill it out to just under the step limit, with long
+# fractional distances.
+BELLMAN_FORD_CHAIN = [
+    {"source": GRAPH_NODES[index], "target": GRAPH_NODES[index + 1], "weight": -1.1}
+    for index in reversed(range(29))
+]
+BELLMAN_FORD_FILLER = [
+    {
+        "source": GRAPH_NODES[source],
+        "target": GRAPH_NODES[target],
+        "weight": 999.123456789,
+    }
+    for source in reversed(range(1, 30))
+    for target in range(source)
+][:52]
 
 # 31 unique values (the maximum), ascending, so the BST degenerates into a list.
 TREE_VALUES = [-1_000_000 + index * 1_000 for index in range(31)]
@@ -158,6 +177,20 @@ def _cases() -> list[object]:
         if algorithm == "a_star":
             payload["heuristics"] = {node: 0 for node in GRAPH_NODES}
         cases.append(pytest.param("/graph/steps", payload, id=f"graph-{algorithm}"))
+    cases.append(
+        pytest.param(
+            "/graph/steps",
+            {
+                "algorithm": "bellman_ford",
+                "nodes": GRAPH_NODES,
+                "edges": BELLMAN_FORD_CHAIN + BELLMAN_FORD_FILLER,
+                "start": GRAPH_NODES[0],
+                "target": GRAPH_NODES[-1],
+                "directed": True,
+            },
+            id="graph-bellman_ford-near-step-limit",
+        )
+    )
     for algorithm in TREES_ALGORITHMS:
         cases.append(
             pytest.param(
@@ -232,6 +265,26 @@ def test_near_limit_sudoku_case_is_close_to_the_step_limit(client: TestClient) -
 
     assert response.status_code == 200
     assert 9_000 <= response.json()["step_count"] <= 10_000
+
+
+def test_near_limit_bellman_ford_case_is_close_to_the_step_limit(
+    client: TestClient,
+) -> None:
+    # Like Sudoku's, the Bellman-Ford limit is a step count.
+    response = client.post(
+        "/graph/steps",
+        json={
+            "algorithm": "bellman_ford",
+            "nodes": GRAPH_NODES,
+            "edges": BELLMAN_FORD_CHAIN + BELLMAN_FORD_FILLER,
+            "start": GRAPH_NODES[0],
+            "target": GRAPH_NODES[-1],
+            "directed": True,
+        },
+    )
+
+    assert response.status_code == 200
+    assert 2_400 <= response.json()["step_count"] <= MAX_BELLMAN_FORD_STEPS
 
 
 def test_step_responses_are_gzip_compressed_when_accepted(client: TestClient) -> None:

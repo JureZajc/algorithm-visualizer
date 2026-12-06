@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { GraphCanvas, type NodeValueLabel } from "@/components/graph-canvas";
 import { GraphEditor, nodeOptions } from "@/components/graph-editor";
 import { LearningPanel } from "@/components/learning-panel";
+import { bellmanFordPassText } from "@/components/state-summary";
 import { StepControls } from "@/components/step-controls";
 import { ActionRow, Button, ControlPanel, InlineMessage, labelOptions, presetOptions, SelectField, SpeedField, type LegendItem } from "@/components/ui-primitives";
 import { playbackStatus, VisualizationPanel } from "@/components/visualizer-panel";
@@ -24,8 +25,8 @@ import {
   type GraphStep,
 } from "@/types/graph";
 
-const PATH_ALGORITHMS = new Set<GraphAlgorithm>(["bfs", "dfs", "dijkstra", "a_star"]);
-const WEIGHTED_PATH_ALGORITHMS = new Set<GraphAlgorithm>(["dijkstra", "a_star"]);
+const PATH_ALGORITHMS = new Set<GraphAlgorithm>(["bfs", "dfs", "dijkstra", "a_star", "bellman_ford"]);
+const WEIGHTED_PATH_ALGORITHMS = new Set<GraphAlgorithm>(["dijkstra", "a_star", "bellman_ford"]);
 const MST_ALGORITHMS = new Set<GraphAlgorithm>(["kruskal", "prim"]);
 
 // The colors GraphCanvas draws, which tags each element with its tone. Amber is the current action
@@ -38,6 +39,7 @@ const PATH: LegendItem = { label: "Path", tone: "emerald" };
 const SPANNING_TREE: LegendItem = { label: "Spanning tree", tone: "emerald" };
 const CANDIDATE: LegendItem = { label: "Candidate", tone: "cyan" };
 const REJECTED: LegendItem = { label: "Rejected", tone: "rose" };
+const NEGATIVE_CYCLE: LegendItem = { label: "Negative cycle", tone: "rose" };
 // The rings around the start and target nodes.
 const START: LegendItem = { label: "Start", tone: "emerald-soft" };
 const TARGET: LegendItem = { label: "Target", tone: "rose-soft" };
@@ -48,6 +50,8 @@ export const LEGENDS: Record<GraphAlgorithm, LegendItem[]> = {
   dfs: PATH_LEGEND,
   dijkstra: PATH_LEGEND,
   a_star: PATH_LEGEND,
+  // Bellman-Ford relaxes edges in passes: it keeps no frontier and marks no node as visited.
+  bellman_ford: [CURRENT, PATH, NEGATIVE_CYCLE, START, TARGET],
   topological_sort: [CURRENT, FRONTIER, { label: "Ordered", tone: "teal" }, { label: "Cycle", tone: "rose-soft" }],
   kruskal: [CURRENT, SPANNING_TREE, CANDIDATE, REJECTED],
   prim: [CURRENT, VISITED, SPANNING_TREE, CANDIDATE, REJECTED, START],
@@ -57,8 +61,13 @@ export const LEGENDS: Record<GraphAlgorithm, LegendItem[]> = {
 export const NODE_VALUE_LABELS: Partial<Record<GraphAlgorithm, NodeValueLabel>> = {
   dijkstra: { symbol: "d", name: "distance" },
   a_star: { symbol: "g", name: "g-score" },
+  bellman_ford: { symbol: "d", name: "distance" },
   topological_sort: { symbol: "in", name: "in-degree" },
 };
+
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 function formatEdges(edges: GraphEdge[]) {
   return edges.length > 0
@@ -97,6 +106,7 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
   const heuristics = createAdmissibleHeuristics(activeGraph.nodes, activeGraph.edges, activeGraph.target);
   const currentStep = playback.currentStep;
   const cycleDetected = playback.steps.some((step) => step.type === "cycle_detected");
+  const negativeCycle = currentStep?.cycle?.length ? currentStep.cycle : null;
   const editingDisabled = playback.isPlaying || isLoading;
   const hasNegativeWeight = activeGraph.edges.some((edge) => edge.weight < 0);
 
@@ -273,7 +283,10 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
 
   let result = "Waiting for completion";
   let resultLabel = "Final path";
-  if (playback.isComplete && isPathAlgorithm) {
+  if (playback.isComplete && negativeCycle) {
+    resultLabel = "Negative cycle";
+    result = `${negativeCycle.join(" → ")}; no shortest path`;
+  } else if (playback.isComplete && isPathAlgorithm) {
     result = currentStep?.path.length ? currentStep.path.join(" → ") : "No path found";
   } else if (playback.isComplete && algorithm === "topological_sort") {
     resultLabel = "Topological order";
@@ -406,7 +419,8 @@ export function GraphVisualizer({ initialQuery, onQueryChange, ...props }: Metad
       pseudocodeLine={currentStep?.pseudocode_line}
       stats={
         <VisualizerStats algorithmName={GRAPH_ALGORITHM_LABELS[algorithm]} currentStep={playback.currentStepIndex + 1} totalSteps={playback.steps.length} elapsedMs={playback.elapsedMs} resultLabel={resultLabel} result={<span className="font-mono text-xs font-medium">{result}</span>}>
-          {currentStep?.frontier.length || (!isMstAlgorithm && algorithm !== "topological_sort") ? <Stat label={algorithm === "dfs" || algorithm === "a_star" ? "Stack / open set" : "Frontier"}>{currentStep?.frontier.join(", ") || "Empty"}</Stat> : null}
+          {algorithm === "bellman_ford" ? <Stat label="Pass">{capitalize(bellmanFordPassText(currentStep?.pass_number ?? 0, activeGraph.nodes.length))}</Stat> : null}
+          {currentStep?.frontier.length || (!isMstAlgorithm && algorithm !== "topological_sort" && algorithm !== "bellman_ford") ? <Stat label={algorithm === "dfs" || algorithm === "a_star" ? "Stack / open set" : "Frontier"}>{currentStep?.frontier.join(", ") || "Empty"}</Stat> : null}
           {WEIGHTED_PATH_ALGORITHMS.has(algorithm) ? <Stat label="Path costs"><div className="grid grid-cols-2 gap-x-3 font-mono text-xs font-medium">{activeGraph.nodes.map((node) => <span key={node.id}>{node.id}: {currentStep?.distances?.[node.id] ?? "∞"}</span>)}</div></Stat> : null}
           {algorithm === "a_star" ? <Stat label="Heuristics"><div className="grid grid-cols-2 gap-x-3 font-mono text-xs font-medium">{activeGraph.nodes.map((node) => <span key={node.id}>{node.id}: {heuristics[node.id]}</span>)}</div></Stat> : null}
           {algorithm === "topological_sort" ? <Stat label="Current order"><span className="font-mono text-xs">{currentStep?.result.join(" → ") || "Empty"}</span></Stat> : null}

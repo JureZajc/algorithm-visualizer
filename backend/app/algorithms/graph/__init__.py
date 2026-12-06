@@ -1,4 +1,5 @@
 from app.algorithms.graph.a_star import a_star_steps
+from app.algorithms.graph.bellman_ford import bellman_ford_steps
 from app.algorithms.graph.breadth_first_search import breadth_first_search_steps
 from app.algorithms.graph.depth_first_search import depth_first_search_steps
 from app.algorithms.graph.dijkstra import dijkstra_steps
@@ -34,6 +35,8 @@ def graph_algorithm_steps(
             directed,
             heuristics,
         )
+    if algorithm == "bellman_ford":
+        return bellman_ford_steps(nodes, edges, start, target, directed)
     if algorithm == "topological_sort":
         return topological_sort_steps(nodes, edges, directed)
     if algorithm == "kruskal":
@@ -43,6 +46,7 @@ def graph_algorithm_steps(
 
 __all__ = [
     "a_star_steps",
+    "bellman_ford_steps",
     "breadth_first_search_steps",
     "depth_first_search_steps",
     "dijkstra_steps",
