@@ -61,6 +61,7 @@ EXPECTED_ALGORITHM_IDS = {
         "hash_search_chaining",
         "hash_insert_linear_probing",
         "hash_search_linear_probing",
+        "hash_delete_linear_probing",
     ],
 }
 
@@ -331,6 +332,15 @@ def test_tree_steps_endpoint_rejects_unsupported_algorithm() -> None:
             },
             {"found": True, "target": 32, "bucket": 4},
         ),
+        (
+            {
+                "algorithm": "hash_delete_linear_probing",
+                "values": [12, 22, 32, 5],
+                "table_size": 10,
+                "deletions": [22, 32, 42],
+            },
+            {"deleted": [22, 32], "missing": [42]},
+        ),
     ],
 )
 def test_hash_table_steps_endpoint(
@@ -399,13 +409,82 @@ def test_hash_table_steps_endpoint_requires_search_target() -> None:
     assert response.status_code == 422
 
 
-def test_hash_table_steps_endpoint_rejects_overfull_linear_table() -> None:
+def test_hash_table_steps_endpoint_requires_keys_to_delete() -> None:
     response = client.post(
         "/hash-tables/steps",
         json={
-            "algorithm": "hash_insert_linear_probing",
+            "algorithm": "hash_delete_linear_probing",
+            "values": [12, 22, 32],
+            "table_size": 10,
+        },
+    )
+
+    assert response.status_code == 422
+    assert "Hash table delete requires keys to delete." in response.text
+
+
+def test_hash_table_steps_endpoint_passes_deletions_only_to_delete() -> None:
+    payload = {
+        "values": [12, 22, 32],
+        "table_size": 10,
+        "target": 22,
+        "deletions": [22],
+    }
+
+    delete = client.post(
+        "/hash-tables/steps",
+        json={**payload, "algorithm": "hash_delete_linear_probing"},
+    )
+    search = client.post(
+        "/hash-tables/steps",
+        json={**payload, "algorithm": "hash_search_linear_probing"},
+    )
+
+    assert delete.json()["input"] == {
+        "values": [12, 22, 32],
+        "table_size": 10,
+        "deletions": [22],
+    }
+    assert search.json()["input"] == {
+        "values": [12, 22, 32],
+        "table_size": 10,
+        "target": 22,
+    }
+
+
+@pytest.mark.parametrize(
+    "deletions",
+    [[], [12] * 32, [""], ["k" * 33]],
+    ids=["empty", "too-many", "blank-key", "long-key"],
+)
+def test_hash_table_steps_endpoint_bounds_deletions(deletions: list[object]) -> None:
+    response = client.post(
+        "/hash-tables/steps",
+        json={
+            "algorithm": "hash_delete_linear_probing",
+            "values": [12, 22, 32],
+            "table_size": 10,
+            "deletions": deletions,
+        },
+    )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "algorithm",
+    ["hash_insert_linear_probing", "hash_delete_linear_probing"],
+)
+def test_hash_table_steps_endpoint_rejects_overfull_linear_table(
+    algorithm: str,
+) -> None:
+    response = client.post(
+        "/hash-tables/steps",
+        json={
+            "algorithm": algorithm,
             "values": [1, 2, 3],
             "table_size": 2,
+            "deletions": [1],
         },
     )
 

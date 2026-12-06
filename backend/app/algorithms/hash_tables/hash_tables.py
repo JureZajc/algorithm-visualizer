@@ -444,6 +444,144 @@ def hash_search_linear_probing_steps(
     return steps
 
 
+def hash_delete_linear_probing_steps(
+    values: list[HashKey],
+    table_size: int,
+    deletions: list[HashKey],
+) -> list[HashTableStep]:
+    """Delete keys from a linear probing table, leaving a tombstone for each."""
+
+    table = _build_linear_table(values, table_size)
+    deleted: list[HashKey] = []
+    missing: list[HashKey] = []
+    steps: list[HashTableStep] = []
+
+    for key in deletions:
+        hash_index = hash_key(key, table_size)
+        visited: list[int] = []
+        steps.append(
+            create_hash_table_step(
+                "hash",
+                table,
+                key,
+                f"Hash {key} to slot {hash_index}.",
+                hash_index=hash_index,
+                pseudocode_line=2,
+            )
+        )
+
+        for offset in range(table_size):
+            bucket_index = (hash_index + offset) % table_size
+            bucket = table["buckets"][bucket_index]
+            visited.append(bucket_index)
+            steps.append(
+                create_hash_table_step(
+                    "inspect_bucket" if offset == 0 else "probe",
+                    table,
+                    key,
+                    (
+                        f"Inspect slot {bucket_index}."
+                        if offset == 0
+                        else f"Probe slot {bucket_index}."
+                    ),
+                    hash_index=hash_index,
+                    active_bucket=bucket_index,
+                    active_item=_first_item(bucket),
+                    visited_buckets=visited,
+                    pseudocode_line=3 if offset == 0 else 7,
+                )
+            )
+
+            if bucket_index in table["tombstones"]:
+                steps.append(
+                    create_hash_table_step(
+                        "skip_tombstone",
+                        table,
+                        key,
+                        f"Slot {bucket_index} holds a tombstone, so continue probing.",
+                        hash_index=hash_index,
+                        active_bucket=bucket_index,
+                        visited_buckets=visited,
+                        pseudocode_line=4,
+                    )
+                )
+                continue
+
+            if not bucket["items"]:
+                missing.append(key)
+                steps.append(
+                    create_hash_table_step(
+                        "not_found",
+                        table,
+                        key,
+                        f"Slot {bucket_index} is empty, so {key} is not in the table.",
+                        hash_index=hash_index,
+                        active_bucket=bucket_index,
+                        visited_buckets=visited,
+                        pseudocode_line=8,
+                    )
+                )
+                break
+
+            item = bucket["items"][0]
+            steps.append(
+                create_hash_table_step(
+                    "compare",
+                    table,
+                    key,
+                    f"Compare {item} with {key}.",
+                    hash_index=hash_index,
+                    active_bucket=bucket_index,
+                    active_item=item,
+                    visited_buckets=visited,
+                    pseudocode_line=5,
+                )
+            )
+            if item == key:
+                bucket["items"].clear()
+                table["tombstones"] = sorted([*table["tombstones"], bucket_index])
+                deleted.append(key)
+                steps.append(
+                    create_hash_table_step(
+                        "delete",
+                        table,
+                        key,
+                        f"Replace {key} in slot {bucket_index} with a tombstone.",
+                        hash_index=hash_index,
+                        active_bucket=bucket_index,
+                        active_item=key,
+                        visited_buckets=visited,
+                        pseudocode_line=6,
+                    )
+                )
+                break
+        else:
+            missing.append(key)
+            steps.append(
+                create_hash_table_step(
+                    "not_found",
+                    table,
+                    key,
+                    f"Every slot was probed, so {key} is not in the table.",
+                    hash_index=hash_index,
+                    visited_buckets=visited,
+                    pseudocode_line=8,
+                )
+            )
+
+    steps.append(
+        create_hash_table_step(
+            "done",
+            table,
+            deletions[-1],
+            "Hash delete with linear probing is complete.",
+            result={"deleted": deleted, "missing": missing},
+            pseudocode_line=9,
+        )
+    )
+    return steps
+
+
 def hash_key(key: HashKey, table_size: int) -> int:
     """Hash integers by modulo and strings by their character code sum."""
 
