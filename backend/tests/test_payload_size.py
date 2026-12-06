@@ -67,6 +67,8 @@ BELLMAN_FORD_FILLER = [
 
 # 31 unique values (the maximum), ascending, so the BST degenerates into a list.
 TREE_VALUES = [-1_000_000 + index * 1_000 for index in range(31)]
+# Larger than every tree value, so each deletion walks the whole list.
+MISSING_TREE_KEY = 9_999_999
 
 
 def _colliding_key(position: int) -> str:
@@ -199,6 +201,7 @@ def _cases() -> list[object]:
                     "algorithm": algorithm,
                     "values": TREE_VALUES,
                     "target": MISSING_TARGET,
+                    "deletions": [MISSING_TREE_KEY] * 31,
                 },
                 id=f"trees-{algorithm}",
             )

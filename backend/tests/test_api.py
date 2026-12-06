@@ -55,6 +55,8 @@ EXPECTED_ALGORITHM_IDS = {
         "inorder_traversal",
         "preorder_traversal",
         "postorder_traversal",
+        "bst_delete",
+        "avl_delete",
     ],
     "hash_tables": [
         "hash_insert_chaining",
@@ -230,6 +232,22 @@ def test_searching_steps_endpoint_rejects_unsupported_algorithm() -> None:
             },
             {"order": [1, 4, 7, 6, 3, 13, 14, 10, 8]},
         ),
+        (
+            {
+                "algorithm": "bst_delete",
+                "values": [8, 3, 10, 1, 6, 14, 4, 7, 13],
+                "deletions": [13, 10, 3, 9],
+            },
+            {"inorder": [1, 4, 6, 7, 8, 14], "deleted": [13, 10, 3], "missing": [9]},
+        ),
+        (
+            {
+                "algorithm": "avl_delete",
+                "values": [8, 3, 10, 1, 6, 14, 4, 7, 13],
+                "deletions": [13, 10, 3, 9],
+            },
+            {"height": 3, "balanced": True, "deleted": [13, 10, 3], "missing": [9]},
+        ),
     ],
 )
 def test_tree_steps_endpoint(
@@ -281,6 +299,43 @@ def test_tree_steps_endpoint_requires_search_target() -> None:
     response = client.post(
         "/trees/steps",
         json={"algorithm": "bst_search", "values": [8, 3, 10]},
+    )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("algorithm", ["bst_delete", "avl_delete"])
+def test_tree_steps_endpoint_requires_values_to_delete(algorithm: str) -> None:
+    response = client.post(
+        "/trees/steps",
+        json={"algorithm": algorithm, "values": [8, 3, 10]},
+    )
+
+    assert response.status_code == 422
+    assert "Tree delete requires values to delete." in response.text
+
+
+def test_tree_steps_endpoint_passes_deletions_only_to_delete() -> None:
+    payload = {"values": [8, 3, 10], "target": 3, "deletions": [3, 3]}
+
+    delete = client.post("/trees/steps", json={**payload, "algorithm": "bst_delete"})
+    search = client.post("/trees/steps", json={**payload, "algorithm": "bst_search"})
+
+    # A repeated key is deleted once and then reported missing.
+    assert delete.json()["input"] == {"values": [8, 3, 10], "deletions": [3, 3]}
+    assert delete.json()["steps"][-1]["result"]["missing"] == [3]
+    assert search.json()["input"] == {"values": [8, 3, 10], "target": 3}
+
+
+@pytest.mark.parametrize(
+    "deletions",
+    [[], [1] * 32, [1.5], ["one"]],
+    ids=["empty", "too-many", "fraction", "text"],
+)
+def test_tree_steps_endpoint_bounds_deletions(deletions: list[object]) -> None:
+    response = client.post(
+        "/trees/steps",
+        json={"algorithm": "bst_delete", "values": [8, 3, 10], "deletions": deletions},
     )
 
     assert response.status_code == 422
