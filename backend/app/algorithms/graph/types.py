@@ -6,6 +6,7 @@ GraphAlgorithm = Literal[
     "dfs",
     "dijkstra",
     "a_star",
+    "bellman_ford",
     "topological_sort",
     "kruskal",
     "prim",
@@ -26,6 +27,7 @@ GraphStepType = Literal[
     "reject_edge",
     "add_to_result",
     "update_frontier",
+    "end_pass",
     "done",
 ]
 
@@ -56,6 +58,11 @@ class GraphStep(TypedDict):
     total_weight: int | float | None
     description: str
     pseudocode_line: NotRequired[int]
+    # Bellman-Ford only: 0 before the first pass, 1 to V - 1 for the passes,
+    # and V for the negative-cycle check.
+    pass_number: NotRequired[int]
+    # Bellman-Ford only: the negative cycle it found, from a node back to itself.
+    cycle: NotRequired[list[str]]
 
 
 def create_graph_step(
@@ -75,6 +82,8 @@ def create_graph_step(
     mst_edges: list[GraphEdge] | None = None,
     total_weight: float | None = None,
     pseudocode_line: int | None = None,
+    pass_number: int | None = None,
+    cycle: list[str] | None = None,
 ) -> GraphStep:
     """Create a graph step with independent copies of mutable values."""
 
@@ -98,6 +107,10 @@ def create_graph_step(
     }
     if pseudocode_line is not None:
         step["pseudocode_line"] = pseudocode_line
+    if pass_number is not None:
+        step["pass_number"] = pass_number
+    if cycle is not None:
+        step["cycle"] = cycle.copy()
     return step
 
 
