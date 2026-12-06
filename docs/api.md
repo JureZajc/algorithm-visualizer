@@ -143,7 +143,18 @@ Array requests accept at most 50 values, each between -1,000,000 and 1,000,000; 
 }
 ```
 
+```json
+{
+  "algorithm": "hash_delete_linear_probing",
+  "values": [12, 22, 32, 5],
+  "table_size": 10,
+  "deletions": [22, 32, 42]
+}
+```
+
 Keys may be integers or strings of up to 32 characters. Integers hash with `key % table_size`; strings hash by summing character codes modulo the table size. Search results report whether the target was found and which buckets were visited.
+
+A delete builds the table from `values`, then deletes the keys in `deletions` (1 to 31 keys) in order. Each deleted key leaves a tombstone: its slot holds no key, but later probes continue past it. Every table snapshot lists its tombstone slots in `tombstones`, which is empty for the other operations. A delete probes past a tombstone with a `skip_tombstone` step, removes a key with a `delete` step, and finishes with a result that lists the keys it `deleted` and the keys it found `missing`. When keys and tombstones fill every slot, no empty slot is left to stop at, so the probe for a missing key goes around the whole table.
 
 ## Trees
 

@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-Step through 42 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
+Step through 43 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
 
 ![Insertion Sort paused on step 31 of 73: the bar chart highlights the value just inserted, and the pseudocode panel highlights "insert the value into the open position"](docs/images/algorithm-visualizer-overview.png)
 
@@ -60,6 +60,8 @@ Linear probing in a table of 10 slots. Key 19 hashes to slot 9, which is taken, 
 
 ![Insert with linear probing: slot 9 marked as the hash, slot 0 active, and the summary "Key: 19 · Slot 0: empty · Probed: 9 → 0"](docs/images/hash-table-probing.png)
 
+Delete - Linear Probing removes keys in order and leaves a tombstone in each slot it empties. An empty slot would end the probe for any key placed past it, so a later probe passes over the tombstone instead. The default run deletes 22 and 32, then looks for 42 past both tombstones.
+
 ### Fill a dynamic programming table
 
 The active cell and the cells it reads are highlighted as Longest Common Subsequence fills its table.
@@ -74,13 +76,13 @@ The solver tries a digit, marks the cells it conflicts with, and removes the dig
 
 ## Supported Algorithms
 
-The metadata catalog and the API expose 42 algorithms in seven categories.
+The metadata catalog and the API expose 43 algorithms in seven categories.
 
 | Category | Algorithms |
 | --- | --- |
 | Sorting | Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Shell Sort, Cocktail Shaker Sort, Gnome Sort, Comb Sort, Counting Sort |
 | Searching | Linear Search, Binary Search |
-| Hash Tables | Insert - Separate Chaining, Search - Separate Chaining, Insert - Linear Probing, Search - Linear Probing |
+| Hash Tables | Insert - Separate Chaining, Search - Separate Chaining, Insert - Linear Probing, Search - Linear Probing, Delete - Linear Probing |
 | Trees | BST Insert, AVL Tree Insert, BST Search, Inorder Traversal, Preorder Traversal, Postorder Traversal |
 | Graph / Pathfinding | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, A* Search, Bellman-Ford Algorithm, Topological Sort, Kruskal's Minimum Spanning Tree, Prim's Minimum Spanning Tree |
 | Dynamic Programming | Fibonacci DP, Coin Change, 0/1 Knapsack, Longest Common Subsequence, Edit Distance, Grid Unique Paths |
@@ -90,7 +92,7 @@ Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negat
 
 ### Interactive learning
 
-Learning mode supports all 42 algorithms. Turn it on before you start a run:
+Learning mode supports all 43 algorithms. Turn it on before you start a run:
 
 ```text
 Start a run → playback stops before a checkpoint → answer or skip

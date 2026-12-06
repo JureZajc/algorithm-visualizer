@@ -5,7 +5,7 @@ ordered list of execution states. The frontend plays those states back; the
 backend validates the input, runs the selected algorithm, and records a snapshot
 with a description and, where one applies, a 1-based pseudocode line at every
 step. It also serves the algorithm catalog: names, complexities, notes, and
-pseudocode for all 42 algorithms.
+pseudocode for all 43 algorithms.
 
 The service keeps no state between requests and has no database. Step
 generation is deterministic: the same request always returns the same steps.
