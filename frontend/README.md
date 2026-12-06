@@ -15,9 +15,9 @@ algorithms on the same input.
 - Hash tables: insert and search for separate chaining and linear probing, and
   delete for linear probing, which leaves tombstones, with controls for the
   values, table size, search target, and keys to delete
-- Trees: BST insert and search, AVL insert with rotations, and inorder,
-  preorder, and postorder traversals, with the search path or visit order
-  beside the tree
+- Trees: BST insert, search, and delete, AVL insert and delete with rotations,
+  and inorder, preorder, and postorder traversals, with the search path or
+  visit order beside the tree
 - Graph/pathfinding: SVG visualizations for BFS, DFS, Dijkstra, A*,
   Bellman-Ford, Topological Sort, Kruskal, and Prim on weighted, directed, or
   undirected presets, including a directed acyclic graph, negative weights, and
@@ -72,7 +72,8 @@ Open the frontend URL printed by the helper. The available controls change with
 the selected algorithm: graph algorithms adapt the start, target, directed, and
 MST controls; dynamic programming algorithms adapt numeric, list, string, item,
 and grid inputs; hash table operations show a target field for searches, a field for the keys
-to delete, and a chaining or probing layout.
+to delete, and a chaining or probing layout; tree operations show a target field for BST search
+and a field for the values to delete.
 
 From the `frontend` directory, lint, test, and build with:
 

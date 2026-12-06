@@ -4,7 +4,7 @@
 
 **Reviewed at:** commit `06a3a22` on `fix/validation-audit-license`
 
-**Status:** Everything here has shipped except the hosted demo itself (item 7), which waits on a choice of host, and one of the new algorithms in item 8, BST and AVL deletion, which is not scheduled. Bellman-Ford shipped in PR #84, and tombstones for linear probing in PR #85. [improvement-tasks.md](improvement-tasks.md) and [follow-up-tasks.md](follow-up-tasks.md) record the work. The observations below describe the code on the review date.
+**Status:** Everything here has shipped except the hosted demo itself (item 7), which waits on a choice of host. The three new algorithms in item 8 have shipped: Bellman-Ford in PR #84, tombstones for linear probing in PR #85, and BST and AVL deletion in PR #86. [improvement-tasks.md](improvement-tasks.md) and [follow-up-tasks.md](follow-up-tasks.md) record the work. The observations below describe the code on the review date.
 
 This document lists what to work on next, in priority order. It comes from reading the code and from measurements taken on the review date. Each item states what was observed, where, and what to change.
 

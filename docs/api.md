@@ -166,7 +166,17 @@ A delete builds the table from `values`, then deletes the keys in `deletions` (1
 }
 ```
 
-Tree requests accept 1 to 31 unique integers. Supported operations are `bst_insert`, `avl_insert`, `bst_search`, `inorder_traversal`, `preorder_traversal`, and `postorder_traversal`. Tree snapshots use recursive `{ "value", "left", "right" }` nodes.
+```json
+{
+  "algorithm": "avl_delete",
+  "values": [8, 3, 10, 1, 6, 14, 4, 7, 13],
+  "deletions": [13, 10, 3, 9]
+}
+```
+
+Tree requests accept 1 to 31 unique integers. Supported operations are `bst_insert`, `avl_insert`, `bst_search`, `inorder_traversal`, `preorder_traversal`, `postorder_traversal`, `bst_delete`, and `avl_delete`. Tree snapshots use recursive `{ "value", "left", "right" }` nodes; AVL nodes also carry `height` and `balance_factor`.
+
+A delete builds the tree from `values`, then deletes the keys in `deletions` (1 to 31 integers, which may repeat) in order. It searches with `compare` steps and stops with a `found` step, or with a `not_found` step at the empty child where the key would be. A node with two children is replaced by its inorder successor: `successor` steps walk from its right child down the left children, and steps from `found` up to the change carry the node being deleted in `deleting_node`. A `delete` step shows the tree after the change, with `current_node` set to the node that took the deleted node's place, or null for a leaf. AVL deletes then walk back to the root with `balance_check` steps, adding `imbalance` and `rotate` steps at every node out of balance; until the walk reaches a node, its `height` and `balance_factor` are the values from before the delete. The result lists the keys the run `deleted` and the keys it found `missing`, with the final tree and its inorder values; AVL results also report the `height` and whether the tree is `balanced`.
 
 ## Graphs
 

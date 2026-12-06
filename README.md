@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-Step through 43 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
+Step through 45 algorithms in seven categories and watch each comparison, probe, rotation, table update, and backtrack as it happens. Every step shows the pseudocode line it runs, a one-line description, and a summary of the state it leaves behind. Learning mode asks you to predict the next step before it is shown.
 
 ![Insertion Sort paused on step 31 of 73: the bar chart highlights the value just inserted, and the pseudocode panel highlights "insert the value into the open position"](docs/images/algorithm-visualizer-overview.png)
 
@@ -54,6 +54,8 @@ AVL Tree Insert shows each node's height and balance factor. The summary names t
 
 ![AVL Tree Insert finding node 10 imbalanced with balance factor -2, and the summary "Path: 8 → 10 → 14 → 13 · Imbalanced: 10 · Rotation: right-left on 10, 14, 13"](docs/images/trees-avl-rotation.png)
 
+BST Delete and AVL Tree Delete build the tree from the values, then delete keys in order. A leaf is removed, a node with one child is replaced by that child, and a node with two children by its successor, the smallest value in its right subtree. The node being deleted stays marked while the search walks down to the successor. AVL Tree Delete then walks back to the root, rotating at every node it finds out of balance. The default run deletes a leaf, a node with one child, and a node with two children, then looks for 9, which is not in the tree. In the AVL tree, the second delete leaves the root out of balance, so it also shows a left-right rotation.
+
 ### Probe a hash table
 
 Linear probing in a table of 10 slots. Key 19 hashes to slot 9, which is taken, so the probe wraps around to slot 0.
@@ -76,14 +78,14 @@ The solver tries a digit, marks the cells it conflicts with, and removes the dig
 
 ## Supported Algorithms
 
-The metadata catalog and the API expose 43 algorithms in seven categories.
+The metadata catalog and the API expose 45 algorithms in seven categories.
 
 | Category | Algorithms |
 | --- | --- |
 | Sorting | Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Shell Sort, Cocktail Shaker Sort, Gnome Sort, Comb Sort, Counting Sort |
 | Searching | Linear Search, Binary Search |
 | Hash Tables | Insert - Separate Chaining, Search - Separate Chaining, Insert - Linear Probing, Search - Linear Probing, Delete - Linear Probing |
-| Trees | BST Insert, AVL Tree Insert, BST Search, Inorder Traversal, Preorder Traversal, Postorder Traversal |
+| Trees | BST Insert, AVL Tree Insert, BST Search, Inorder Traversal, Preorder Traversal, Postorder Traversal, BST Delete, AVL Tree Delete |
 | Graph / Pathfinding | Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, A* Search, Bellman-Ford Algorithm, Topological Sort, Kruskal's Minimum Spanning Tree, Prim's Minimum Spanning Tree |
 | Dynamic Programming | Fibonacci DP, Coin Change, 0/1 Knapsack, Longest Common Subsequence, Edit Distance, Grid Unique Paths |
 | Backtracking | N-Queens, Maze Solver, Permutations, Subsets, Sudoku Solver |
@@ -92,7 +94,7 @@ Binary Search runs on a sorted copy of its input. Dijkstra and A* need non-negat
 
 ### Interactive learning
 
-Learning mode supports all 43 algorithms. Turn it on before you start a run:
+Learning mode supports all 45 algorithms. Turn it on before you start a run:
 
 ```text
 Start a run → playback stops before a checkpoint → answer or skip
